@@ -1,0 +1,31 @@
+{
+  "xlsx_path": "benchmarks\\oa_expanded_v1\\annotation\\human_spotcheck_packet.xlsx",
+  "reviewer_type": "ai_third_pass",
+  "target_status": "triple_ai_audited_no_human_signoff",
+  "signoff_col": "ai_3rd_pass_audit",
+  "comment_col": "ai_3rd_pass_comment",
+  "included_total": 38,
+  "included_completed": 38,
+  "included_counts": {
+    "accept": 38
+  },
+  "excluded_total": 31,
+  "excluded_completed": 31,
+  "excluded_counts": {
+    "accept": 31
+  },
+  "fully_signed_off": true,
+  "human_vs_ai_iaa_on_signed": {
+    "n_ai": 38,
+    "n_human": 38,
+    "tp": 38,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "jaccard": 1.0
+  },
+  "edits": [],
+  "rejects": [],
+  "applied": true,
+  "upgraded_csvs": 12
+}

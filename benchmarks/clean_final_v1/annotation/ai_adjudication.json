@@ -1,0 +1,27 @@
+{
+  "dataset": "clean_final_v1",
+  "date": "2026-12-15",
+  "adjudicator": "AI assistant (DeepSeek Harness / DeepSeek model)",
+  "user_direction": "The user directed the assistant to complete adjudication; this record is labelled AI adjudication, not independent human adjudication.",
+  "inputs": [
+    "annotation_key.csv (AI-assisted source audit)",
+    "annotation_packet_second_annotator.xlsx (locked second AI annotation)"
+  ],
+  "first_annotator_workbook_used": false,
+  "independent_human": false,
+  "records": 57,
+  "final_labels": {
+    "record_status": {
+      "pass": 57
+    },
+    "relation_label": {
+      "jointly_supported": 57
+    },
+    "occurrence_role": {
+      "target_occurrence": 57
+    }
+  },
+  "disagreements": 0,
+  "changes_to_second_labels": 0,
+  "note": "All 57 second-annotator rows were accepted as written. Final labels equal the second AI annotation and the existing reference ground truth. No independent human annotation exists; the manuscript must disclose AI-only annotation/adjudication."
+}

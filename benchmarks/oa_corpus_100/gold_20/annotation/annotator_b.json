@@ -1,0 +1,907 @@
+{
+  "metadata": {
+    "annotator": "annotator_b",
+    "annotator_type": "independent_blind_subagent",
+    "date": "2026-12-25",
+    "subagent_ids": {
+      "plants_fungi": "fc023f87-7a1b-4100-9e2b-8b7e4395ccde",
+      "animals_surveys_negatives": "b1e1914a-2ed6-4a94-b6d9-82657cc3597c"
+    },
+    "blind_to": ["src/", "benchmarks/runs/", "output/", "annotator_a"],
+    "run_before_model_predictions": true
+  },
+  "papers": {
+    "01_plants_pmc13871199_2026": {
+      "included": [
+        {
+          "scientificName": "Lysimachia luzhouensis",
+          "verbatimLocality": "Changtan, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province",
+          "verbatimCoordinates": "28.251°N, 105.764°E",
+          "decimalLatitude": 28.251,
+          "decimalLongitude": 105.764,
+          "verbatimQuote": "P1 | L. luzhouensis | Changtan, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province | 28.251°N, 105.764°E | 1027",
+          "notes": "Table 1 newly collected and plastome-sequenced population P1; altitude 1027 m."
+        },
+        {
+          "scientificName": "Lysimachia luzhouensis",
+          "verbatimLocality": "Bajiedong Waterfall, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province",
+          "verbatimCoordinates": "28.254°N, 105.739°E",
+          "decimalLatitude": 28.254,
+          "decimalLongitude": 105.739,
+          "verbatimQuote": "P2 | L. luzhouensis | Bajiedong Waterfall, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province | 28.254°N, 105.739°E | 1031",
+          "notes": "Table 1 newly collected and plastome-sequenced population P2; altitude 1031 m."
+        },
+        {
+          "scientificName": "Lysimachia luzhouensis",
+          "verbatimLocality": "China • Sichuan Province: Luzhou City, Gulin County, Huangjing Laolin, moist rocky cliff along roadsides under broad-leaved forest (Bajiedong Waterfall)",
+          "verbatimCoordinates": "28.263, 105.733",
+          "decimalLatitude": 28.263,
+          "decimalLongitude": 105.733,
+          "verbatimQuote": "China • Sichuan Province: Luzhou City, Gulin County, Huangjing Laolin, moist rocky cliff along roadsides under broad-leaved forest; 28.263, 105.733; 997 m a.s.l.; 8 May 2026; H. J. Ma & K. Liu 26050801 (fl., holotype ANUB!, isotype ANUB! NAS!).",
+          "notes": "Merged Type collection H. J. Ma & K. Liu 26050801 (holotype ANUB, isotypes ANUB, NAS) and Table 1 newly sequenced population P3 (Bajiedong Waterfall, Huangjing Laolin, 28.263°N, 105.733°E, 997 m) at identical coordinates."
+        },
+        {
+          "scientificName": "Lysimachia wilsonii",
+          "verbatimLocality": "Bajiedong Waterfall, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province",
+          "verbatimCoordinates": "28.260°N, 105.734°E",
+          "decimalLatitude": 28.26,
+          "decimalLongitude": 105.734,
+          "verbatimQuote": "P4 | L. wilsonii | Bajiedong Waterfall, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province | 28.260°N, 105.734°E | 985",
+          "notes": "Table 1 newly field-collected and plastome-sequenced population P4 of sympatric sister species L. wilsonii (fresh leaves collected in field survey for plastome sequencing); altitude 985 m."
+        },
+        {
+          "scientificName": "Lysimachia wilsonii",
+          "verbatimLocality": "Bajiedong Waterfall, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province",
+          "verbatimCoordinates": "28.263°N, 105.733°E",
+          "decimalLatitude": 28.263,
+          "decimalLongitude": 105.733,
+          "verbatimQuote": "P5 | L. wilsonii | Bajiedong Waterfall, Huangjing Laolin, Gulin County, Luzhou City, Sichuan Province | 28.263°N, 105.733°E | 997",
+          "notes": "Table 1 newly field-collected and plastome-sequenced population P5 of sympatric sister species L. wilsonii (fresh leaves collected in field survey for plastome sequencing); altitude 997 m."
+        },
+        {
+          "scientificName": "Lysimachia luzhouensis",
+          "verbatimLocality": "China • Luzhou: Xuyong County, Shuiwei Town, Guangmu village",
+          "verbatimCoordinates": "28°09'43\"N, 105°19'14\"E",
+          "decimalLatitude": 28.161944,
+          "decimalLongitude": 105.320556,
+          "verbatimQuote": "China • Luzhou: Xuyong County, Shuiwei Town, Guangmu village, 28°09'43\"N, 105°19'14\"E, 550 m a.s.l., in shady fissures of wet rocks, 5 May 2014, HGX14199 (CDBI0225530!, CDBI0225531!)",
+          "notes": "Additional specimens examined: merged vouchers HGX14199 (CDBI0225530, CDBI0225531); 550 m a.s.l., 5 May 2014."
+        },
+        {
+          "scientificName": "Lysimachia luzhouensis",
+          "verbatimLocality": "China • Luzhou: Xuyong County, Shuiwei Town, Guandou village",
+          "verbatimCoordinates": "28°10'16\"N, 105°23'28\"E",
+          "decimalLatitude": 28.171111,
+          "decimalLongitude": 105.391111,
+          "verbatimQuote": "Xuyong County, Shuiwei Town, Guandou village 28°10'16\"N, 105°23'28\"E, 1000 m a.s.l., in forest 15 May 2014, HGX14755 (CDBI0226079!, CDBI0226080!)",
+          "notes": "Additional specimens examined: merged vouchers HGX14755 (CDBI0226079, CDBI0226080); 1000 m a.s.l., 15 May 2014."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "28.263°N, 105.733°E",
+          "reason": "duplicate",
+          "detail": "Table 1 population P3 of Lysimachia luzhouensis (Bajiedong Waterfall, Huangjing Laolin, 997 m) shares identical coordinates with the Type locality (28.263, 105.733) and is merged into the Type record."
+        }
+      ]
+    },
+    "01_plants_pmc13717514_2026": {
+      "included": [
+        {
+          "scientificName": "Salvia zayuensis",
+          "verbatimLocality": "China • Xizang Autonomous Region: Nyingchi City, Zayu County, Shangchayu Town",
+          "verbatimCoordinates": "28°52'41\"N, 96°04'06\"E",
+          "decimalLatitude": 28.878056,
+          "decimalLongitude": 96.068333,
+          "verbatimQuote": "China • Xizang Autonomous Region: Nyingchi City, Zayu County, Shangchayu Town, 28°52'41\"N, 96°04'06\"E, 2032 m, 16 April 2021, Huang et al., S1722 (Holotype: CSH, CSH0188553!; isotypes: CSH).",
+          "notes": "Type series: Huang et al., S1722 (holotype CSH0188553 and isotypes at CSH); 2032 m, 16 April 2021."
+        },
+        {
+          "scientificName": "Salvia zayuensis",
+          "verbatimLocality": "China • Xizang Autonomous Region: Nyingchi City, Zayu County, Shangchayu Town",
+          "verbatimCoordinates": "29°09'59\"N, 96°24'53\"E",
+          "decimalLatitude": 29.166389,
+          "decimalLongitude": 96.414722,
+          "verbatimQuote": "China • Xizang Autonomous Region: Nyingchi City, Zayu County, Shangchayu Town, 29°09'59\"N, 96°24'53\"E, 2450 m, 8 April 2019, Wang et al., S1207 (CSH).",
+          "notes": "Paratype: Wang et al., S1207 (CSH); 2450 m, 8 April 2019."
+        },
+        {
+          "scientificName": "Salvia toxantha",
+          "verbatimLocality": "China • Sichuan Province: Aba Tibetan and Qiang Autonomous Prefecture, Songpan County, Daxing Town",
+          "verbatimCoordinates": "32°31'18\"N, 103°52'5\"E",
+          "decimalLatitude": 32.521667,
+          "decimalLongitude": 103.868056,
+          "verbatimQuote": "China • Sichuan Province: Aba Tibetan and Qiang Autonomous Prefecture, Songpan County, Daxing Town, 32°31'18\"N, 103°52'5\"E, 2,700–2,850 m, 24 August 2023, Huang et al., S1912 (Holotype: CSH, CSH0206978!; isotype: CSH).",
+          "notes": "Type series: Huang et al., S1912 (holotype CSH0206978 and isotype at CSH); 2,700–2,850 m, 24 August 2023."
+        },
+        {
+          "scientificName": "Salvia toxantha",
+          "verbatimLocality": "China • Sichuan Province: Garzê Tibetan Autonomous Prefecture, Daofu County, Shachong Town",
+          "verbatimCoordinates": "30°47'25\"N, 101°32'07\"E",
+          "decimalLatitude": 30.790278,
+          "decimalLongitude": 101.535278,
+          "verbatimQuote": "China • Sichuan Province: Garzê Tibetan Autonomous Prefecture, Daofu County, Shachong Town, 30°47'25\"N, 101°32'07\"E, 2850 m, 15 August 2011, Liu et al., 3217 (KUN)",
+          "notes": "Paratype: Liu et al., 3217 (KUN); 2850 m, 15 August 2011."
+        },
+        {
+          "scientificName": "Salvia toxantha",
+          "verbatimLocality": "China • Sichuan Province: Garzê Tibetan Autonomous Prefecture, Danba County, Bian’er Town",
+          "verbatimCoordinates": "31°02'52\"N, 101°36'58\"E",
+          "decimalLatitude": 31.047778,
+          "decimalLongitude": 101.616111,
+          "verbatimQuote": "Danba County, Bian’er Town, 31°02'52\"N, 101°36'58\"E, Liu et al., FW11240 (KUN).",
+          "notes": "Paratype: Liu et al., FW11240 (KUN)."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "01_plants_pmc13782977_2026": {
+      "included": [
+        {
+          "scientificName": "Bryopsis nana",
+          "verbatimLocality": "Algeria; Algiers; Ain Benian; Plage l'Ilot (Epiphytic on a geniculate coralline alga, on an exposed rocky/vermetid platform)",
+          "verbatimCoordinates": "36°48'21.312'' N, 2°54'19.332'' E",
+          "decimalLatitude": 36.80592,
+          "decimalLongitude": 2.90537,
+          "verbatimQuote": "The specimen of B. nana was collected at Plage l’Ilot, Ain Benian, Algiers, Algeria (36°48'21.312'' N, 2°54'19.332'' E; Fig. 1).",
+          "notes": "First record for Algeria and the Mediterranean Sea; single thallus collected 30 January 2018 (occurrenceID 2E91F491-1651-553F-8D11-E9507F9AC37A, retained at ENSSMAL). Same coordinate also printed in Taxon treatment Materials and Table 1 (with equivalent decimal degrees 36.80592° N, 2.90537° E)."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "36°48'20.61'' N, 2°54'20.93'' E",
+          "reason": "background",
+          "detail": "General study-site reference coordinates for Plage l'Ilot, municipality of Ain Benian (Materials and methods paragraph 1), distinct from the exact Bryopsis nana collection station coordinate (36°48'21.312'' N, 2°54'19.332'' E)."
+        },
+        {
+          "verbatimCoordinates": "36°48'21.312'' N, 2°54'19.332'' E",
+          "reason": "duplicate",
+          "detail": "Repeated mentions of the identical single Bryopsis nana specimen occurrence in Taxon treatments (Materials) and Table 1 (including decimal degrees equivalent 36.80592° N, 2.90537° E)."
+        }
+      ]
+    },
+    "02_fungi_lichens_pmc13839321_2026": {
+      "included": [
+        {
+          "scientificName": "Absidia cupulata",
+          "verbatimLocality": "China • Anhui Province, Anqing City, Qianshan City, National Highway 318",
+          "verbatimCoordinates": "30.7288°N, 116.37863°E",
+          "decimalLatitude": 30.7288,
+          "decimalLongitude": 116.37863,
+          "verbatimQuote": "China • Anhui Province, Anqing City, Qianshan City, National Highway 318. (30.7288°N, 116.37863°E, altitude 383.5 m) from soil, 27 October 2025, S. T. Geng, holotype HMAS 355060 (dried culture). Ex-type living culture: CGMCC 3.16411 (= XG24089-3-1).",
+          "notes": "Merged holotype HMAS 355060 / ex-type living culture CGMCC 3.16411 (= XG24089-3-1) and additional living culture XG24089-3-2 from identical soil collection locality, altitude 383.5 m, 27 October 2025."
+        },
+        {
+          "scientificName": "Cunninghamella ramosissima",
+          "verbatimLocality": "China • Anhui Province, Anqing City, Qianshan City, National Highway 318",
+          "verbatimCoordinates": "30.7288°N, 116.37863°E",
+          "decimalLatitude": 30.7288,
+          "decimalLongitude": 116.37863,
+          "verbatimQuote": "China • Anhui Province, Anqing City, Qianshan City, National Highway 318. (30.7288°N, 116.37863°E, altitude 383.5 m) from soil, 27 October 2025, S. T. Geng. Holotype HMAS 355061 (dried culture). Ex-type living culture: CGMCC 3.16410 (=XG24088-1-1).",
+          "notes": "Merged holotype HMAS 355061 / ex-type living culture CGMCC 3.16410 (= XG24088-1-1) and additional living culture XG24088-1-2 from identical soil collection locality, altitude 383.5 m, 27 October 2025."
+        },
+        {
+          "scientificName": "Cunninghamella fasciculata",
+          "verbatimLocality": "China • Anhui Province, Chizhou City, Dongzhi County, County Road 003",
+          "verbatimCoordinates": "30.123346°N, 117.09283°E",
+          "decimalLatitude": 30.123346,
+          "decimalLongitude": 117.09283,
+          "verbatimQuote": "China • Anhui Province, Chizhou City, Dongzhi County, County Road 003. (30.123346°N, 117.09283°E, altitude 183.1 m) from soil, 28 October 2025, S. T. Geng, holotype HMAS 355062 (dried culture). Ex-type living culture: CGMCC 3.16412 (= XG24113-2-1).",
+          "notes": "Merged holotype HMAS 355062 / ex-type living culture CGMCC 3.16412 (= XG24113-2-1) and additional living culture XG24113-2-2 from identical soil collection locality, altitude 183.1 m, 28 October 2025."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "30.7288°N, 116.37863°E",
+          "reason": "duplicate",
+          "detail": "Additional strain examined for Absidia cupulata (living culture XG24089-3-2) at identical species and coordinate as holotype HMAS 355060; merged into holotype row."
+        },
+        {
+          "verbatimCoordinates": "30.7288°N, 116.37863°E",
+          "reason": "duplicate",
+          "detail": "Additional strain examined for Cunninghamella ramosissima (living culture XG24088-1-2) at identical species and coordinate as holotype HMAS 355061; merged into holotype row."
+        },
+        {
+          "verbatimCoordinates": "30.123346°N, 117.09283°E",
+          "reason": "duplicate",
+          "detail": "Additional strain examined for Cunninghamella fasciculata (living culture XG24113-2-2) at identical species and coordinate as holotype HMAS 355062; merged into holotype row."
+        }
+      ]
+    },
+    "02_fungi_lichens_pmc13834930_2026": {
+      "included": [
+        {
+          "scientificName": "Porpidinia endosubstratica",
+          "verbatimLocality": "China • Jiangsu Province: Changzhou City, Liyang City, Fangshan Mountain, Jin Ding Chan Temple",
+          "verbatimCoordinates": "31°28'58.83\"N, 119°9'26\"E",
+          "decimalLatitude": 31.483008,
+          "decimalLongitude": 119.157222,
+          "verbatimQuote": "China • Jiangsu Province: Changzhou City, Liyang City, Fangshan Mountain, Jin Ding Chan Temple, 31°28'58.83\"N, 119°9'26\"E, alt. 117.5 m, on calcareous rock, 15 Mar. 2025, W.X. Sun et al. 20250548 (SDNU, holotype).",
+          "notes": "Holotype: W.X. Sun et al. 20250548 (SDNU); alt. 117.5 m, on calcareous rock, 15 Mar. 2025."
+        },
+        {
+          "scientificName": "Porpidinia endosubstratica",
+          "verbatimLocality": "China • Jiangsu Province, Changzhou City, Liyang City, No. 1 Jinniu Road, near Qingquan Yuanshe",
+          "verbatimCoordinates": "31°10'28.63\"N, 119°29'58.89\"E",
+          "decimalLatitude": 31.174619,
+          "decimalLongitude": 119.499692,
+          "verbatimQuote": "China • Jiangsu Province, Changzhou City, Liyang City, No. 1 Jinniu Road, near Qingquan Yuanshe; 31°10'28.63\"N, 119°29'58.89\"E; alt. 167.6 m; on calcareous rock; 14 Mar. 2025; W.X. Sun et al. 20250554 (SDNU, paratype).",
+          "notes": "Paratype: W.X. Sun et al. 20250554 (SDNU); alt. 167.6 m, on calcareous rock, 14 Mar. 2025."
+        },
+        {
+          "scientificName": "Porpidinia endosubstratica",
+          "verbatimLocality": "China • Jiangsu Province, Changzhou City, Liyang City, near Wucun Village, County Road 022",
+          "verbatimCoordinates": "31°13'56.72\"N, 119°23'39.14\"E",
+          "decimalLatitude": 31.232422,
+          "decimalLongitude": 119.394206,
+          "verbatimQuote": "China • Jiangsu Province, Changzhou City, Liyang City, near Wucun Village, County Road 022; 31°13'56.72\"N, 119°23'39.14\"E; alt. 35.5 m; 14 Mar. 2025; W.X. Sun et al. 20250553 (SDNU).",
+          "notes": "Additional specimen examined: W.X. Sun et al. 20250553 (SDNU); alt. 35.5 m, 14 Mar. 2025."
+        },
+        {
+          "scientificName": "Trimmatothelopsis changzhouensis",
+          "verbatimLocality": "China • Jiangsu Province, Changzhou City, Liyang City, Fangshan Mountain, Jin Ding Chan Temple",
+          "verbatimCoordinates": "31°29'34.87\"N, 119°9'26.04\"E",
+          "decimalLatitude": 31.493019,
+          "decimalLongitude": 119.157233,
+          "verbatimQuote": "China • Jiangsu Province, Changzhou City, Liyang City, Fangshan Mountain, Jin Ding Chan Temple, 31°29'34.87\"N, 119°9'26.04\"E, alt. 120.4 m, on non-calcareous rock, 15 Mar. 2025, W.X. Sun et al. 20250379 (SDNU, holotype).",
+          "notes": "Merged holotype W.X. Sun et al. 20250379 (SDNU) and paratype W.X. Sun et al. 20250530 (SDNU) from identical locality and coordinates; alt. 120.4 m, on non-calcareous rock, 15 Mar. 2025."
+        },
+        {
+          "scientificName": "Bacidia hyalina",
+          "verbatimLocality": "China • Jiangsu Province, Changzhou City, Jintan District, near Xiaochong, Changyan Road",
+          "verbatimCoordinates": "31°40'21.19\"N, 119°23'32.16\"E",
+          "decimalLatitude": 31.672553,
+          "decimalLongitude": 119.392267,
+          "verbatimQuote": "China • Jiangsu Province, Changzhou City, Jintan District, near Xiaochong, Changyan Road, 35 m, 31°40'21.19\"N, 119°23'32.16\"E, on bark, 18 Mar 2025, W.X. Sun et al. 20250533 (SDNU).",
+          "notes": "New record for China: W.X. Sun et al. 20250533 (SDNU); 35 m, on bark, 18 Mar. 2025."
+        },
+        {
+          "scientificName": "Trapelia atrocarpa",
+          "verbatimLocality": "China • Jiangsu Province, Changzhou City, Wujin District, near Taihu Bay Tourist Resort",
+          "verbatimCoordinates": "31°48'7.02\"N, 120°07'18.20\"E",
+          "decimalLatitude": 31.80195,
+          "decimalLongitude": 120.121722,
+          "verbatimQuote": "China • Jiangsu Province, Changzhou City, Wujin District, near Taihu Bay Tourist Resort, alt. 48.6 m, 31°48'7.02\"N, 120°07'18.20\"E, on siliceous rocks, 10 Mar. 2025, W.X. Sun et al. 20250248 (SDNU).",
+          "notes": "New record for China: W.X. Sun et al. 20250248 (SDNU); alt. 48.6 m, on siliceous rocks, 10 Mar. 2025."
+        },
+        {
+          "scientificName": "Trapelia pruinosa",
+          "verbatimLocality": "China • Jiangsu Province, Changzhou City, Wujin District, near Zhonghua Xiaodao Yuan",
+          "verbatimCoordinates": "31°28'43.95\"N, 120°04'12.24\"E",
+          "decimalLatitude": 31.478875,
+          "decimalLongitude": 120.070067,
+          "verbatimQuote": "China • Jiangsu Province, Changzhou City, Wujin District, near Zhonghua Xiaodao Yuan, alt. 105.2 m, 31°28'43.95\"N, 120°04'12.24\"E, on siliceous rock, 10 Mar. 2025, W.X. Sun et al. 20250243 (SDNU).",
+          "notes": "New record for China: W.X. Sun et al. 20250243 (SDNU); alt. 105.2 m, on siliceous rock, 10 Mar. 2025."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "31°29'34.87\"N, 119°9'26.04\"E",
+          "reason": "duplicate",
+          "detail": "Paratype of Trimmatothelopsis changzhouensis (W.X. Sun et al. 20250530, SDNU) shares identical coordinates with holotype W.X. Sun et al. 20250379; merged into holotype row."
+        }
+      ]
+    },
+    "02_fungi_lichens_pmc13804337_2026": {
+      "included": [
+        {
+          "scientificName": "Amanita subkitamagotake",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Longqishan National Nature Reserve, in coniferous and broad-leaved mixed forest dominated by Pinus massoniana Lamb., C. lanceolata and Elaeocarpus decipiens Hemsl.",
+          "verbatimCoordinates": "26°29′20″ N, 117°17′40″ E",
+          "decimalLatitude": 26.488889,
+          "decimalLongitude": 117.294444,
+          "verbatimQuote": "Holotype: CHINA. Fujian Province, Sanming City, Longqishan National Nature Reserve, in coniferous and broad-leaved mixed forest dominated by Pinus massoniana Lamb., C. lanceolata and Elaeocarpus decipiens Hemsl., 26°29′20″ N, 117°17′40″ E, altitude 879 m, 30 August 2024 (holotype HMAS 354613).",
+          "notes": "Holotype HMAS 354613; altitude 879 m, 30 August 2024. Mentioned dominant forest trees are habitat associates only and not extracted."
+        },
+        {
+          "scientificName": "Amanita subkitamagotake",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest mainly composed of Castanopsis spp.",
+          "verbatimCoordinates": "26°21′21″ N, 117°29′30″ E",
+          "decimalLatitude": 26.355833,
+          "decimalLongitude": 117.491667,
+          "verbatimQuote": "Additional specimen examined: CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest mainly composed of Castanopsis spp., 26°21′21″ N, 117°29′30″ E, altitude 776 m, 20 August 2024 (paratype HMAS 354612).",
+          "notes": "Paratype HMAS 354612; altitude 776 m, 20 August 2024."
+        },
+        {
+          "scientificName": "Entoloma nigrocentrostriatum",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in coniferous and broad-leaved mixed forest dominated by C. lanceolata, Castanopsis spp. and P. massoniana",
+          "verbatimCoordinates": "26°31′38″ N, 116°51′19″ E",
+          "decimalLatitude": 26.527222,
+          "decimalLongitude": 116.855278,
+          "verbatimQuote": "Holotype: CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in coniferous and broad-leaved mixed forest dominated by C. lanceolata, Castanopsis spp. and P. massoniana, 26°31′38″ N, 116°51′19″ E, altitude 826 m, 18 August 2024 (holotype HMAS 354614).",
+          "notes": "Holotype HMAS 354614; altitude 826 m, 18 August 2024. Mentioned forest trees are habitat associates only and not extracted."
+        },
+        {
+          "scientificName": "Entoloma nigrocentrostriatum",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Longqishan National Nature Reserve, in coniferous and broad-leaved mixed forest dominated by C. lanceolata, Castanopsis spp. and P. massoniana",
+          "verbatimCoordinates": "26°31′35″ N, 116°51′17″ E",
+          "decimalLatitude": 26.526389,
+          "decimalLongitude": 116.854722,
+          "verbatimQuote": "Additional specimen examined: CHINA. Fujian Province, Sanming City, Longqishan National Nature Reserve, in coniferous and broad-leaved mixed forest dominated by C. lanceolata, Castanopsis spp. and P. massoniana, 26°31′35″ N, 116°51′17″ E, altitude 831 m, 18 August 2024 (paratype HMAS 354615).",
+          "notes": "Paratype HMAS 354615; altitude 831 m, 18 August 2024. Distinct coordinates from holotype."
+        },
+        {
+          "scientificName": "Lactarius pallidobrunneus",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp.",
+          "verbatimCoordinates": "26°33′45″ N, 116°53′38″ E",
+          "decimalLatitude": 26.5625,
+          "decimalLongitude": 116.893889,
+          "verbatimQuote": "Holotype: CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp., 26°33′45″ N, 116°53′38″ E, altitude 525 m, 3 September 2023 (holotype HMAS 354616).",
+          "notes": "Holotype HMAS 354616; altitude 525 m, 3 September 2023."
+        },
+        {
+          "scientificName": "Lactarius pallidobrunneus",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp.",
+          "verbatimCoordinates": "26°33′46″ N, 116°53′38″ E",
+          "decimalLatitude": 26.562778,
+          "decimalLongitude": 116.893889,
+          "verbatimQuote": "Additional specimen examined: CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp., 26°33′46″ N, 116°53′38″ E, altitude 512 m, 3 September 2023 (paratype HMAS 354617).",
+          "notes": "Paratype HMAS 354617; altitude 512 m, 3 September 2023. Distinct coordinates from holotype."
+        },
+        {
+          "scientificName": "Lactarius parviluteus",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp.",
+          "verbatimCoordinates": "26°33′48″ N, 116°53′38″ E",
+          "decimalLatitude": 26.563333,
+          "decimalLongitude": 116.893889,
+          "verbatimQuote": "Holotype: CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp., 26°33′48″ N, 116°53′38″ E, altitude 533 m, 3 September 2023 (holotype HMAS 354618).",
+          "notes": "Holotype HMAS 354618; altitude 533 m, 3 September 2023."
+        },
+        {
+          "scientificName": "Lactarius parviluteus",
+          "verbatimLocality": "CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp.",
+          "verbatimCoordinates": "26°33′49″ N, 116°53′37″ E",
+          "decimalLatitude": 26.563611,
+          "decimalLongitude": 116.893611,
+          "verbatimQuote": "Additional specimen examined: CHINA. Fujian Province, Sanming City, Junzifeng National Nature Reserve, in broad-leaved forest dominated by Castanopsis spp., 26°33′49″ N, 116°53′37″ E, altitude 539 m, 3 September 2023 (paratype HMAS 354619).",
+          "notes": "Paratype HMAS 354619; altitude 539 m, 3 September 2023. Distinct coordinates from holotype."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13515007_2026": {
+      "included": [
+        {
+          "scientificName": "Laccaria aurantirufescens",
+          "verbatimLocality": "China, Yunnan Province, Dali Bai Autonomous Prefecture, JianChuan County, Laojunshan Mountain",
+          "verbatimCoordinates": "26°09′06.42″ N, 100°13′46.15″ E",
+          "decimalLatitude": 26.151783,
+          "decimalLongitude": 100.229486,
+          "verbatimQuote": "Holotype. China, Yunnan Province, Dali Bai Autonomous Prefecture, JianChuan County, Laojunshan Mountain, 26°09′06.42″ N, 100°13′46.15″ E, elev. 2382 m, 6 July 2025, G. Zhao & S. M. Tang, 20250706-17 (KUN-HKAS 151666).",
+          "notes": "Merged holotype 20250706-17 (KUN-HKAS 151666) and paratype 20250706-35 (KUN-HKAS 151667) from identical coordinates (elev. 2382 m, 6 July 2025)."
+        },
+        {
+          "scientificName": "Laccaria jilongensis",
+          "verbatimLocality": "China, Xizang Autonomous Region, Xigaze City, Jilong County",
+          "verbatimCoordinates": "28°39′12.62″ N, 85°35′40.20″ E",
+          "decimalLatitude": 28.653506,
+          "decimalLongitude": 85.5945,
+          "verbatimQuote": "Holotype. China, Xizang Autonomous Region, Xigaze City, Jilong County, 28°39′12.62″ N, 85°35′40.20″ E, elev. 2744 m, 28 July 2025. G. Zhao & S. M. Tang, 20250728-75 (KUN-HKAS 155089).",
+          "notes": "Holotype 20250728-75 (KUN-HKAS 155089); elev. 2744 m, 28 July 2025."
+        },
+        {
+          "scientificName": "Laccaria jilongensis",
+          "verbatimLocality": "China, Xizang Autonomous Region, Linzhi City",
+          "verbatimCoordinates": "29°04′29.33″ N, 94°24′43.01″ E",
+          "decimalLatitude": 29.074814,
+          "decimalLongitude": 94.411947,
+          "verbatimQuote": "Additional specimens examined. China, Xizang Autonomous Region, Linzhi City, 29°04′29.33″ N, 94°24′43.01″ E, elev. 3150 m, 18 July 2025, G. Zhao & S. M. Tang, 20250718-49 (KUN-HKAS 155090)",
+          "notes": "Additional specimen examined: 20250718-49 (KUN-HKAS 155090); elev. 3150 m, 18 July 2025."
+        },
+        {
+          "scientificName": "Laccaria yadongensis",
+          "verbatimLocality": "China, Xizang Autonomous Region, Xigaze City, Yadong County",
+          "verbatimCoordinates": "28°07′20.40″ N, 89°31′31.29″ E",
+          "decimalLatitude": 28.122333,
+          "decimalLongitude": 89.525358,
+          "verbatimQuote": "Holotype. China, Xizang Autonomous Region, Xigaze City, Yadong County, 28°07′20.40″ N, 89°31′31.29″ E, elev. 3861 m, 24 July 2025, G. Zhao & S. M. Tang, 20250724-107 (KUN-HKAS 155091).",
+          "notes": "Holotype 20250724-107 (KUN-HKAS 155091); elev. 3861 m, 24 July 2025. Note: Laccaria bisporus, Laccaria longicystidiata, and two additional Yunnan specimens of Laccaria yadongensis lack printed coordinates and are not geocoded."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "26°09′06.42″ N, 100°13′46.15″ E",
+          "reason": "duplicate",
+          "detail": "Paratype of Laccaria aurantirufescens (20250706-35, KUN-HKAS 151667) shares identical coordinates with holotype 20250706-17 (KUN-HKAS 151666); merged into holotype row."
+        }
+      ]
+    },
+    "03_invertebrates_pmc13875049_2026": {
+      "included": [
+        {
+          "scientificName": "Neobrettus tibialis",
+          "verbatimLocality": "Vietnam – Nghe An Province, Hoang Mai Ward, Bac Nghe An Protection Forest, 30 m a.s.l.",
+          "verbatimCoordinates": "19.2181°N, 105.6828°E",
+          "decimalLatitude": 19.2181,
+          "decimalLongitude": 105.6828,
+          "verbatimQuote": "Vietnam – Nghe An Province • 5♂, 4♀ (VNMN-SAL-691.1-9); Hoang Mai Ward, Bac Nghe An Protection Forest; 19.2181°N, 105.6828°E, 30 m a.s.l.; 08 Apr. 2026; Q.D. Hoang and V.B. Bui leg. 1♂, 2♀ (VNMN-SAL-692.1-3); Hoang Mai Ward, Bac Nghe An Protection Forest; 19.2181°N, 105.6828°E, 30 m a.s.l.; 11 July 2026; Q.D. Hoang and V.B. Bui leg.",
+          "notes": "Merged two collecting lots at the identical coordinate: 5♂, 4♀ (VNMN-SAL-691.1-9, 08 Apr. 2026) and 1♂, 2♀ (VNMN-SAL-692.1-3, 11 July 2026)."
+        },
+        {
+          "scientificName": "Gelotia syringopalpis",
+          "verbatimLocality": "Vietnam – Nghe An Province, Hoang Mai Ward, Bac Nghe An Protection Forest, 28 m a.s.l.",
+          "verbatimCoordinates": "19.2292°N, 105.6792°E",
+          "decimalLatitude": 19.2292,
+          "decimalLongitude": 105.6792,
+          "verbatimQuote": "Vietnam – Nghe An Province • 1♂ (VNMN-SAL-693); Hoang Mai Ward, Bac Nghe An Protection Forest; 19.2292°N, 105.6792°E, 28 m a.s.l.; 12 Apr. 2026; Q.D. Hoang and V.B. Bui leg.",
+          "notes": "First record for Vietnam; voucher VNMN-SAL-693 (1♂, 12 Apr. 2026)."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "19.2181°N, 105.6828°E",
+          "reason": "duplicate",
+          "detail": "Second lot of Neobrettus tibialis (1♂, 2♀, VNMN-SAL-692.1-3, 11 July 2026) at identical species+coordinate; merged with VNMN-SAL-691.1-9."
+        }
+      ]
+    },
+    "03_invertebrates_pmc13740958_2026": {
+      "included": [
+        {
+          "scientificName": "Paradiestrammena aquilina",
+          "verbatimLocality": "East Malaysia, Sabah State, Sandakan, Sepilok, Rainforest Discovery Centre, alt. 20 m",
+          "verbatimCoordinates": "5.8752°N, 117.9417°E",
+          "decimalLatitude": 5.8752,
+          "decimalLongitude": 117.9417,
+          "verbatimQuote": "Holotype: East Malaysia • ♂; Sabah State, Sandakan, Sepilok, Rainforest Discovery Centre; 5.8752°N, 117.9417°E, alt. 20 m, on ground underneath dead log; 19 May 2022; MK Tan & T Robillard leg.; SBH.22.160 (ZRC).",
+          "notes": "Holotype ♂ SBH.22.160 (ZRC), 19 May 2022."
+        },
+        {
+          "scientificName": "Paradiestrammena aquilina",
+          "verbatimLocality": "East Malaysia, Sabah State, Segaliud Lokan Forest Reserve, Leafy Trail, alt. 80 m",
+          "verbatimCoordinates": "5.5758°N, 117.6030°E",
+          "decimalLatitude": 5.5758,
+          "decimalLongitude": 117.603,
+          "verbatimQuote": "Paratypes: East Malaysia • 2♂; Sabah State, Segaliud Lokan Forest Reserve, Leafy Trail; 5.5758°N, 117.6030°E, alt. 80 m, on clayey slope beside trail; 13 July 2026; MK Tan, AA Muhammad & T Robillard leg.; SBH.26.60, 62 (FRC, ZRC). ... Other material. East Malaysia • 2♀ nymph and 1♂ nymph; same locality details as paratypes; SBH.26.58, 59, 61 (ZRC)",
+          "notes": "Merged Paratypes 2♂ (SBH.26.60, 62; FRC, ZRC) and Other material 2♀ nymph, 1♂ nymph (SBH.26.58, 59, 61; ZRC) from the same locality (13 July 2026)."
+        },
+        {
+          "scientificName": "Paradiestrammena aquilina",
+          "verbatimLocality": "East Malaysia, Sabah State, Segaliud Lokan Forest Reserve, alt. 255 m",
+          "verbatimCoordinates": "5.4972°N, 117.5561°E",
+          "decimalLatitude": 5.4972,
+          "decimalLongitude": 117.5561,
+          "verbatimQuote": "2♂ nymph; Sabah State, Segaliud Lokan Forest Reserve; 5.4972°N, 117.5561°E, alt. 255 m, under rock along small creek inside clayey area; 12 July 2026; MK Tan, AA Muhammad & T Robillard leg.; SBH.26.44, 45 (FRC, ZRC).",
+          "notes": "Other material of Paradiestrammena aquilina: 2♂ nymphs (SBH.26.44, 45; FRC, ZRC), 12 July 2026."
+        },
+        {
+          "scientificName": "Paradiestrammena sabahensis",
+          "verbatimLocality": "East Malaysia, Sabah State, Maliau Basin, Agathis–Nepenthes at 1 km, alt. 646 m",
+          "verbatimCoordinates": "4.7027°N, 116.9021°E",
+          "decimalLatitude": 4.7027,
+          "decimalLongitude": 116.9021,
+          "verbatimQuote": "Holotype: East Malaysia • ♂; Sabah State, Maliau Basin, Agathis–Nepenthes at 1 km; 4.7027°N, 116.9021°E, alt. 646 m, on base of tree trunk; 14 November 2024, 21h02; MK Tan leg.; SBH.24.88 (FRC). Paratype: East Malaysia • 1♀; Sabah State, same details as holotype; SBH.24.89 (ZRC).",
+          "notes": "Merged Holotype ♂ (SBH.24.88; FRC) and Paratype ♀ (SBH.24.89; ZRC) with identical locality details (14 November 2024). Note: Paradiestrammena cordata holotype from Sarawak lacks printed coordinates."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "03_invertebrates_pmc13421426_2026": {
+      "included": [
+        {
+          "scientificName": "Gonidea angulata",
+          "verbatimLocality": "Pitt River, Prairie Ave, lower Fraser River watershed, B.C., Canada",
+          "verbatimCoordinates": "49.27072, -122.71258",
+          "decimalLatitude": 49.27072,
+          "decimalLongitude": -122.71258,
+          "verbatimQuote": "Table 2. Aggregate water quality information collected from sites where Rocky Mountain Ridged Mussel (Gonidea angulata) was confirmed in the Pitt River, lower Fraser River watershed, B.C., Canada. | 18 Sept 2024 | Pitt River | Prairie Ave | 49.27072 | -122.71258",
+          "notes": "Primary field survey site confirming live Gonidea angulata on 18 Sept 2024 (Table 2)."
+        },
+        {
+          "scientificName": "Gonidea angulata",
+          "verbatimLocality": "Pitt River, Dominion Ave, lower Fraser River watershed, B.C., Canada",
+          "verbatimCoordinates": "49.262442, -122.71877",
+          "decimalLatitude": 49.262442,
+          "decimalLongitude": -122.71877,
+          "verbatimQuote": "Table 2. Aggregate water quality information collected from sites where Rocky Mountain Ridged Mussel (Gonidea angulata) was confirmed in the Pitt River, lower Fraser River watershed, B.C., Canada. | 19 Sept 2023 | Pitt River | Dominion Ave | 49.262442 | -122.71877",
+          "notes": "Primary field survey site confirming live Gonidea angulata on 19 Sept 2023 (Table 2; Fig. 3)."
+        },
+        {
+          "scientificName": "Gonidea angulata",
+          "verbatimLocality": "Pitt River, Dominion Ave, lower Fraser River watershed, B.C., Canada",
+          "verbatimCoordinates": "49.26425, -122.71772",
+          "decimalLatitude": 49.26425,
+          "decimalLongitude": -122.71772,
+          "verbatimQuote": "Table 2. Aggregate water quality information collected from sites where Rocky Mountain Ridged Mussel (Gonidea angulata) was confirmed in the Pitt River, lower Fraser River watershed, B.C., Canada. | 8 August 2025 | Pitt River | Dominion Ave | 49.26425 | -122.71772",
+          "notes": "Primary field survey site confirming live Gonidea angulata on 8 August 2025 (Table 2)."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "04_vertebrates_pmc13755816_2026": {
+      "included": [
+        {
+          "scientificName": "Diploderma gulaense",
+          "verbatimLocality": "Gula Township, Zayü County, Xizang Autonomous Region, China, 2402 m a.s.l.",
+          "verbatimCoordinates": "29.0238°N, 97.9546°E",
+          "decimalLatitude": 29.0238,
+          "decimalLongitude": 97.9546,
+          "verbatimQuote": "Holotype: • CIB123153 (field number CIB-07567), adult male, collected from Gula Township, Zayü County, Xizang Autonomous Region, China (29.0238°N, 97.9546°E, 2402 m a.s.l.) by the team of Zhongyi Yao in August 2019. ... Paratypes: ... CIB-07573 (voucher 573), adult male; • CIB-07564 (voucher 564), CIB-07565 (voucher 565), • CIB-07566 (voucher 566), • CIB-07568 (voucher 568), and • CIB-07574 (voucher 574), adult females; • CIB-07569 (voucher 569), juvenile; the same collecting information as the holotype.",
+          "notes": "Merged Holotype CIB123153 (CIB-07567) and 7 paratypes (CIB-07573, CIB-07564, CIB-07565, CIB-07566, CIB-07568, CIB-07574, CIB-07569) with identical collecting information (August 2019)."
+        },
+        {
+          "scientificName": "Diploderma gulaense",
+          "verbatimLocality": "Gula Township, Zayü County, Xizang Autonomous Region, China, 2406 m a.s.l.",
+          "verbatimCoordinates": "29.0269°N, 97.9519°E",
+          "decimalLatitude": 29.0269,
+          "decimalLongitude": 97.9519,
+          "verbatimQuote": "Allotype: • CIB123154 (field number CIB-CB23CY01), adult female, collected from Gula Township, Zayü County, Xizang Autonomous Region, China (29.0269°N, 97.9519°E, 2406 m a.s.l.) by the team of Boyang Wu in June 2023. Paratypes: • CIB-CB23CY03 (adult female) and • CIB-CB23CY02 (adult male), the same collecting information as the allotype",
+          "notes": "Merged Allotype CIB123154 (CIB-CB23CY01) and Paratypes CIB-CB23CY03 and CIB-CB23CY02 with identical collecting information (June 2023)."
+        },
+        {
+          "scientificName": "Diploderma gulaense",
+          "verbatimLocality": "Gula Township, Zayü County, Xizang Autonomous Region, China, 2660 m a.s.l.",
+          "verbatimCoordinates": "29.0067°N, 97.9122°E",
+          "decimalLatitude": 29.0067,
+          "decimalLongitude": 97.9122,
+          "verbatimQuote": "CIB-CB23CY16, adult male, from Gula Township, Zayü County, Xizang Autonomous Region, China (29.0067°N, 97.9122°E, 2660 m a.s.l.), collected by the team of Boyang Wu in June 2023 ... Other non-type material. CIB-CB23CY17, adult male, from Gula Township, Zayü County, Xizang Autonomous Region, China (29.0067°N, 97.9122°E, 2660 m a.s.l.), collected by the team of Boyang Wu in June 2023",
+          "notes": "Merged Paratype CIB-CB23CY16 and Other non-type material CIB-CB23CY17 at identical coordinate (June 2023)."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "29.0067°N, 97.9122°E",
+          "reason": "duplicate",
+          "detail": "Other non-type material CIB-CB23CY17 of Diploderma gulaense at identical species+coordinate as Paratype CIB-CB23CY16; merged into single row."
+        }
+      ]
+    },
+    "04_vertebrates_pmc13749064_2026": {
+      "included": [
+        {
+          "scientificName": "Cobitis laterstriata",
+          "verbatimLocality": "Wanjia Township, Ningguo City, Anhui Province, from a tributary of the Shuiyangjiang River, which is a tributary of the Yangtze River, 130 m a.s.l.",
+          "verbatimCoordinates": "30.4045°N, 119.1441°E",
+          "decimalLatitude": 30.4045,
+          "decimalLongitude": 119.1441,
+          "verbatimQuote": "Holotype. • ASIZB 254919, 71.7 mm SL; Wanjia Township, Ningguo City, Anhui Province, from a tributary of the Shuiyangjiang River, which is a tributary of the Yangtze River (30.4045°N, 119.1441°E, 130 m a. s. l.); collected by Haojun Chen; August 21, 2025. Paratypes. 47 specimens • ASIZB 254918, 254920, 254934–254962, 254970–254985, 40.8–74.3 mm SL; same collection information as holotype.",
+          "notes": "Merged Holotype ASIZB 254919 and 47 paratypes (ASIZB 254918, 254920, 254934–254962, 254970–254985; August 21, 2025); same type locality coordinate also mentioned in Materials and methods."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "30.4045°N, 119.1441°E",
+          "reason": "duplicate",
+          "detail": "Repeated in Materials and methods ('Species collection, examination, and preservation') for the type locality of Cobitis laterstriata."
+        },
+        {
+          "verbatimCoordinates": "30.0308°N, 119.1239°E",
+          "reason": "comparative_material",
+          "detail": "Cobitis brevipinna (ASIZB 255004) from Tuankou Township, Linan District, Hangzhou City, Zhejiang Province, listed in 'Comparative materials'."
+        },
+        {
+          "verbatimCoordinates": "28.6051°N, 120.0772°E",
+          "reason": "comparative_material",
+          "detail": "Cobitis brevipinna (ASIZB 255005–255012) from Dongdu Village, Jinyun County, Lishui City, Zhejiang Province, listed in 'Comparative materials'."
+        },
+        {
+          "verbatimCoordinates": "29.7035°N, 117.7893°E",
+          "reason": "comparative_material",
+          "detail": "Cobitis nigrolinea (ASIZB 254876, 254965–254966, 254878–254880, 255019–255028) from Liukou Township, Xiuning County, Huangshan City, Anhui Province, listed in 'Comparative materials'."
+        },
+        {
+          "verbatimCoordinates": "28.8935°N, 118.1593°E",
+          "reason": "comparative_material",
+          "detail": "Cobitis xinjiangensis (ASIZB 254986–255001) from Zihu Township, Yushan County, Shangrao City, Jiangxi Province, listed in 'Comparative materials'."
+        }
+      ]
+    },
+    "04_vertebrates_pmc13526328_2026": {
+      "included": [
+        {
+          "scientificName": "Pristimantis cantrix",
+          "verbatimLocality": "Virgen Negra, 3,612 m, Carmelo, Tulcán, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.659583 N, 77.645 W",
+          "decimalLatitude": 0.659583,
+          "decimalLongitude": -77.645,
+          "verbatimQuote": "Holotype (Fig. 3). ZSFQ 4466 (adult male), collected on November 10, 2020, by Diego Batallas, and Marcelo Oliva, at Virgen Negra (0.659583 N, 77.645 W; 3,612 m), Carmelo, Tulcán, Carchi province, Ecuador.",
+          "notes": "Merged Holotype ZSFQ 4466 (10 Nov 2020) and Paratypes ZSFQ 4467 (same data), ZSFQ 4469, 4471 (12 Nov 2020), ZSFQ 4472, 4473 (13 Nov 2020), ZSFQ 4475 (14 Nov 2020) with same locality data."
+        },
+        {
+          "scientificName": "Pristimantis cantrix",
+          "verbatimLocality": "Cerro La Bretaña, 3,447 m, Fernández Salvador, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.5625 N, 77.711917 W",
+          "decimalLatitude": 0.5625,
+          "decimalLongitude": -77.711917,
+          "verbatimQuote": "ZSFQ 4451 (female), ZSFQ 4552, 4553 (males), collected on 21 February 2020. ZSFQ 4554 (male), ZSFQ 4555 (female), collected on 22 February 2020. ZSFQ 4556, 4557 (males), collected on 23 February 2020 by Diego Batallas, Gabriela Olmedo and Jaime Rosero at Cerro La Bretaña (0.5625 N, 77.711917 W; 3,447 m), Fernández Salvador, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4451, 4552, 4553 (21 Feb 2020), ZSFQ 4554, 4555 (22 Feb 2020), and ZSFQ 4556, 4557 (23 Feb 2020)."
+        },
+        {
+          "scientificName": "Pristimantis cantrix",
+          "verbatimLocality": "Cerro La Bretaña, 3,372 m, Fernández Salvador, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.564694 N, 77.712056 W",
+          "decimalLatitude": 0.564694,
+          "decimalLongitude": -77.712056,
+          "verbatimQuote": "ZSFQ 4558, 4559 (males), ZSFQ 4560 (female), collected on 24 February 2020. ZSFQ 4562, 4563 (males), collected on 25 February 2020 by Diego Batallas, Gabriela Olmedo and Jaime Rosero at Cerro La Bretaña (0.564694 N, 77.712056 W; 3,372 m), Fernández Salvador, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4558, 4559, 4560 (24 Feb 2020) and ZSFQ 4562, 4563 (25 Feb 2020)."
+        },
+        {
+          "scientificName": "Pristimantis cantrix",
+          "verbatimLocality": "Cerro La Bretaña, 3,255 m, Fernández Salvador, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.567 N, 77.71325 W",
+          "decimalLatitude": 0.567,
+          "decimalLongitude": -77.71325,
+          "verbatimQuote": "ZSFQ 4564, 4566, 4567, 4568, 4569 (males), collected on 27 February 2020. ZSFQ 4575 (male), collected on 29 February 2020 by Diego Batallas, Gabriela Olmedo and Jaime Rosero at Cerro La Bretaña (0.567 N, 77.71325 W; 3,255 m), Fernández Salvador, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4564, 4566, 4567, 4568, 4569 (27 Feb 2020) and ZSFQ 4575 (29 Feb 2020)."
+        },
+        {
+          "scientificName": "Pristimantis cantrix",
+          "verbatimLocality": "Loma La Esperanza, 3,019 m, San José-Chamizo, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.518806 N, 77.764028 W",
+          "decimalLatitude": 0.518806,
+          "decimalLongitude": -77.764028,
+          "verbatimQuote": "ZSFQ 4508, 4509 (males), collected on 12 January 2021. ZSFQ 4510 (male), ZSFQ 4511 (female), collected on 14 January 2021 by Diego Batallas, Roque Cerón and Luis Cuasquer at Loma La Esperanza (0.518806 N, 77.764028 W; 3,019 m), San José-Chamizo, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4508, 4509 (12 Jan 2021) and ZSFQ 4510, 4511 (14 Jan 2021)."
+        },
+        {
+          "scientificName": "Pristimantis cantrix",
+          "verbatimLocality": "Loma La Esperanza, 3,118 m, San José-Chamizo, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.515999 N, 77.769306 W",
+          "decimalLatitude": 0.515999,
+          "decimalLongitude": -77.769306,
+          "verbatimQuote": "ZSFQ 4512, 4513, 4514 (males), collected on 15 January 2021. ZSFQ 4517, 4518 (males), collected on 16 January 2021. ZSFQ 4520, 4521, 4522, 4523 (males), collected on 17 January 2021 by Diego Batallas, Roque Cerón and Luis Cuasquer at Loma La Esperanza (0.515999 N, 77.769306 W; 3,118 m), San José-Chamizo, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4512, 4513, 4514 (15 Jan 2021), ZSFQ 4517, 4518 (16 Jan 2021), and ZSFQ 4520, 4521, 4522, 4523 (17 Jan 2021)."
+        },
+        {
+          "scientificName": "Pristimantis carchi",
+          "verbatimLocality": "Morán, 3,076 m, Libertad, Espejo, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.76925 N, 78.042639 W",
+          "decimalLatitude": 0.76925,
+          "decimalLongitude": -78.042639,
+          "verbatimQuote": "Holotype (Fig. 8). ZSFQ 4502, adult male, collected on 25 March 2020 by Diego Batallas and Carlos Castro at Morán (0.76925 N, 78.042639 W; 3,076 m), Libertad, Espejo, Carchi province, Ecuador.",
+          "notes": "Merged Holotype ZSFQ 4502 and Paratype ZSFQ 4505 (same data as holotype; 25 March 2020)."
+        },
+        {
+          "scientificName": "Pristimantis carchi",
+          "verbatimLocality": "Morán, 2,950 m, Libertad, Espejo, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.764944 N, 78.043999 W",
+          "decimalLatitude": 0.764944,
+          "decimalLongitude": -78.043999,
+          "verbatimQuote": "ZSFQ 4484 (male), collected on 18 March 2020 by Diego Batallas and Carlos Castro at Morán (0.764944 N, 78.043999 W; 2,950 m), Libertad, Espejo, Carchi province, Ecuador.",
+          "notes": "Paratype ZSFQ 4484 (18 March 2020)."
+        },
+        {
+          "scientificName": "Pristimantis carchi",
+          "verbatimLocality": "Morán, 3,056 m, Libertad, Espejo, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.774444 N, 78.041528 W",
+          "decimalLatitude": 0.774444,
+          "decimalLongitude": -78.041528,
+          "verbatimQuote": "ZSFQ 4533, 4534 (males), collected on 10 February 2021; ZSFQ 4535, 4536, 4537, 4538 (males), collected on 11 February 2021; ZSFQ 4539, 4540 (males), ZSFQ 4541 (female), collected on 13 February 2021 by Diego Batallas and Carlos Castro at Morán (0.774444 N, 78.041528 W; 3,056 m), Libertad, Espejo, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4533, 4534 (10 Feb 2021), ZSFQ 4535–4538 (11 Feb 2021), and ZSFQ 4539–4541 (13 Feb 2021)."
+        },
+        {
+          "scientificName": "Pristimantis carchi",
+          "verbatimLocality": "Cerro La Bretaña, 3,150 m, Fernández Salvador, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.566694 N, 77.718278 W",
+          "decimalLatitude": 0.566694,
+          "decimalLongitude": -77.718278,
+          "verbatimQuote": "ZSFQ 4570, 4572 (males), ZSFQ 4573 (female), collected on 28 February 2020 by Diego Batallas, Gabriela Olmedo and Jaime Rosero at Cerro La Bretaña (0.566694 N, 77.718278 W; 3,150 m), Fernández Salvador, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4570, 4572, 4573 (28 Feb 2020)."
+        },
+        {
+          "scientificName": "Pristimantis carchi",
+          "verbatimLocality": "Cerro La Bretaña, 3,255 m, Fernández Salvador, Montúfar, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.567000 N, 77.713250 W",
+          "decimalLatitude": 0.567,
+          "decimalLongitude": -77.71325,
+          "verbatimQuote": "ZSFQ 4565, 4576, 4577, 4578 (males), ZSFQ 4579 (female), collected on 29 February 2020 by Diego Batallas, Gabriela Olmedo and Jaime Rosero at Cerro La Bretaña (0.567000 N, 77.713250 W; 3,255 m), Fernández Salvador, Montúfar, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4565, 4576, 4577, 4578, 4579 (29 Feb 2020). Sympatric at this coordinate with Pristimantis cantrix."
+        },
+        {
+          "scientificName": "Pristimantis carchi",
+          "verbatimLocality": "Camino Tufiño–Maldonado, 3,362 m, Tufiño, Tulcán, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.802778 N, 78.004667 W",
+          "decimalLatitude": 0.802778,
+          "decimalLongitude": -78.004667,
+          "verbatimQuote": "ZSFQ 4446 (male), collected on 22 January 2020; ZSFQ 4447 (male), collected on 23 January 2020; ZSFQ 4448, 4449, 4450 (males), collected on 24 January 2020; ZSFQ 4451, 4452, 4453 (males), collected on 25 January 2020 by Diego Batallas, Fernando Paguay and Valeria Ayo at Camino Tufiño–Maldonado (0.802778 N, 78.004667 W; 3,362 m), Tufiño, Tulcán, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4446 (22 Jan 2020), ZSFQ 4447 (23 Jan 2020), ZSFQ 4448–4450 (24 Jan 2020), and ZSFQ 4451–4453 (25 Jan 2020)."
+        },
+        {
+          "scientificName": "Pristimantis levi",
+          "verbatimLocality": "Morán, 2,895 m (and 2,784 m), Libertad, Espejo, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.768333 N, 78.051861 W",
+          "decimalLatitude": 0.768333,
+          "decimalLongitude": -78.051861,
+          "verbatimQuote": "Holotype (Fig. 10). ZSFQ 4498, adult male, collected on 25 March 2020 by Diego Batallas and Carlos Castro at Morán (0.768333 N, 78.051861 W; 2,895 m), Libertad, Espejo, Carchi province, Ecuador. ... ZSFQ 4497, 4500, 4501 (adult males), with same data as the holotype. ZSFQ 4485 (adult male), collected on 19 March 2020 by Diego Batallas and Carlos Castro at Morán (0.768333 N, 78.051861 W; 2,784 m), Libertad, Espejo, Carchi province, Ecuador.",
+          "notes": "Merged Holotype ZSFQ 4498 and Paratypes ZSFQ 4497, 4500, 4501 (25 March 2020, 2,895 m) with Paratype ZSFQ 4485 (19 March 2020, 2,784 m) sharing identical printed coordinates."
+        },
+        {
+          "scientificName": "Pristimantis levi",
+          "verbatimLocality": "Morán, 2,829 m, Libertad, Espejo, Carchi province, Ecuador",
+          "verbatimCoordinates": "0.768528 N, 78.055583 W",
+          "decimalLatitude": 0.768528,
+          "decimalLongitude": -78.055583,
+          "verbatimQuote": "ZSFQ 4489 (adult female), ZSFQ 4486, 4488 (adult males), collected on 19 March 2020 by Diego Batallas and Carlos Castro at Morán (0.768528 N, 78.055583 W; 2,829 m), Libertad, Espejo, Carchi province, Ecuador.",
+          "notes": "Merged Paratypes ZSFQ 4489, 4486, 4488 (19 March 2020)."
+        },
+        {
+          "scientificName": "Pristimantis marquezi",
+          "verbatimLocality": "San Francisco de Pioter, 3,411 m, Pioter, Tulcán, Carchi province, northern Ecuador",
+          "verbatimCoordinates": "0.679611 N, 77.797917 W",
+          "decimalLatitude": 0.679611,
+          "decimalLongitude": -77.797917,
+          "verbatimQuote": "Holotype (Fig. 12). ZSFQ 4429 (adult male), collected on 15 December 2020 by Diego Batallas, Franklin Rodríguez, and José Rodríguez at San Francisco de Pioter (0.679611 N, 77.797917 W; 3,411 m), Pioter, Tulcán, Carchi province, northern Ecuador.",
+          "notes": "Merged Holotype ZSFQ 4429 (15 Dec 2020) and Paratypes ZSFQ 4428, 4430 (15 Dec 2020, same data as holotype) plus ZSFQ 4426, 4427 (14 Dec 2020), ZSFQ 4431–4433 (16 Dec 2020), ZSFQ 4434–4436 (17 Dec 2020), and ZSFQ 4463 (10 Jun 2021) from the same locality."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "0.768333 N, 78.051861 W",
+          "reason": "duplicate",
+          "detail": "Paratype ZSFQ 4485 of Pristimantis levi (19 March 2020, 2,784 m) shares the identical printed coordinate pair as Holotype ZSFQ 4498; merged into single row."
+        }
+      ]
+    },
+    "05_marine_ecological_surveys_pmc13782978_2026": {
+      "included": [
+        {
+          "scientificName": "Phronima atlantica",
+          "verbatimLocality": "near Prasonisi, Aegean Sea, eastern Mediterranean",
+          "verbatimCoordinates": "35.880276°N, 27.766312°E",
+          "decimalLatitude": 35.880276,
+          "decimalLongitude": 27.766312,
+          "verbatimQuote": "Out of the nine stations (Fig. 1), P. atlantica was sampled in June 2025 near Prasonisi (35.880276°N, 27.766312°E) at 122 m from the shore where the maximum depth was 5 m",
+          "notes": "One male sampled via CARE light trap in June 2025 during Project M.A.R.E. 2025."
+        },
+        {
+          "scientificName": "Phronima atlantica",
+          "verbatimLocality": "near Skaloma, Aegean Sea, eastern Mediterranean",
+          "verbatimCoordinates": "38.017833°N, 22.904170°E",
+          "decimalLatitude": 38.017833,
+          "decimalLongitude": 22.90417,
+          "verbatimQuote": "and, in July 2025, near Skaloma (38.017833°N, 22.904170°E) at 10 m from the shore where the maximum depth was 22 m.",
+          "notes": "Two individuals (one male and one female) sampled via CARE light trap in July 2025 during Project M.A.R.E. 2025; merged into one species+coordinate record."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "35.880276° N, 27.766312°E",
+          "reason": "duplicate",
+          "detail": "Repeated in Figure 2 caption for Phronima atlantica sampled near Prasonisi."
+        },
+        {
+          "verbatimCoordinates": "38.017833° N, 22.904170°E",
+          "reason": "duplicate",
+          "detail": "Repeated in Figure 3 caption for Phronima atlantica sampled near Skaloma."
+        }
+      ]
+    },
+    "05_marine_ecological_surveys_pmc13397064_2026": {
+      "included": [
+        {
+          "scientificName": "Scina nana",
+          "verbatimLocality": "Ras Al Basit, north of Latakia, Syria, Mediterranean Sea, 200-500 m depth",
+          "verbatimCoordinates": "35.5103° N, 35.4711° E",
+          "decimalLatitude": 35.5103,
+          "decimalLongitude": 35.4711,
+          "verbatimQuote": "Sampling was conducted seasonally between March and December 2024 (Table 1) in two regions north of Latakia, Syria: Ras Al Basit (35.5103° N, 35.4711° E) and Umm Al-Tuyour (35.4553° N, 35.4902° E), (Fig. 1). ... Taxon: scientificName: Scina nana; ... Location: locationID: Latakia; waterBody: Mediterranean Sea; country: Syria; verbatimDepth: 200-500; ... verbatimCoordinates: 35.5103° N, 35.4711° E, and 35.4553° N, 35.4902° E; ... Event: eventDate: 2024 July",
+          "notes": "First record of Scina nana in the Mediterranean Sea; Materials block (3 females total across both Latakia stations, July 2024, B.H. Hasan leg., 200-500 m depth). Note: Scina similis is mentioned in Results without station-specific coordinates."
+        },
+        {
+          "scientificName": "Scina nana",
+          "verbatimLocality": "Umm Al-Tuyour, north of Latakia, Syria, Mediterranean Sea, 200-500 m depth",
+          "verbatimCoordinates": "35.4553° N, 35.4902° E",
+          "decimalLatitude": 35.4553,
+          "decimalLongitude": 35.4902,
+          "verbatimQuote": "Sampling was conducted seasonally between March and December 2024 (Table 1) in two regions north of Latakia, Syria: Ras Al Basit (35.5103° N, 35.4711° E) and Umm Al-Tuyour (35.4553° N, 35.4902° E), (Fig. 1). ... Taxon: scientificName: Scina nana; ... Location: locationID: Latakia; waterBody: Mediterranean Sea; country: Syria; verbatimDepth: 200-500; ... verbatimCoordinates: 35.5103° N, 35.4711° E, and 35.4553° N, 35.4902° E; ... Event: eventDate: 2024 July",
+          "notes": "First record of Scina nana in the Mediterranean Sea; Materials block (3 females total across both Latakia stations, July 2024, B.H. Hasan leg., 200-500 m depth)."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "35.5103° N, 35.4711° E",
+          "reason": "duplicate",
+          "detail": "Repeated in Materials and methods and duplicated in the Materials block verbatimCoordinateSystem field for Scina nana (Ras Al Basit)."
+        },
+        {
+          "verbatimCoordinates": "35.4553° N, 35.4902° E",
+          "reason": "duplicate",
+          "detail": "Repeated in Materials and methods and duplicated in the Materials block verbatimCoordinateSystem field for Scina nana (Umm Al-Tuyour)."
+        },
+        {
+          "verbatimCoordinates": "02°36’N, 03°27’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Atlantic from Zeidler and De Broyer (2009)."
+        },
+        {
+          "verbatimCoordinates": "33°23’S, 16°19’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Atlantic from Zeidler and De Broyer (2009)."
+        },
+        {
+          "verbatimCoordinates": "64°29’S, 85°27’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Indian Ocean off West Ice Shelf from Wagler (1927)."
+        },
+        {
+          "verbatimCoordinates": "04°05’S, 73°24’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Indian Ocean from Wagler (1927)."
+        },
+        {
+          "verbatimCoordinates": "02°38’S, 65°59’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Indian Ocean from Wagler (1927)."
+        },
+        {
+          "verbatimCoordinates": "03°24’S, 58°38’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Indian Ocean from Wagler (1927)."
+        },
+        {
+          "verbatimCoordinates": "03°26’S, 58°34’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Indian Ocean from Wagler (1927)."
+        },
+        {
+          "verbatimCoordinates": "04°34’S, 53°42’E",
+          "reason": "distribution_only",
+          "detail": "Literature distribution record of Scina nana in the Indian Ocean from Wagler (1927)."
+        }
+      ]
+    },
+    "05_marine_ecological_surveys_pmc13202218_2026": {
+      "included": [
+        {
+          "scientificName": "Calonectris borealis",
+          "verbatimLocality": "Graciosa, Central Group of the Azores Archipelago (North Atlantic)",
+          "verbatimCoordinates": "39°3′5″N 28°0′51″W",
+          "decimalLatitude": 39.051389,
+          "decimalLongitude": -28.014167,
+          "verbatimQuote": "We conducted this study across 11 colonies of Cory's shearwater, located on four islands within the Central Group of the Azores Archipelago (North Atlantic) (Fig. 1). The islands included in this study are Graciosa (39°3′5″N 28°0′51″W), Terceira (38°43′40″N 27°12′48″W), Pico (38°27′57″N 28°20′0″W) and Faial (38°34′57″N 28°42′17″W).",
+          "notes": "Primary 2025 survey island site confirming occupied nests (Ilhéu da Praia colony) of Calonectris borealis; island-level survey coordinate (individual nest coordinates archived externally in GBIF DwCA)."
+        },
+        {
+          "scientificName": "Calonectris borealis",
+          "verbatimLocality": "Terceira, Central Group of the Azores Archipelago (North Atlantic)",
+          "verbatimCoordinates": "38°43′40″N 27°12′48″W",
+          "decimalLatitude": 38.727778,
+          "decimalLongitude": -27.213333,
+          "verbatimQuote": "We conducted this study across 11 colonies of Cory's shearwater, located on four islands within the Central Group of the Azores Archipelago (North Atlantic) (Fig. 1). The islands included in this study are Graciosa (39°3′5″N 28°0′51″W), Terceira (38°43′40″N 27°12′48″W), Pico (38°27′57″N 28°20′0″W) and Faial (38°34′57″N 28°42′17″W).",
+          "notes": "Primary 2025 survey island site confirming occupied nests across 6 colonies (Agualva, Raminho, Serreta, Monte Brasil, Contendas, Chanoca) of Calonectris borealis."
+        },
+        {
+          "scientificName": "Calonectris borealis",
+          "verbatimLocality": "Pico, Central Group of the Azores Archipelago (North Atlantic)",
+          "verbatimCoordinates": "38°27′57″N 28°20′0″W",
+          "decimalLatitude": 38.465833,
+          "decimalLongitude": -28.333333,
+          "verbatimQuote": "We conducted this study across 11 colonies of Cory's shearwater, located on four islands within the Central Group of the Azores Archipelago (North Atlantic) (Fig. 1). The islands included in this study are Graciosa (39°3′5″N 28°0′51″W), Terceira (38°43′40″N 27°12′48″W), Pico (38°27′57″N 28°20′0″W) and Faial (38°34′57″N 28°42′17″W).",
+          "notes": "Primary 2025 survey island site confirming occupied nests across 2 colonies (Criação Velha and Ponta do Mistério) of Calonectris borealis."
+        },
+        {
+          "scientificName": "Calonectris borealis",
+          "verbatimLocality": "Faial, Central Group of the Azores Archipelago (North Atlantic)",
+          "verbatimCoordinates": "38°34′57″N 28°42′17″W",
+          "decimalLatitude": 38.5825,
+          "decimalLongitude": -28.704722,
+          "verbatimQuote": "We conducted this study across 11 colonies of Cory's shearwater, located on four islands within the Central Group of the Azores Archipelago (North Atlantic) (Fig. 1). The islands included in this study are Graciosa (39°3′5″N 28°0′51″W), Terceira (38°43′40″N 27°12′48″W), Pico (38°27′57″N 28°20′0″W) and Faial (38°34′57″N 28°42′17″W).",
+          "notes": "Primary 2025 survey island site confirming occupied nests across 2 colonies (Capelinhos and Castelo Branco) of Calonectris borealis."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "38.492 and 39.058 Latitude; -28.818 and -27.077 Longitude",
+          "reason": "distribution_only",
+          "detail": "Geographic coverage bounding box (lat/lon bounding range) for the Azores Central Group dataset."
+        }
+      ]
+    },
+    "06_negative_controls_pmc13893143_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13877117_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13578241_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13578756_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    }
+  }
+}

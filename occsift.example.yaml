@@ -1,0 +1,58 @@
+﻿# occsift configuration template
+# Switch between cloud APIs and local LLM servers in 1-2 lines.
+# Available presets:
+#   Cloud : air-outer | qianwenai | qianwenai-plan | openai | deepseek | qwen | gemini | openrouter | anthropic
+#   Local : ollama | vllm | lmstudio | custom
+#   Offline demo/test: mock
+
+llm:
+  provider: "air-outer"      # set AIR_OUTER_API_KEY and AIR_OUTER_MODEL in .env
+  model: "step-canvas-internal"
+  base_url: "https://co.air-outer.com/v1"
+  api_key: null              # auto-read from .env (AIR_OUTER_API_KEY)
+  temperature: 0.0
+  reasoning_effort: "low"
+  max_tokens: 16384
+  timeout_s: 120.0
+  max_retries: 2
+
+mineru:
+  enabled: false             # true = parse PDFs via MinerU API v4 (OCR + layout + tables)
+  api_base: "https://mineru.net/api/v4"
+  api_token: null            # null = auto-read .env / MINERU_API_KEY
+  model_version: "vlm"       # vlm | pipeline
+  is_ocr: true
+  enable_formula: true
+  enable_table: true
+  language: "ch"
+  poll_interval_s: 3.0
+  timeout_s: 300.0
+  cache_dir: ".occsift_mineru_cache"
+
+chunking:
+  strategy: "auto"           # auto | whole_document | chunked
+  whole_doc_max_chars: 24000 # send whole paper at once up to this size; fall back to chunked above
+  inherit_context: true       # inherit study-area and active-species context into fallback chunks
+  max_chars: 3500
+  overlap_chars: 400
+
+geocoding:
+  enabled: false             # true = geocode locality-only records that lack explicit coordinates
+  provider: "nominatim"      # nominatim | amap | auto | gazetteer
+  cache_path: ".occsift_geocache.json"
+  gazetteer_path: null       # path to local CSV gazetteer (name,latitude,longitude) when provider="gazetteer"
+  amap_api_key: null         # or set AMAP_API_KEY in .env
+  user_agent: "occsift/0.1"
+  timeout_s: 15.0
+
+taxonomy:
+  enabled: false             # true = resolve scientific names against GBIF Backbone API
+  cache_path: ".occsift_taxon_cache.json"
+  timeout_s: 10.0
+
+qc:
+  min_grounding_score: 0.70
+  coord_mismatch_deg: 0.05
+  outlier_mad_threshold: 3.5
+  min_records_for_outlier: 5
+

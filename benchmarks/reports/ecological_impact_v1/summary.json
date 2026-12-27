@@ -1,0 +1,123 @@
+{
+  "benchmark": "ecological_impact_v1",
+  "oa_corpus_100_run": "oa_corpus_100_step_v4",
+  "mee_eval_run": "mee_eval_v5",
+  "oa_corpus_100_records": 587,
+  "mee_eval_v5_records": 102,
+  "unique_scientific_names": 260,
+  "valid_wgs84_oa_100": 587,
+  "coordinate_format_distribution": {
+    "DD (decimal degrees)": 275,
+    "DMS (arc-second)": 221,
+    "DDM (arc-minute)": 91
+  },
+  "records_by_stratum": {
+    "01_plants": 106,
+    "02_fungi_lichens": 154,
+    "03_invertebrates": 121,
+    "04_vertebrates": 185,
+    "05_marine_ecological_surveys": 21,
+    "06_negative_controls": 0
+  },
+  "hitl_automation": {
+    "total_mentions": 877,
+    "auto_linked": 647,
+    "auto_excluded": 90,
+    "routed_to_review": 140,
+    "auto_resolved_pct": 84.04,
+    "negative_control_mentions": 0,
+    "negative_control_tokens": 0
+  },
+  "gbif_backbone": {
+    "resolved_total": 236,
+    "resolution_rate_pct": 90.77,
+    "match_types": {
+      "NONE": 24,
+      "EXACT": 97,
+      "HIGHERRANK": 131,
+      "FUZZY": 8
+    },
+    "synonyms_normalized": 10,
+    "kingdoms": {
+      "Animalia": 132,
+      "Fungi": 71,
+      "Plantae": 33
+    },
+    "taxon_ranks": {
+      "GENUS": 127,
+      "SPECIES": 101,
+      "SUBSPECIES": 4,
+      "KINGDOM": 3,
+      "VARIETY": 1
+    },
+    "unmatched_count": 24,
+    "unmatched_sample": [
+      "Absidia cupulata",
+      "Allolepista benekei",
+      "Balixentypesa oxwitzaensis",
+      "Breynia austroyunnanensis",
+      "Bryopsis nana",
+      "Diploderma gulaense",
+      "Glaucomycena silvopastoralis",
+      "Hua chui",
+      "Hua jinshaensis",
+      "Lactarius pallidobrunneus",
+      "Lactarius parviluteus",
+      "Microcallobius huanggongluei",
+      "Microcallobius liangxingchui",
+      "Microcallobius yuanxuezui",
+      "Microcallobius yushui"
+    ],
+    "api_errors": 0
+  },
+  "eoo_fidelity": [
+    {
+      "suite": "oa_expanded_v1 (mee_eval_v5)",
+      "available": true,
+      "eligible_species": 4,
+      "ratio_species": 4,
+      "mean_eoo_ratio": 1.0,
+      "papers_with_eoo": 4
+    },
+    {
+      "suite": "clean_final_v1 (mee_eval_v5)",
+      "available": true,
+      "eligible_species": 4,
+      "ratio_species": 4,
+      "mean_eoo_ratio": 1.0,
+      "papers_with_eoo": 2
+    },
+    {
+      "suite": "val_20 (oa_corpus_100_step_v4)",
+      "available": true,
+      "eligible_species": 8,
+      "ratio_species": 8,
+      "mean_eoo_ratio": 1.0,
+      "papers_with_eoo": 7
+    },
+    {
+      "suite": "final_test_20 (oa_corpus_100_step_v4)",
+      "available": true,
+      "eligible_species": 12,
+      "ratio_species": 11,
+      "mean_eoo_ratio": 0.8597,
+      "papers_with_eoo": 7
+    },
+    {
+      "suite": "final_blind_20 (oa_corpus_100_step_v4)",
+      "available": true,
+      "eligible_species": 12,
+      "ratio_species": 12,
+      "mean_eoo_ratio": 0.9069,
+      "papers_with_eoo": 6
+    },
+    {
+      "suite": "final_blind_20_b (oa_corpus_100_step_v4)",
+      "available": true,
+      "eligible_species": 26,
+      "ratio_species": 22,
+      "mean_eoo_ratio": 1.0,
+      "papers_with_eoo": 6
+    }
+  ]
+}

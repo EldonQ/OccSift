@@ -1,0 +1,1432 @@
+{
+  "benchmark": "oa_expanded_v1",
+  "date": "2026-12-25",
+  "annotation_status": "triple_ai_audited_no_human_signoff",
+  "provenance": {
+    "annotator_a": {
+      "annotator": "annotator_a",
+      "annotator_type": "independent_blind_subagent",
+      "date": "2026-12-25",
+      "subagent_ids": {
+        "plants_fungi": "d4470ddf-1281-4cfb-bca2-fdf13058a6d7",
+        "vertebrates_marine_negatives": "c6432f68-0ecf-4497-a617-5f99142c1ced"
+      },
+      "blind_to": [
+        "src/",
+        "benchmarks/runs/",
+        "output/",
+        "annotator_b"
+      ]
+    },
+    "annotator_b": {
+      "annotator": "annotator_b",
+      "annotator_type": "independent_blind_subagent",
+      "date": "2026-12-25",
+      "subagent_ids": {
+        "plants_fungi": "74069444-d0ce-426d-8430-fb9056383f35",
+        "vertebrates_marine_negatives": "c8bce6c0-cbb7-47d9-8981-b5c411b7cd3b"
+      },
+      "blind_to": [
+        "src/",
+        "benchmarks/runs/",
+        "output/",
+        "annotator_a"
+      ]
+    },
+    "adjudicator": "parent_agent_xml_verified",
+    "human_signoff_completed": false,
+    "human_spotcheck_packet": "benchmarks/oa_expanded_v1/annotation/human_spotcheck_packet.xlsx",
+    "third_pass_ai_audit_completed": true
+  },
+  "scope": "Primary target-study occurrences with explicitly printed latitude-longitude pairs (matching benchmarks/clean_final_v1/source_only_audit_notes.md). Duplicate vouchers/lots sharing the same (species, coordinate) are collapsed; comparative/historical museum vouchers, distribution-only ranges or speculative mentions, and non-focal host organisms are excluded.",
+  "iaa": {
+    "matching_key": "(paper_id, norm_species, round(decimalLatitude, 4), round(decimalLongitude, 4))",
+    "overall": {
+      "n_a": 38,
+      "n_b": 38,
+      "tp": 38,
+      "a_only": 0,
+      "b_only": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "jaccard": 1.0
+    },
+    "per_group": {
+      "plants": {
+        "n_a": 13,
+        "n_b": 13,
+        "tp": 13,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "papers": 3
+      },
+      "fungi": {
+        "n_a": 17,
+        "n_b": 17,
+        "tp": 17,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "papers": 3
+      },
+      "vertebrates_marine": {
+        "n_a": 8,
+        "n_b": 8,
+        "tp": 8,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "papers": 3
+      },
+      "negative_controls": {
+        "n_a": 0,
+        "n_b": 0,
+        "tp": 0,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "note": "exact_empty_agreement",
+        "papers": 3
+      }
+    },
+    "minor_locality_phrasing_diffs_count": 7,
+    "minor_locality_phrasing_diffs": [
+      {
+        "paper_id": "plants_pmc13887140_2026",
+        "scientificName": "Rhytidophyllum petionii",
+        "verbatimCoordinates": "18.330682°N, 72.272227°W",
+        "locality_a": "Haiti, Département du Sud, Massif de la Selle, Parc National la Visite, ravine ouest de Rivière Blanche",
+        "locality_b": "Département du Sud, Massif de la Selle, Parc National la Visite, ravine ouest de Rivière Blanche"
+      },
+      {
+        "paper_id": "vertebrates_marine_pmc13809980_2026",
+        "scientificName": "Hua chui",
+        "verbatimCoordinates": "28°36'36\"N, 104°17'23\"E",
+        "locality_a": "Yiliang County, Zhaotong City, Yunnan Province, China (Sampling site 2)",
+        "locality_b": "Yiliang County, Zhaotong City, Yunnan Province, China"
+      },
+      {
+        "paper_id": "vertebrates_marine_pmc13809980_2026",
+        "scientificName": "Hua jinshaensis",
+        "verbatimCoordinates": "27°49'11\"N, 104°28'30\"E",
+        "locality_a": "Shaonüping Village, Shuifu City, Yunnan Province, China (Sampling site 1)",
+        "locality_b": "Shaonüping Village, Shuifu City, Yunnan Province, China"
+      },
+      {
+        "paper_id": "vertebrates_marine_pmc13797743_2026",
+        "scientificName": "Lestidium serengeti",
+        "verbatimCoordinates": "07°24'S, 40°01'E",
+        "locality_a": "off Tanzania at Dar es Salaam, station 383",
+        "locality_b": "off Tanzania at Dar es Salaam"
+      },
+      {
+        "paper_id": "vertebrates_marine_pmc13797743_2026",
+        "scientificName": "Lestidium serengeti",
+        "verbatimCoordinates": "08°40'S, 40°07'E",
+        "locality_a": "southeast of Okuza Island, Tanzania, station 362",
+        "locality_b": "southeast of Okuza Island, Tanzania"
+      },
+      {
+        "paper_id": "vertebrates_marine_pmc13797743_2026",
+        "scientificName": "Lestidium serengeti",
+        "verbatimCoordinates": "10°21'S, 40°26'E",
+        "locality_a": "off Mbanja, Tanzania, station 356",
+        "locality_b": "off Mbanja, Tanzania"
+      },
+      {
+        "paper_id": "vertebrates_marine_pmc13797743_2026",
+        "scientificName": "Lestidium serengeti",
+        "verbatimCoordinates": "07°29'S, 39°58'E",
+        "locality_a": "off Samangila, Tanzania, station 381",
+        "locality_b": "off Samangila, Tanzania"
+      }
+    ],
+    "excluded_logging_diffs_count": 10,
+    "excluded_logging_diffs": [
+      {
+        "paper_id": "plants_pmc13883044_2026",
+        "verbatimCoordinates": "15°49'23\"N, 107°57'58\"E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      },
+      {
+        "paper_id": "fungi_pmc13839287_2026",
+        "verbatimCoordinates": "25°31'10\"–25°31'11\"N, 103°44'48\"–103°44'49\"E",
+        "reason_a": "duplicate",
+        "reason_b": "distribution_only",
+        "adjudicated_reason": "distribution_only",
+        "note": "Label difference (A=duplicate, B=distribution_only); adjudicated as distribution_only (study-site coordinate range spanning exact specimen points)."
+      },
+      {
+        "paper_id": "fungi_pmc13839287_2026",
+        "verbatimCoordinates": "25°31'10\"N, 103°44'48\"E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      },
+      {
+        "paper_id": "fungi_pmc13839318_2026",
+        "verbatimCoordinates": "30°42'N, 120°20'E",
+        "reason_a": "host_association",
+        "reason_b": "(not logged separately)",
+        "adjudicated_reason": "host_association",
+        "note": "Logged only by Annotator A (host_association)."
+      },
+      {
+        "paper_id": "fungi_pmc13839318_2026",
+        "verbatimCoordinates": "30°42'N, 120°20'E",
+        "reason_a": "missing_species",
+        "reason_b": "host_association",
+        "adjudicated_reason": "host_association",
+        "note": "Label difference (A=missing_species, B=host_association); adjudicated as host_association (associated fungal host Ophiocordyceps sp., also lacking species epithet)."
+      },
+      {
+        "paper_id": "fungi_pmc13839318_2026",
+        "verbatimCoordinates": "22°31'N, 100°02'E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      },
+      {
+        "paper_id": "fungi_pmc13839318_2026",
+        "verbatimCoordinates": "30°40'N, 120°21'E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      },
+      {
+        "paper_id": "fungi_pmc13839318_2026",
+        "verbatimCoordinates": "30°42'N, 120°20'E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      },
+      {
+        "paper_id": "fungi_pmc13883042_2026",
+        "verbatimCoordinates": "27°40'35\"N, 117°28'18\"E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      },
+      {
+        "paper_id": "fungi_pmc13883042_2026",
+        "verbatimCoordinates": "27°41'9.6\"N, 117°55'53.8\"E",
+        "reason_a": "(not logged separately)",
+        "reason_b": "duplicate",
+        "adjudicated_reason": "duplicate",
+        "note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+      }
+    ]
+  },
+  "boundary_case_adjudications": [
+    {
+      "paper_id": "plants_pmc13883044_2026",
+      "verbatimCoordinates": "18°43'27.45\"N, 110°04'51.00\"E",
+      "taxon": "Wenchengia alternifolia",
+      "decision": "exclude (comparative_material)",
+      "rationale": "Verified in XML under 'Additional specimens examined': 2018 Hainan herbarium voucher ZXX 18078 (KUN1437648!) of non-focal congener examined solely for morphological comparison with the new Vietnamese species W. oblongifolia."
+    },
+    {
+      "paper_id": "plants_pmc13887143_2026",
+      "verbatimCoordinates": "22°56'23.19\"N, 106°30'30.71\"E",
+      "taxon": "Breynia tsiangii",
+      "decision": "exclude (comparative_material)",
+      "rationale": "Verified in XML under 'Additional specimens examined': 2013 Guangxi voucher H. Z. Lü et al. 451025130315065LY (GXMG0104876) of comparative congener B. tsiangii; Jinping holotype (1959) of B. austroyunnanensis lacks printed coordinates and is omitted."
+    },
+    {
+      "paper_id": "fungi_pmc13839318_2026",
+      "verbatimCoordinates": "30°41'N, 120°20'E; 30°42'N, 120°20'E",
+      "taxon": "Ophiocordyceps sporangifera",
+      "decision": "include (co-occurring focal fungal taxon)",
+      "rationale": "Verified in XML: O. sporangifera is explicitly treated as a focal new Blattodea-host fungal taxon in this study with newly collected, morphologically examined, and DNA-sequenced vouchers (GMB 3220, GMB 3216, and DNA-confirmed stroma alongside P. sporangifericola holotype GMB 3221). Cockroach hosts (Margattea paratransversa, Margattea sp., Ectobiidae) and unidentified Ophiocordyceps sp. remain excluded."
+    },
+    {
+      "paper_id": "vertebrates_marine_pmc13831273_2026",
+      "verbatimCoordinates": "00°51'N, 112°06'E; 01°03'N, 113°02'E (Distribution repeat); 7 Appendix 1 vouchers",
+      "taxon": "Trimeresurus spp.",
+      "decision": "exclude (distribution_only / duplicate / comparative_material)",
+      "rationale": "Verified in XML: Lake Sentarum N.P. (00°51'N, 112°06'E) is speculative biogeographic discussion ('might well inhabit'); 01°03'N, 113°02'E in Distribution repeats the holotype type locality; 7 Appendix 1 coordinates belong to historical museum vouchers (among 332 preserved specimens) examined for morphological comparison (T. albolabris fario, T. hageni x3, T. sabahi sabahi, T. sumatranus x2)."
+    }
+  ],
+  "papers": {
+    "plants_pmc13883044_2026": {
+      "group": "plants",
+      "pmcid": "PMC13883044",
+      "doi": "10.3897/phytokeys.282.218821",
+      "title": "Wenchengia oblongifolia, a new species of the rare genus Wenchengia (Lamiaceae) from Vietnam",
+      "relative_path": "documents/plants/plants_pmc13883044_2026.xml",
+      "sha256": "380535c4033e0ae89dbef41f505e96fdea48a6f90cc50b3739db10a03e8f20b8",
+      "scanned_points_manifest": 3,
+      "included_count": 2,
+      "excluded_count": 2,
+      "iaa_included": {
+        "n_a": 2,
+        "n_b": 2,
+        "tp": 2,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "plants_pmc13883044_2026",
+          "group": "plants",
+          "scientificName": "Wenchengia oblongifolia",
+          "verbatimLocality": "Vietnam, Da Nang City: Ha Nha commune, Ngoc Thach Village, Huu Nien Mountain",
+          "verbatimCoordinates": "15°49'42\"N, 107°58'10\"E",
+          "decimalLatitude": 15.828333,
+          "decimalLongitude": 107.969444,
+          "verbatimQuote": "Vietnam • Da Nang City: Ha Nha commune, Ngoc Thach Village, Huu Nien Mountain, under evergreen broad-leaved forests on humus soil along both sides of the stream, 15°49'42\"N, 107°58'10\"E, alt. 443 m, 13 June 2024, Truong H.H. & Hoang S.T. 001 (Holotype: VAFS, barcode no. 8294).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype (VAFS 8294) of Wenchengia oblongifolia sp. nov., collected by study authors on 13 June 2024.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13883044_2026",
+          "group": "plants",
+          "scientificName": "Wenchengia oblongifolia",
+          "verbatimLocality": "Vietnam, Da Nang City: Ha Nha Commune (previously Dai Hong commune)",
+          "verbatimCoordinates": "15°49'23\"N, 107°57'58\"E",
+          "decimalLatitude": 15.823056,
+          "decimalLongitude": 107.966111,
+          "verbatimQuote": "Wenchengia oblongifolia: Vietnam • Da Nang City: Ha Nha Commune (previously Dai Hong commune), under evergreen broad-leaved forests on sandstone, 15°49'23\"N, 107°57'58\"E, alt. 400–600 m, 26 August 2024, Hap Hoang Truong, HH-QN 49 (HN), HH-QN 50 (HN).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimens examined (vouchers HH-QN 49 and HH-QN 50 collapsed into one row), collected by study author Hap Hoang Truong on 26 August 2024; distinct coordinate pair from holotype.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "plants_pmc13883044_2026",
+          "group": "plants",
+          "verbatimCoordinates": "18°43'27.45\"N, 110°04'51.00\"E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Previously collected comparative herbarium specimen of Wenchengia alternifolia (China, Hainan Province, Wanning County, Nanlin Farm, 22 May 2018, ZXX 18078, KUN1437648!) examined only for morphological comparison with the new species, not collected by this study's 2024 Vietnam fieldwork. | B: Pre-existing 2018 herbarium specimen (ZXX 18078, KUN1437648) of non-focal congener Wenchengia alternifolia from Wanning County, Hainan, China, examined solely for morphological comparison against the new species W. oblongifolia.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "plants_pmc13883044_2026",
+          "group": "plants",
+          "verbatimCoordinates": "15°49'23\"N, 107°57'58\"E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Second voucher HH-QN 50 (HN) of Wenchengia oblongifolia sharing identical taxon, locality, and coordinates with HH-QN 49 (HN); deduplicated into a single included record.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        }
+      ]
+    },
+    "plants_pmc13887140_2026": {
+      "group": "plants",
+      "pmcid": "PMC13887140",
+      "doi": "10.3897/phytokeys.282.209791",
+      "title": "Three new endemic species of Rhytidophyllum (Gesneriaceae) from Hispaniola",
+      "relative_path": "documents/plants/plants_pmc13887140_2026.xml",
+      "sha256": "7b697859b159a84698d69e15586ab537c3dcc22064a791fdd2ce0292832f56b1",
+      "scanned_points_manifest": 9,
+      "included_count": 10,
+      "excluded_count": 0,
+      "iaa_included": {
+        "n_a": 10,
+        "n_b": 10,
+        "tp": 10,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum flavivillosum",
+          "verbatimLocality": "Dominican Republic, Peravia: Cordillera Central, Parque Nacional Padre Luis Quinn, primary road from the village of El Manaclar",
+          "verbatimCoordinates": "18°24'50.1\"N, 70°23'15.87\"W",
+          "decimalLatitude": 18.413917,
+          "decimalLongitude": -70.387742,
+          "verbatimQuote": "Dominican Republic. • Peravia: Cordillera Central, Parque Nacional Padre Luis Quinn, primary road from the village of El Manaclar, 18°24'50.1\"N, 70°23'15.87\"W, 1,412 m alt., 2 Feb 2023, John L. Clark & Yommi Piña 17371 (holotype: SEL! [barcode SEL082601]; isotypes: BM, BRIT, E, F, FLAS, G, JBSD, MO, MT, NY, US! [barcode US04097132]).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype and isotypes (John L. Clark & Yommi Piña 17371) collapsed into one row.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum flavivillosum",
+          "verbatimLocality": "Dominican Republic, San José de Ocoa, Cordillera Central, Pinar Grande, Corozo, ca. 3 km before arriving at the village of Rancho Arriba",
+          "verbatimCoordinates": "18°39'16.4\"N, 70°28'3.22\"W",
+          "decimalLatitude": 18.654556,
+          "decimalLongitude": -70.467561,
+          "verbatimQuote": "Dominican Republic. • San José de Ocoa, Cordillera Central, Pinar Grande, Corozo, ca. 3 km before arriving at the village of Rancho Arriba, 18°39'16.4\"N, 70°28'3.22\"W, 710 m alt., 5 Feb 2023, John L. Clark & Theodoro Clase 17381 (E, FLAS, G, JBSD, MO, MT, NY, SEL, US).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (John L. Clark & Theodoro Clase 17381).",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum petionii",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Selle, Parc National la Visite, aire de Berac",
+          "verbatimCoordinates": "18.328003, -72.293227",
+          "decimalLatitude": 18.328003,
+          "decimalLongitude": -72.293227,
+          "verbatimQuote": "Haiti. • Département du Sud, Massif de la Selle, Parc National la Visite, aire de Berac, 18.328003, -72.293227, 1,639 m alt., 20 May 2014, F. Lambert & S. Joly 2014-022 (holotype: MT! [accession MT00194248]; isotype: SEL!).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype and isotype (F. Lambert & S. Joly 2014-022) collapsed into one row.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum petionii",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Selle, Parc National la Visite, ravine ouest de Rivière Blanche",
+          "verbatimCoordinates": "18.330682°N, 72.272227°W",
+          "decimalLatitude": 18.330682,
+          "decimalLongitude": -72.272227,
+          "verbatimQuote": "Département du Sud, Massif de la Selle, Parc National la Visite, ravine ouest de Rivière Blanche, 18.330682°N, 72.272227°W, 1,651 m alt., 19 May 2014, F. Lambert and S. Joly 2014-017 (MT).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (F. Lambert and S. Joly 2014-017); country Haiti from taxon treatment context.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='Haiti, Département du Sud, Massif de la Selle, Parc National la Visite, ravine ouest de Rivière Blanche' | B='Département du Sud, Massif de la Selle, Parc National la Visite, ravine ouest de Rivière Blanche'"
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum rubrum",
+          "verbatimLocality": "Haiti, Département du Sud, trail from Saint-Louis-du-Sud towards village of Grand-Fond and the elongate ridge to an abandoned fort called Bonnet Carré",
+          "verbatimCoordinates": "18°19'41\"N, 73°27'15\"W",
+          "decimalLatitude": 18.328056,
+          "decimalLongitude": -73.454167,
+          "verbatimQuote": "Haiti. • Département du Sud, trail from Saint-Louis-du-Sud towards village of Grand-Fond and the elongate ridge to an abandoned fort called Bonnet Carré, 18°19'41\"N, 73°27'15\"W, 300–1,189 m alt., 6 Jan 2015, John L. Clark, W. Cinea, M. Sturla & D. Cevelorme 14319 (holotype: SEL! [barcode SEL069343]; isotypes: FLAS, G, JBSD, MO, MT, NY, US! [barcode US0102092]).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype and isotypes (John L. Clark et al. 14319) collapsed into one row.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum rubrum",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Hotte, Parc National Pic Macaya, southern slopes of Morne Formon, near Ville Formon",
+          "verbatimCoordinates": "18°20'59\"N, 74°1'22\"W",
+          "decimalLatitude": 18.349722,
+          "decimalLongitude": -74.022778,
+          "verbatimQuote": "Haiti. • Département du Sud, Massif de la Hotte, Parc National Pic Macaya, southern slopes of Morne Formon, near Ville Formon, 18°20'59\"N, 74°1'22\"W, 1,300–1,700 m alt., 11 Jan 2015, J.L. Clark et al. 14387 (JBSD, SEL, US).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (J.L. Clark et al. 14387).",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum rubrum",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Hotte, Parc National Pic Macaya, summit and saddle between Pic Formon and Pic Macaya",
+          "verbatimCoordinates": "18°22'33\"N, 74°1'44\"W",
+          "decimalLatitude": 18.375833,
+          "decimalLongitude": -74.028889,
+          "verbatimQuote": "• Département du Sud, Massif de la Hotte, Parc National Pic Macaya, summit and saddle between Pic Formon and Pic Macaya, 18°22'33\"N, 74°1'44\"W, 1,933–2,347 m alt., 12 Jan 2015, J.L. Clark et al. 14434 (SEL, US).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (J.L. Clark et al. 14434).",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum rubrum",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Hotte, Parc National Pic Macaya, bois Durand",
+          "verbatimCoordinates": "18.324202°N, 74.026959°W",
+          "decimalLatitude": 18.324202,
+          "decimalLongitude": -74.026959,
+          "verbatimQuote": "• Département du Sud, Massif de la Hotte, Parc National Pic Macaya, bois Durand, 18.324202°N, 74.026959°W, 1,681 m alt., 16 May 2014, F. Lambert et al. 2014-14 (MT).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (F. Lambert et al. 2014-14).",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum rubrum",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Hotte, Parc National Pic Macaya, Morne Cavalier",
+          "verbatimCoordinates": "18.32427°N, 74.02701°W",
+          "decimalLatitude": 18.32427,
+          "decimalLongitude": -74.02701,
+          "verbatimQuote": "• Département du Sud, Massif de la Hotte, Parc National Pic Macaya, Morne Cavalier, 18.32427°N, 74.02701°W, 1,186 m alt., 22 Jan 2018, S. Joly et al. 1112 (MT).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (S. Joly et al. 1112); distinct coordinate pair from S. Joly et al. 1131 at Morne Cavalier.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "plants_pmc13887140_2026",
+          "group": "plants",
+          "scientificName": "Rhytidophyllum rubrum",
+          "verbatimLocality": "Haiti, Département du Sud, Massif de la Hotte, Parc National Pic Macaya, Morne Cavalier",
+          "verbatimCoordinates": "18.34962°N, 74.02160°W",
+          "decimalLatitude": 18.34962,
+          "decimalLongitude": -74.0216,
+          "verbatimQuote": "• Département du Sud, Massif de la Hotte, Parc National Pic Macaya, Morne Cavalier, 18.34962°N, 74.02160°W, 1,692 m alt., 28 Jan 2018, S. Joly et al. 1131 (MT).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (S. Joly et al. 1131); distinct coordinate pair from S. Joly et al. 1112 at Morne Cavalier.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "plants_pmc13887143_2026": {
+      "group": "plants",
+      "pmcid": "PMC13887143",
+      "doi": "10.3897/phytokeys.282.217528",
+      "title": "Breynia austroyunnanensis (Phyllanthaceae), a new species from Yunnan, China, with clarification of the distribution of B. repanda",
+      "relative_path": "documents/plants/plants_pmc13887143_2026.xml",
+      "sha256": "e83f4243b2b9b41e5c54509a318f01891132a48974522eb6b1bdef889a65f7f4",
+      "scanned_points_manifest": 2,
+      "included_count": 1,
+      "excluded_count": 1,
+      "iaa_included": {
+        "n_a": 1,
+        "n_b": 1,
+        "tp": 1,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "plants_pmc13887143_2026",
+          "group": "plants",
+          "scientificName": "Breynia austroyunnanensis",
+          "verbatimLocality": "China, Yunnan Province, Wenshan Zhuang and Miao Autonomous Prefecture, Malipo County, Malipo Town, Xiaxinqing",
+          "verbatimCoordinates": "23°02'24.72\"N, 104°43'29.64\"E",
+          "decimalLatitude": 23.0402,
+          "decimalLongitude": 104.7249,
+          "verbatimQuote": "Breynia austroyunnanensis. China • Yunnan Province, Wenshan Zhuang and Miao Autonomous Prefecture, Malipo County, Malipo Town, Xiaxinqing, 23°02'24.72\"N, 104°43'29.64\"E, 881.97 m a.s.l., 11 April 2026, flowering and fruiting, H. L. Zhang et al. XXQ86 (YUKU, SWI).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (H. L. Zhang et al. XXQ86, collected 11 April 2026 by study authors); note that the 1959 Jinping County holotype (1109) has no printed coordinates and is omitted.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "plants_pmc13887143_2026",
+          "group": "plants",
+          "verbatimCoordinates": "22°56'23.19\"N, 106°30'30.71\"E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Comparative herbarium specimen of Breynia tsiangii (China, Guangxi, Baise City, Jingxi County, Bangliang Nature Reserve, 15 March 2013, H. Z. Lü et al. 451025130315065LY, GXMG0104876) collected prior to this study by non-authors and examined only for morphological comparison with B. austroyunnanensis. | B: Pre-existing 2013 herbarium specimen (H. Z. Lü et al. 451025130315065LY, GXMG0104876) of non-focal congener Breynia tsiangii from Jingxi County, Guangxi, examined solely for morphological comparison with the new species B. austroyunnanensis.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        }
+      ]
+    },
+    "fungi_pmc13839287_2026": {
+      "group": "fungi",
+      "pmcid": "PMC13839287",
+      "doi": "10.3897/mycokeys.144.208962",
+      "title": "Qujingunimyces erythrinae gen. et sp. nov. (Didymosphaeriaceae, Pleosporales) associated with leaf spots of Erythrina crista-galli from Yunnan Province, China",
+      "relative_path": "documents/fungi/fungi_pmc13839287_2026.xml",
+      "sha256": "003074709ee442709493c0dd9e12253b5af9384de8c4e5a4a1049c4a599b149b",
+      "scanned_points_manifest": 2,
+      "included_count": 2,
+      "excluded_count": 4,
+      "iaa_included": {
+        "n_a": 2,
+        "n_b": 2,
+        "tp": 2,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "fungi_pmc13839287_2026",
+          "group": "fungi",
+          "scientificName": "Qujingunimyces erythrinae",
+          "verbatimLocality": "China, Yunnan Province, Qujing City, Qilin District, Qujing Normal University Garden",
+          "verbatimCoordinates": "25°31'11\"N, 103°44'49\"E",
+          "decimalLatitude": 25.519722,
+          "decimalLongitude": 103.746944,
+          "verbatimQuote": "China • Yunnan Province, Qujing City, Qilin District, Qujing Normal University Garden (25°31'11\"N, 103°44'49\"E), on symptomatic leaves of Erythrina crista-galli with leaf spots, 24 November 2025, Q.J. Shang, QS151 (HKAS 155205, holotype, ex-holotype GMBCC 2546; GMB-W1599, isotype).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype (HKAS 155205), isotype (GMB-W1599), and ex-holotype culture (GMBCC 2546) from gathering QS151 collapsed into one row.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839287_2026",
+          "group": "fungi",
+          "scientificName": "Qujingunimyces erythrinae",
+          "verbatimLocality": "China, Yunnan Province, Qujing City, Qilin District, Qujing Normal University Garden",
+          "verbatimCoordinates": "25°31'10\"N, 103°44'48\"E",
+          "decimalLatitude": 25.519444,
+          "decimalLongitude": 103.746667,
+          "verbatimQuote": "China • Yunnan Province, Qujing City, Qilin District, Qujing Normal University Garden (25°31'10\"N, 103°44'48\"E), on symptomatic leaves of Erythrina crista-galli with leaf spots, 24 November 2025, QS152 (HKAS 155206, paratype, ex-paratype GMBCC 2547; GMB-W1600, paratype). ibid., QS153 (HKAS 155207, paratype, ex-paratype GMBCC 2548; GMB-W1601, paratype). ibid., 20 July 2025, QS150 (HKAS 155204, paratype, ex-paratype GMBCC 2545; GMB-W1598, paratype).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Paratypes QS152, QS153, and QS150 (with ibid.) sharing exact same species, locality, and coordinates collapsed into one row; distinct coordinate pair from holotype.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "fungi_pmc13839287_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "25°31'11\"N, 103°44'49\"E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host plant Erythrina crista-galli excluded per scope; only the target fungus Qujingunimyces erythrinae is included. | B: Erythrina crista-galli is the cultivated ornamental host plant of focal fungus Qujingunimyces erythrinae (QS151), not a focal organism.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839287_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "25°31'10\"N, 103°44'48\"E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host plant Erythrina crista-galli excluded per scope; only the target fungus Qujingunimyces erythrinae is included. | B: Erythrina crista-galli is the cultivated ornamental host plant of focal fungus Qujingunimyces erythrinae (QS152, QS153, QS150), not a focal organism.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839287_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "25°31'10\"–25°31'11\"N, 103°44'48\"–103°44'49\"E",
+          "reason_a": "duplicate",
+          "reason_b": "distribution_only",
+          "adjudicated_reason": "distribution_only",
+          "detail": "A: Bounding range in Materials and methods summarizing the two exact specimen coordinate pairs reported under Material examined and Other specimens (and also only mentions host Erythrina crista-galli without naming the fungal species). | B: Study-site coordinate range in Materials and Methods spanning the two exact specimen point coordinates reported in Taxonomy.",
+          "adjudication_note": "Label difference (A=duplicate, B=distribution_only); adjudicated as distribution_only (study-site coordinate range spanning exact specimen points)."
+        },
+        {
+          "paper_id": "fungi_pmc13839287_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "25°31'10\"N, 103°44'48\"E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Additional paratypes QS153 (HKAS 155207) and QS150 (HKAS 155204) cited with 'ibid.' share identical taxon, locality, and coordinates with QS152; deduplicated into a single included record.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        }
+      ]
+    },
+    "fungi_pmc13839318_2026": {
+      "group": "fungi",
+      "pmcid": "PMC13839318",
+      "doi": "10.3897/mycokeys.144.214572",
+      "title": "Two new fungal species (Hypocreales) associated with cockroaches from China and Laos: a putative hyperparasitic association, host associations, and new country records",
+      "relative_path": "documents/fungi/fungi_pmc13839318_2026.xml",
+      "sha256": "8b82734ff611eb254eb3670d973a504a0c71cece1d5fbebc8d18dd8baa84fdfc",
+      "scanned_points_manifest": 8,
+      "included_count": 10,
+      "excluded_count": 12,
+      "iaa_included": {
+        "n_a": 10,
+        "n_b": 10,
+        "tp": 10,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps blattae",
+          "verbatimLocality": "China, Yunnan Province, Pu’er City",
+          "verbatimCoordinates": "22°31'N, 100°02'E",
+          "decimalLatitude": 22.516667,
+          "decimalLongitude": 100.033333,
+          "verbatimQuote": "China • Yunnan Province, Pu’er City (22°31'N, 100°02'E, elevation 1,134 m), on Margattea paratransversa (Blattodea: Ectobiidae: Pseudophyllodromiinae) from forest-floor leaf litter, July 2024, collected by Yao Wang (GMB 3210, 3212).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "New country record for China; two vouchers (GMB 3210, 3212) sharing identical species, locality, and coordinates collapsed into one row.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps blattae",
+          "verbatimLocality": "Laos, Oudomxay Province, Muang Xay City",
+          "verbatimCoordinates": "20°41'N, 101°59'E",
+          "decimalLatitude": 20.683333,
+          "decimalLongitude": 101.983333,
+          "verbatimQuote": "Laos • Oudomxay Province, Muang Xay City (20°41'N, 101°59'E, elevation 1032 m), on Margattea paratransversa from forest-floor leaf litter, August 2024, collected by Yao Wang (GMB 3211).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "New country record for Laos (GMB 3211).",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps parablattae",
+          "verbatimLocality": "China, Yunnan Province, Pu’er City",
+          "verbatimCoordinates": "22°29'N, 99°58'E",
+          "decimalLatitude": 22.483333,
+          "decimalLongitude": 99.966667,
+          "verbatimQuote": "China • Yunnan Province, Pu’er City (22°29'N, 99°58'E, elevation 1088 m), on Margattea sp. (Blattodea: Ectobiidae: Pseudophyllodromiinae) collected from forest-floor leaf litter, June 2025, Yunli Wang (holotype: GMB 3213).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype (GMB 3213) of Ophiocordyceps parablattae sp. nov.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps parablattae",
+          "verbatimLocality": "China, Yunnan Province, Pu’er City",
+          "verbatimCoordinates": "22°10'N, 99°55'E",
+          "decimalLatitude": 22.166667,
+          "decimalLongitude": 99.916667,
+          "verbatimQuote": "China • Yunnan Province, Pu’er City (22°10'N, 99°55'E, elevation 1,164 m), on Margattea sp. from forest-floor leaf litter, June 2025, Hui Chen (paratype: GMB 3214).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Paratype (GMB 3214); distinct coordinate pair from holotype and GMB 3215 despite same city name.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps parablattae",
+          "verbatimLocality": "China, Yunnan Province, Pu’er City",
+          "verbatimCoordinates": "23°29'N, 99°59'E",
+          "decimalLatitude": 23.483333,
+          "decimalLongitude": 99.983333,
+          "verbatimQuote": "Yunnan Province, Pu’er City (23°29'N, 99°59'E, elevation 1287 m), on Margattea sp. from forest-floor leaf litter, June 2025, Liping Zhu (GMB 3215).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Other material examined (GMB 3215); distinct coordinate pair from holotype and paratype.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Pleurocordyceps marginaliradians",
+          "verbatimLocality": "China, Zhejiang Province, Huzhou City, Hanshan Scenic Area",
+          "verbatimCoordinates": "30°40'N, 120°21'E",
+          "decimalLatitude": 30.666667,
+          "decimalLongitude": 120.35,
+          "verbatimQuote": "China • Zhejiang Province, Huzhou City, Hanshan Scenic Area (30°40'N, 120°21'E, elevation 4 m). Isolated from a cockroach (Blattodea: Ectobiidae) in forest-floor soil, June 2025, Kun Zhang (GMB 3217, GMB 3218; living cultures GMBC 3217, GMBC 3218).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "New Blattodea host record; vouchers GMB 3217 and GMB 3218 (cultures GMBC 3217, GMBC 3218) collapsed into one row.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Pleurocordyceps sporangifericola",
+          "verbatimLocality": "China, Zhejiang Province, Huzhou City, Hanshan Scenic Area",
+          "verbatimCoordinates": "30°41'N, 120°20'E",
+          "decimalLatitude": 30.683333,
+          "decimalLongitude": 120.333333,
+          "verbatimQuote": "China • Zhejiang Province, Huzhou City, Hanshan Scenic Area (30°41'N, 120°20'E, elevation 4.8 m). Isolated from sclerotia of Ophiocordyceps sporangifera parasitizing a cockroach (Blattodea: Ectobiidae) in forest-floor soil... June 2025, collected by Kun Zhang (holotype: GMB 3221; ex-type living culture: GMBC 3221).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype (GMB 3221; ex-type living culture GMBC 3221) of Pleurocordyceps sporangifericola sp. nov.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps sporangifera",
+          "verbatimLocality": "China, Zhejiang Province, Huzhou City, Hanshan Scenic Area",
+          "verbatimCoordinates": "30°41'N, 120°20'E",
+          "decimalLatitude": 30.683333,
+          "decimalLongitude": 120.333333,
+          "verbatimQuote": "China • Zhejiang Province, Huzhou City, Hanshan Scenic Area (30°41'N, 120°20'E, elevation 4.8 m). Isolated from sclerotia of Ophiocordyceps sporangifera parasitizing a cockroach (Blattodea: Ectobiidae) in forest-floor soil. The stroma of O. sporangifera was not colonized by the new species; a Hirsutella-like anamorph of O. sporangifera was observed on the stromatal surface, and the identity of O. sporangifera was confirmed by DNA sequences amplified from the stroma. June 2025, collected by Kun Zhang",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "One of the 5 focal fungal taxa collected, morphologically examined, and 5-locus DNA sequenced in this study (Table 1; new Blattodea host record), co-occurring with hyperparasitic P. sporangifericola (holotype GMB 3221) at this site.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Pleurocordyceps sporangifericola",
+          "verbatimLocality": "China, Zhejiang Province, Huzhou City, Hanshan Scenic Area",
+          "verbatimCoordinates": "30°42'N, 120°20'E",
+          "decimalLatitude": 30.7,
+          "decimalLongitude": 120.333333,
+          "verbatimQuote": "China • Zhejiang Province, Huzhou City, Hanshan Scenic Area (30°42'N, 120°20'E, elevation 3.4 m), isolated from sclerotia of Ophiocordyceps sporangifera parasitizing a cockroach (Blattodea: Ectobiidae) in forest-floor soil, June 2025, collected by Kun Zhang (paratype: GMB 3219, associated Ophiocordyceps sporangifera specimen: GMB 3220); associated Ophiocordyceps sporangifera specimen: GMB 3216. Ibid., on Ophiocordyceps sp. (both sclerotia and stromata colonized) parasitizing a cockroach, same collector and collection date; vouchers GMB 3240, GMB 3241.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Paratype (GMB 3219) and ibid. vouchers (GMB 3240, GMB 3241) collapsed into one row; distinct coordinate pair from holotype.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "scientificName": "Ophiocordyceps sporangifera",
+          "verbatimLocality": "China, Zhejiang Province, Huzhou City, Hanshan Scenic Area",
+          "verbatimCoordinates": "30°42'N, 120°20'E",
+          "decimalLatitude": 30.7,
+          "decimalLongitude": 120.333333,
+          "verbatimQuote": "China • Zhejiang Province, Huzhou City, Hanshan Scenic Area (30°42'N, 120°20'E, elevation 3.4 m), isolated from sclerotia of Ophiocordyceps sporangifera parasitizing a cockroach (Blattodea: Ectobiidae) in forest-floor soil, June 2025, collected by Kun Zhang (paratype: GMB 3219, associated Ophiocordyceps sporangifera specimen: GMB 3220); associated Ophiocordyceps sporangifera specimen: GMB 3216.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "One of the 5 focal fungal taxa collected, vouchered (GMB 3220, GMB 3216 collapsed into one row), morphologically examined (Fig. 4C and Notes), and 5-locus DNA sequenced in this study (Table 1; new Blattodea host record).",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "22°31'N, 100°02'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host cockroach Margattea paratransversa excluded per scope; only target fungus Ophiocordyceps blattae is included. | B: Margattea paratransversa is the cockroach host insect of focal fungus Ophiocordyceps blattae (GMB 3210, 3212), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "20°41'N, 101°59'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host cockroach Margattea paratransversa excluded per scope; only target fungus Ophiocordyceps blattae is included. | B: Margattea paratransversa is the cockroach host insect of focal fungus Ophiocordyceps blattae (GMB 3211), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "22°29'N, 99°58'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host cockroach Margattea sp. excluded per scope (also lacks species epithet). | B: Margattea sp. is the cockroach host insect of focal fungus Ophiocordyceps parablattae (GMB 3213), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "22°10'N, 99°55'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host cockroach Margattea sp. excluded per scope (also lacks species epithet). | B: Margattea sp. is the cockroach host insect of focal fungus Ophiocordyceps parablattae (GMB 3214), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "23°29'N, 99°59'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Host cockroach Margattea sp. excluded per scope (also lacks species epithet). | B: Margattea sp. is the cockroach host insect of focal fungus Ophiocordyceps parablattae (GMB 3215), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "30°40'N, 120°21'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Unidentified host cockroach (Blattodea: Ectobiidae) excluded per scope. | B: Unidentified cockroach (Blattodea: Ectobiidae) is the host insect of focal fungus Pleurocordyceps marginaliradians (GMB 3217, 3218), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "30°41'N, 120°20'E",
+          "reason_a": "host_association",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Unidentified host cockroach (Blattodea: Ectobiidae) excluded per scope. | B: Unidentified cockroach (Blattodea: Ectobiidae) is the host insect of focal fungi Ophiocordyceps sporangifera and Pleurocordyceps sporangifericola (GMB 3221), not a focal taxon.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "30°42'N, 120°20'E",
+          "reason_a": "host_association",
+          "reason_b": "",
+          "adjudicated_reason": "host_association",
+          "detail": "Unidentified host cockroach (Blattodea: Ectobiidae) excluded per scope.",
+          "adjudication_note": "Logged only by Annotator A (host_association)."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "30°42'N, 120°20'E",
+          "reason_a": "missing_species",
+          "reason_b": "host_association",
+          "adjudicated_reason": "host_association",
+          "detail": "A: Associated fungal host Ophiocordyceps sp. (vouchers GMB 3240, GMB 3241) could not be identified to species level. | B: Unidentified cockroach (Blattodea: Ectobiidae) and overgrown unidentified fungal host Ophiocordyceps sp. (associated with GMB 3240, GMB 3241) are non-focal host associations.",
+          "adjudication_note": "Label difference (A=missing_species, B=host_association); adjudicated as host_association (associated fungal host Ophiocordyceps sp., also lacking species epithet)."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "22°31'N, 100°02'E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Second voucher GMB 3212 of Ophiocordyceps blattae shares identical taxon, locality, and coordinates with GMB 3210; deduplicated into a single included record.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "30°40'N, 120°21'E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Second voucher GMB 3218 (GMBC 3218) of Pleurocordyceps marginaliradians shares identical taxon, locality, and coordinates with GMB 3217 (GMBC 3217); deduplicated into a single included record.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        },
+        {
+          "paper_id": "fungi_pmc13839318_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "30°42'N, 120°20'E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Additional vouchers GMB 3240 and GMB 3241 of Pleurocordyceps sporangifericola ('Ibid.') share identical taxon, locality, and coordinates with GMB 3219 (and GMB 3216 shares locality with GMB 3220 for O. sporangifera); deduplicated.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        }
+      ]
+    },
+    "fungi_pmc13883042_2026": {
+      "group": "fungi",
+      "pmcid": "PMC13883042",
+      "doi": "10.3897/mycokeys.144.213684",
+      "title": "Two new species of Marasmius subgenus Globulares (Marasmiaceae, Agaricales) from subtropical regions of China",
+      "relative_path": "documents/fungi/fungi_pmc13883042_2026.xml",
+      "sha256": "91f04733372a995d52ccb8d298b0f184b35e9421d8cb78ac90b18ffdf4cc618d",
+      "scanned_points_manifest": 5,
+      "included_count": 5,
+      "excluded_count": 2,
+      "iaa_included": {
+        "n_a": 5,
+        "n_b": 5,
+        "tp": 5,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "scientificName": "Marasmius albipileatus",
+          "verbatimLocality": "China, Hubei Province: Yichang City, Xingshan County, Longmenhe National Forest Park",
+          "verbatimCoordinates": "31°21'16\"N, 110°30'18\"E",
+          "decimalLatitude": 31.354444,
+          "decimalLongitude": 110.505,
+          "verbatimQuote": "China • Hubei Province: Yichang City, Xingshan County, Longmenhe National Forest Park, 31°21'16\"N, 110°30'18\"E, alt. 771 m, 29 June 2024, collected by Yan & L.G. Chen, HFJAU5209.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype (HFJAU5209) of Marasmius albipileatus sp. nov.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "scientificName": "Marasmius albipileatus",
+          "verbatimLocality": "China, Hubei Province: Yichang City, Xingshan County, Lianghekou",
+          "verbatimCoordinates": "31°27'34\"N, 110°47'31\"E",
+          "decimalLatitude": 31.459444,
+          "decimalLongitude": 110.791944,
+          "verbatimQuote": "China • Hubei Province: Yichang City, Xingshan County, Lianghekou, 31°27'34\"N, 110°47'31\"E, alt. 332 m, 30 June 2024, collected by J.Q. Yan & L.G. Chen, HFJAU5413 (paratype).",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Paratype (HFJAU5413) of Marasmius albipileatus sp. nov.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "scientificName": "Marasmius crassipellis",
+          "verbatimLocality": "China, Fujian Province: Wuyishan",
+          "verbatimCoordinates": "27°44'48\"N, 117°41'51\"E",
+          "decimalLatitude": 27.746667,
+          "decimalLongitude": 117.6975,
+          "verbatimQuote": "China • Fujian Province: Wuyishan, 27°44'48\"N, 117°41'51\"E, alt. 646 m, 10 July 2022, collected by J.Q. Yan & C.F. Nie, HFJAU4227.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Holotype (HFJAU4227) of Marasmius crassipellis sp. nov.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "scientificName": "Marasmius crassipellis",
+          "verbatimLocality": "China, Fujian Province: Wuyishan",
+          "verbatimCoordinates": "27°40'35\"N, 117°28'18\"E",
+          "decimalLatitude": 27.676389,
+          "decimalLongitude": 117.471667,
+          "verbatimQuote": "China • Fujian Province: Wuyishan, 27°40'35\"N, 117°28'18\"E, alt. 428 m, 8 June 2022, collected by J.Q. Yan & L.G. Chen, HFJAU3600, HFJAU3620",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimens examined (vouchers HFJAU3600 and HFJAU3620 collapsed into one row); distinct coordinate pair from holotype.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "scientificName": "Marasmius crassipellis",
+          "verbatimLocality": "China, Fujian Province: Wuyishan",
+          "verbatimCoordinates": "27°41'9.6\"N, 117°55'53.8\"E",
+          "decimalLatitude": 27.686,
+          "decimalLongitude": 117.931611,
+          "verbatimQuote": "China • Fujian Province: Wuyishan... • 27°41'9.6\"N, 117°55'53.8\"E, alt. 260 m, 2 July 2025, collected by J.Q. Yan, HFJAU5904; • 4 July 2025, collected by J.Q. Yan, HFJAU6046.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "Additional specimen examined (HFJAU5904; HFJAU6046 collected 4 July 2025 has no separate printed coordinates and collapses here if from same site); distinct coordinate pair from holotype and HFJAU3600/3620.",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "27°40'35\"N, 117°28'18\"E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Second voucher HFJAU3620 of Marasmius crassipellis shares identical taxon, locality, and coordinates with HFJAU3600; deduplicated into a single included record.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        },
+        {
+          "paper_id": "fungi_pmc13883042_2026",
+          "group": "fungi",
+          "verbatimCoordinates": "27°41'9.6\"N, 117°55'53.8\"E",
+          "reason_a": "",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "Additional voucher HFJAU6046 of Marasmius crassipellis (4 July 2025) prints no separate coordinates and implicitly shares locality and coordinates with HFJAU5904; deduplicated into a single included record.",
+          "adjudication_note": "Logged only by Annotator B (duplicate); Annotator A noted collapsed duplicates inside included notes."
+        }
+      ]
+    },
+    "vertebrates_marine_pmc13831273_2026": {
+      "group": "vertebrates_marine",
+      "pmcid": "PMC13831273",
+      "doi": "10.3897/zookeys.1298.210643",
+      "title": "A new species of Trimeresurus (Parias) Lacépède, 1804 (Reptilia, Squamata, Viperidae) from Kalimantan, Borneo, Indonesia.",
+      "relative_path": "documents/vertebrates_marine/vertebrates_marine_pmc13831273_2026.xml",
+      "sha256": "56c0b44a4b8716f2ac48dd36d67ebe0053d99b7f0f9712f0aee91dd4ff2f2414",
+      "scanned_points_manifest": 10,
+      "included_count": 1,
+      "excluded_count": 9,
+      "iaa_included": {
+        "n_a": 1,
+        "n_b": 1,
+        "tp": 1,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Trimeresurus anantambanii",
+          "verbatimLocality": "rainforest near Tanjung Lasa village, Putussibau Utara District, Kapuas Hulu Regency, Kalimantan Barat (West Kalimantan Province), Borneo Island, Indonesia",
+          "verbatimCoordinates": "01°03'N, 113°02'E",
+          "decimalLatitude": 1.05,
+          "decimalLongitude": 113.033333,
+          "verbatimQuote": "Holotype. • MZB.Ophi.6466, an adult female, from the rainforest near Tanjung Lasa village (01°03'N, 113°02'E), Putussibau Utara District, Kapuas Hulu Regency, Kalimantan Barat (West Kalimantan Province), Borneo Island, Indonesia; elevation ~250 m a.s.l.; collected by a local on 2 June 2026.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "holotype MZB.Ophi.6466 of Trimeresurus anantambanii sp. nov.; same locality coordinates also repeated in Distribution section",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "01°03'N, 113°02'E",
+          "reason_a": "duplicate",
+          "reason_b": "duplicate",
+          "adjudicated_reason": "duplicate",
+          "detail": "A: Repeated mention of the holotype type locality (near Tanjung Lasa village, Putussibau) for Trimeresurus anantambanii in the Distribution section. | B: Repeated mention of the holotype type locality near Tanjung Lasa village in the Distribution section for Trimeresurus anantambanii.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "00°51'N, 112°06'E",
+          "reason_a": "distribution_only",
+          "reason_b": "distribution_only",
+          "adjudicated_reason": "distribution_only",
+          "detail": "A: Lake Sentarum National Park mentioned in Discussion only as a regional area of endemicity that Trimeresurus anantambanii 'might well inhabit'; no specimen collected or observed there. | B: Speculative biogeographical discussion of Lake Sentarum National Park (Danau Sentarum N. P.) where Trimeresurus anantambanii \"might well inhabit\"; no specimen or confirmed observation.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "4°50'S, 103°55'E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus albolabris fario (SMF 37833–37834, Lake Ranau, Sumatra), previously collected historical voucher examined only for morphological comparison. | B: Comparative museum specimens (SMF 37833–37834, Lake Ranau) of Trimeresurus albolabris fario listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "3°46'24\"N, 96°48'47\"E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus hageni (MZB 1898, Barat, Aceh Province, Sumatra), previously collected voucher examined only for morphological comparison. | B: Comparative museum specimen (MZB 1898, Barat, Aceh Province) of Trimeresurus hageni listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "3°25'24\"S, 102°6'03\"E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus hageni (MZB 2886a–2886b, Kembang Manis, Bengkulu Province, Sumatra), previously collected voucher examined only for morphological comparison. | B: Comparative museum specimens (MZB 2886a–2886b, Kembang Manis, Bengkulu) of Trimeresurus hageni listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "3°18'19\"N, 98°40'11\"E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus hageni (ZSM 202–1979a, Lau Rakit / Laurakit, North Sumatra Province), previously collected museum voucher examined only for morphological comparison. | B: Comparative museum specimen (ZSM 202–1979a, Laurakit, Deli Serdang Regency) of Trimeresurus hageni listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "00°01'S, 109°21'E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus sabahi sabahi (RMNH 8241, foot of Mt. Semedoem, Borneo), historical museum voucher examined only for morphological comparison. | B: Comparative museum specimen (RMNH 8241, foot of Mt. Semedoem) of Trimeresurus sabahi sabahi listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "3°7'9\"S, 102°12'8\"E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus sumatranus (MZB 2180, Muara Aman / Muaraaman, Bengkulu Province, Sumatra), previously collected voucher examined only for morphological comparison. | B: Comparative museum specimen (MZB 2180, Muaraaman, Bengkulu) of Trimeresurus sumatranus listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13831273_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "3°01'S, 101°5'E",
+          "reason_a": "comparative_material",
+          "reason_b": "comparative_material",
+          "adjudicated_reason": "comparative_material",
+          "detail": "A: Appendix 1 comparative museum material: Trimeresurus sumatranus (ZMH R06936, Lebong-Tandai / Lebongtandai, Bengkulu Province, Sumatra), historical museum voucher examined only for morphological comparison. | B: Comparative museum specimen (ZMH R06936, Lebongtandai, Bengkulu) of Trimeresurus sumatranus listed in Appendix 1.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        }
+      ]
+    },
+    "vertebrates_marine_pmc13809980_2026": {
+      "group": "vertebrates_marine",
+      "pmcid": "PMC13809980",
+      "doi": "10.3897/zookeys.1298.209980",
+      "title": "Two new species of &lt;i&gt;Hua&lt;/i&gt; (Gastropoda, Cerithioidea, Semisulcospiridae) from different tributaries of the Upper Yangtze River in Yunnan, southwestern China.",
+      "relative_path": "documents/vertebrates_marine/vertebrates_marine_pmc13809980_2026.xml",
+      "sha256": "ff3d10f6eb9bd8f442285e7a9e2d77b7ab45be8aaac3b98dd95d0f589efe4415",
+      "scanned_points_manifest": 2,
+      "included_count": 2,
+      "excluded_count": 0,
+      "iaa_included": {
+        "n_a": 2,
+        "n_b": 2,
+        "tp": 2,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "vertebrates_marine_pmc13809980_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Hua chui",
+          "verbatimLocality": "Yiliang County, Zhaotong City, Yunnan Province, China (Sampling site 2)",
+          "verbatimCoordinates": "28°36'36\"N, 104°17'23\"E",
+          "decimalLatitude": 28.61,
+          "decimalLongitude": 104.289722,
+          "verbatimQuote": "Holotype. • KIZ230061, Yiliang County, Zhaotong City, Yunnan Province, China (Fig. 1, Sampling site 2 (28°36'36\"N, 104°17'23\"E)), collected on 19 December 2023.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "holotype KIZ230061 and paratypes KIZ230062–KIZ230080 (same locality as holotype) collapsed into one row",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='Yiliang County, Zhaotong City, Yunnan Province, China (Sampling site 2)' | B='Yiliang County, Zhaotong City, Yunnan Province, China'"
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13809980_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Hua jinshaensis",
+          "verbatimLocality": "Shaonüping Village, Shuifu City, Yunnan Province, China (Sampling site 1)",
+          "verbatimCoordinates": "27°49'11\"N, 104°28'30\"E",
+          "decimalLatitude": 27.819722,
+          "decimalLongitude": 104.475,
+          "verbatimQuote": "Holotype. • KIZ230001, Shaonüping Village, Shuifu City, Yunnan Province, China (Fig. 1, Sampling site 1 (27°49'11\"N, 104°28'30\"E)), collected on 20 August 2023.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "holotype KIZ230001 and paratypes KIZ230002–KIZ230016 (same locality as holotype) collapsed into one row",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='Shaonüping Village, Shuifu City, Yunnan Province, China (Sampling site 1)' | B='Shaonüping Village, Shuifu City, Yunnan Province, China'"
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "vertebrates_marine_pmc13797743_2026": {
+      "group": "vertebrates_marine",
+      "pmcid": "PMC13797743",
+      "doi": "10.3897/zookeys.1298.199841",
+      "title": "A new barracudina species of the genus &lt;i&gt;Lestidium&lt;/i&gt; Gilbert, 1905 (Aulopiformes, Paralepididae) from the Western Indian Ocean.",
+      "relative_path": "documents/vertebrates_marine/vertebrates_marine_pmc13797743_2026.xml",
+      "sha256": "37ab16a3e788f19667e90be540a4e86577744eced6dcd790f86792e2ae320e0a",
+      "scanned_points_manifest": 6,
+      "included_count": 5,
+      "excluded_count": 1,
+      "iaa_included": {
+        "n_a": 5,
+        "n_b": 5,
+        "tp": 5,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0
+      },
+      "included": [
+        {
+          "paper_id": "vertebrates_marine_pmc13797743_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Lestidium serengeti",
+          "verbatimLocality": "off Tanzania at Dar es Salaam, station 383",
+          "verbatimCoordinates": "07°24'S, 40°01'E",
+          "decimalLatitude": -7.4,
+          "decimalLongitude": 40.016667,
+          "verbatimQuote": "Holotype. • SAIAB 90271 (tissue sample SPR22-412), 232 mm SL, off Tanzania at Dar es Salaam, 07°24'S, 40°01'E, R/V Dr. Fridtjof Nansen, station 383, bottom trawl, 478–480 m depth, 09 July 2023, coll. S.V. Bogorodsky & S.A. Bruck.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "holotype SAIAB 90271 and paratypes SAIAB 247097 (6 specimens collected with holotype) collapsed into one row",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='off Tanzania at Dar es Salaam, station 383' | B='off Tanzania at Dar es Salaam'"
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13797743_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Lestidium serengeti",
+          "verbatimLocality": "off Shimoni, Kenya",
+          "verbatimCoordinates": "04°38'S, 39°52'E",
+          "decimalLatitude": -4.633333,
+          "decimalLongitude": 39.866667,
+          "verbatimQuote": "Paratypes. Kenya: • SAIAB 14001, 10 specimens, 205–237 mm SL, field no. PCH 80-14, off Shimoni, 04°38'S, 39°52'E, 09 December 1980, coll. P.C. Heemstra.",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "paratypes SAIAB 14001 (10 specimens, newly discovered and designated as paratypes of Lestidium serengeti sp. nov. in this study)",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Exact agreement on taxon, locality, and coordinates."
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13797743_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Lestidium serengeti",
+          "verbatimLocality": "southeast of Okuza Island, Tanzania, station 362",
+          "verbatimCoordinates": "08°40'S, 40°07'E",
+          "decimalLatitude": -8.666667,
+          "decimalLongitude": 40.116667,
+          "verbatimQuote": "Tanzania: • SAIAB 89711 (tissue sample SPR22-185), • 1 specimen, 225 mm SL, southeast of Okuza Island, 08°40'S, 40°07'E, station 362, 553–560 m depth, 04 July 2023, coll. S.V. Bogorodsky & S.A. Bruck",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "paratype SAIAB 89711, station 362",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='southeast of Okuza Island, Tanzania, station 362' | B='southeast of Okuza Island, Tanzania'"
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13797743_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Lestidium serengeti",
+          "verbatimLocality": "off Mbanja, Tanzania, station 356",
+          "verbatimCoordinates": "10°21'S, 40°26'E",
+          "decimalLatitude": -10.35,
+          "decimalLongitude": 40.433333,
+          "verbatimQuote": "• SAIAB 89722, 1 specimen, 221 mm SL, off Mbanja, 10°21'S, 40°26'E, station 356, 269–277 m depth, 02 July 2023, coll. S.V. Bogorodsky & S.A. Bruck",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "paratype SAIAB 89722 and non-types SAIAB 247098 (2 specimens, data of collection as for SAIAB 89722) collapsed into one row, station 356",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='off Mbanja, Tanzania, station 356' | B='off Mbanja, Tanzania'"
+        },
+        {
+          "paper_id": "vertebrates_marine_pmc13797743_2026",
+          "group": "vertebrates_marine",
+          "scientificName": "Lestidium serengeti",
+          "verbatimLocality": "off Samangila, Tanzania, station 381",
+          "verbatimCoordinates": "07°29'S, 39°58'E",
+          "decimalLatitude": -7.483333,
+          "decimalLongitude": 39.966667,
+          "verbatimQuote": "• SAIAB 89830 (tissue sample SPR22-395), 1 specimen, 221 mm SL, off Samangila, 07°29'S, 39°58'E, station 381, 337–338 m depth, 08 July 2023, coll. S.V. Bogorodsky & S.A. Bruck",
+          "annotation_status": "triple_ai_audited_no_human_signoff",
+          "notes": "paratype SAIAB 89830, station 381",
+          "ab_agreement": "exact_species_coord",
+          "adjudication_note": "Minor verbatimLocality phrasing difference (kept A with explicit country/site/station context): A='off Samangila, Tanzania, station 381' | B='off Samangila, Tanzania'"
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "paper_id": "vertebrates_marine_pmc13797743_2026",
+          "group": "vertebrates_marine",
+          "verbatimCoordinates": "between 4°38'S and 9°48'40.8\"S, 39°35'02.4\"E and 39°52'E",
+          "reason_a": "distribution_only",
+          "reason_b": "distribution_only",
+          "adjudicated_reason": "distribution_only",
+          "detail": "A: Distribution range statement summarizing overall latitudinal and longitudinal span off Tanzania and Kenya rather than a point occurrence. | B: General latitudinal and longitudinal bounding range statement in the Distribution section rather than a specimen point occurrence coordinate pair.",
+          "adjudication_note": "Exact agreement on exclusion reason."
+        }
+      ]
+    },
+    "negative_controls_pmc13895715_2026": {
+      "group": "negative_controls",
+      "pmcid": "PMC13895715",
+      "doi": "10.1371/journal.pone.0364718",
+      "title": "Load frequency control of time delay hybrid power system by novel high-order single-phase double-integral sliding mode control strategy.",
+      "relative_path": "documents/negative_controls/negative_controls_pmc13895715_2026.xml",
+      "sha256": "c76caa0cb51977752e379e80395e5baa60f40a068bbc6fd87af4493fab2cd48d",
+      "scanned_points_manifest": 0,
+      "included_count": 0,
+      "excluded_count": 0,
+      "iaa_included": {
+        "n_a": 0,
+        "n_b": 0,
+        "tp": 0,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "note": "exact_empty_agreement"
+      },
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "negative_controls_pmc13862287_2026": {
+      "group": "negative_controls",
+      "pmcid": "PMC13862287",
+      "doi": "10.1371/journal.pone.0364201",
+      "title": "Accuracy of ultrasonic pulse-echo analysis algorithms for oil and gas well integrity investigations: A numerical simulation study.",
+      "relative_path": "documents/negative_controls/negative_controls_pmc13862287_2026.xml",
+      "sha256": "a9d1eafbee5ff1da78da521511950e49b01dff911c586438f74c8eb15980a6cc",
+      "scanned_points_manifest": 0,
+      "included_count": 0,
+      "excluded_count": 0,
+      "iaa_included": {
+        "n_a": 0,
+        "n_b": 0,
+        "tp": 0,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "note": "exact_empty_agreement"
+      },
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "negative_controls_pmc13855002_2026": {
+      "group": "negative_controls",
+      "pmcid": "PMC13855002",
+      "doi": "10.1371/journal.pone.0343267",
+      "title": "An accurate numerical method for solving the fractional Ebola virus model.",
+      "relative_path": "documents/negative_controls/negative_controls_pmc13855002_2026.xml",
+      "sha256": "df18a32810aa50eea40c1a55516e7e2812c13d02cebb89ba96215bb212d0c54d",
+      "scanned_points_manifest": 0,
+      "included_count": 0,
+      "excluded_count": 0,
+      "iaa_included": {
+        "n_a": 0,
+        "n_b": 0,
+        "tp": 0,
+        "a_only": 0,
+        "b_only": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "jaccard": 1.0,
+        "note": "exact_empty_agreement"
+      },
+      "included": [],
+      "excluded_coordinates": []
+    }
+  },
+  "third_pass_ai_audit_iaa": {
+    "n_ai": 38,
+    "n_human": 38,
+    "tp": 38,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "jaccard": 1.0
+  }
+}

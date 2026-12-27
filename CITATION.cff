@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use OccSift in your research, please cite it using these metadata."
+type: software
+title: "OccSift: a Python toolkit for extracting species distribution data from scientific literature"
+version: 0.2.0
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/EldonQ/OccSift"
+authors:
+  - family-names: "Contributors"
+    given-names: "OccSift"
+keywords:
+  - biodiversity informatics
+  - species distribution data
+  - species occurrence
+  - large language models
+  - agents
+  - darwin core
+  - text mining
+  - OCR
+abstract: >-
+  OccSift is a Python toolkit for extracting species distribution data
+  from scientific literature, combining structure-aware document parsing,
+  deterministic parsers and schema-validated LLM extraction with evidence
+  paths, relation/role checks and reproducible benchmark tooling.

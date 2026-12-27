@@ -1,0 +1,15 @@
+{
+  "dataset": "final_eval_v1",
+  "freeze_sha256": "4eff44c15bbbd98cf4cd62d274431afbf17f6667e5e2f958cf8860bd1126a3e9",
+  "prefix": "FE1",
+  "records": 57,
+  "blinded_sha256": "7d2fdae6588a282df9d9d311b2c8c079bb091795b7d3aec935354e63543209f0",
+  "key_sha256": "37cf3f0784109db3b87249d7ece66add9346c327eda89e93fa895c9b94e4bcf5",
+  "workbook_sha256": "92e0915c168e47c2e3693b1b73b206682cc2c64f78d64982c27a075edd952b7c",
+  "guidelines_sha256": "2c89f1a6c09e195a3dec66fbcab23793b94385fbb18edf361ce4c81485d27865",
+  "ground_truth_override": null,
+  "ground_truth_override_sha256": null,
+  "core_label_fields_unchanged": null,
+  "key_embedded_in_workbook": false,
+  "independent_human_annotation": false
+}

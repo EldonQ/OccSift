@@ -1,0 +1,54 @@
+# Secrets and local environment files
+.env
+*.env
+!.env.example
+
+# Local caches and outputs
+.occsift_geocache.json
+.occsift_taxon_cache.json
+.occsift_mineru_cache/
+output/
+benchmark_out/
+output_live_*/
+**/.checkpoints/
+.demo_*/
+
+# Copied raw survey data (kept local, not committed)
+data/sample_raw/
+examples/sample_raw/
+
+# Source PDFs and derived full text have mixed redistribution licenses; keep them local.
+benchmarks/*/documents/
+benchmarks/*/qc/
+benchmarks/*/source_data/
+benchmarks/*/runs/
+
+# Local third-party toolchains and benchmark runtimes
+.tools/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# External sources, local review material and prediction journals
+references/
+benchmarks/literature_candidates/
+benchmarks/human_external_v1/
+benchmarks/runs/
+benchmarks/**/raw_responses/
+benchmarks/**/verifier_responses/
+*.partial
+.tmp_*
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+

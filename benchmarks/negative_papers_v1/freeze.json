@@ -1,0 +1,107 @@
+{
+  "dataset": "negative_papers_v0.1",
+  "frozen_at": "2026-12-12",
+  "engine_version": "0.2.0",
+  "engine_fingerprint": "3262f8e507a810d646b8565ccca08e4c57cd95ef57818841dd63a2789b0bc145",
+  "freeze_tool_sha256": "fbb1b59fa3eacac73d9324aed646606ba81dafb0f539fe87f8fd5080cbad571e",
+  "status": "frozen-before-evaluation",
+  "selection": "Held-out sources not used for current-engine rule development; see dataset README for provenance and limitations.",
+  "record_unit": "Unique species-locality-coordinate occurrence; same-event vouchers collapsed; explicit uncoordinated localities retained.",
+  "annotation_protocol": "AI-assisted source audit unless independently human-annotated status is explicitly documented.",
+  "run_configuration": {
+    "provider": "custom",
+    "model": "step-5",
+    "base_url": "https://co.air-outer.com/v1",
+    "reasoning_effort": "low",
+    "max_tokens": 16000,
+    "repeats": 3,
+    "input_format": "pdf",
+    "prefer_jats": false,
+    "distance_threshold_km": 1.0,
+    "deduplicate_predictions": true,
+    "locality_mode": "normalized",
+    "census_fallback": true,
+    "merge_duplicates": false
+  },
+  "papers": [
+    {
+      "paper_id": "en_ensemble_ecosystem_2024",
+      "pdf": "documents/en/methods/en_ensemble_ecosystem_2024.pdf",
+      "pdf_sha256": "6b250c033e8c02976dedc963267b035897b180b276a6366b8b7bb498718ced0a",
+      "ground_truth": "ground_truth/en_ensemble_ecosystem_2024.csv",
+      "ground_truth_sha256": "6bf9c8e1489a1977e2e179ee9c181f1427138409949b116c1e73c520c2ecb4d7",
+      "records": 0,
+      "coordinated_records": 0,
+      "annotation_status": "source_audit_pass_negative"
+    },
+    {
+      "paper_id": "en_gut_microbiome_2024",
+      "pdf": "documents/en/methods/en_gut_microbiome_2024.pdf",
+      "pdf_sha256": "0c4071c4fd4b7622a0c90e4941050b5c0fc5430a11a10a32a4047a828421f345",
+      "ground_truth": "ground_truth/en_gut_microbiome_2024.csv",
+      "ground_truth_sha256": "6bf9c8e1489a1977e2e179ee9c181f1427138409949b116c1e73c520c2ecb4d7",
+      "records": 0,
+      "coordinated_records": 0,
+      "annotation_status": "source_audit_pass_negative"
+    },
+    {
+      "paper_id": "en_probability_generating_2026",
+      "pdf": "documents/en/methods/en_probability_generating_2026.pdf",
+      "pdf_sha256": "41fb26be5ba3b349f8032d3bbc70bd438f63a7e192651fff968be2ec066ccc58",
+      "ground_truth": "ground_truth/en_probability_generating_2026.csv",
+      "ground_truth_sha256": "6bf9c8e1489a1977e2e179ee9c181f1427138409949b116c1e73c520c2ecb4d7",
+      "records": 0,
+      "coordinated_records": 0,
+      "annotation_status": "source_audit_pass_negative"
+    }
+  ],
+  "total_records": 0,
+  "total_coordinated_records": 0,
+  "files": [
+    {
+      "path": "audit.csv",
+      "sha256": "ef946fd51aae30e6ffadbac196c0181ebda10dcd6607a371401d2d88ad679cd3",
+      "bytes": 1170
+    },
+    {
+      "path": "documents/en/methods/en_ensemble_ecosystem_2024.pdf",
+      "sha256": "6b250c033e8c02976dedc963267b035897b180b276a6366b8b7bb498718ced0a",
+      "bytes": 3046849
+    },
+    {
+      "path": "documents/en/methods/en_gut_microbiome_2024.pdf",
+      "sha256": "0c4071c4fd4b7622a0c90e4941050b5c0fc5430a11a10a32a4047a828421f345",
+      "bytes": 1386867
+    },
+    {
+      "path": "documents/en/methods/en_probability_generating_2026.pdf",
+      "sha256": "41fb26be5ba3b349f8032d3bbc70bd438f63a7e192651fff968be2ec066ccc58",
+      "bytes": 3162436
+    },
+    {
+      "path": "ground_truth/en_ensemble_ecosystem_2024.csv",
+      "sha256": "6bf9c8e1489a1977e2e179ee9c181f1427138409949b116c1e73c520c2ecb4d7",
+      "bytes": 66
+    },
+    {
+      "path": "ground_truth/en_gut_microbiome_2024.csv",
+      "sha256": "6bf9c8e1489a1977e2e179ee9c181f1427138409949b116c1e73c520c2ecb4d7",
+      "bytes": 66
+    },
+    {
+      "path": "ground_truth/en_probability_generating_2026.csv",
+      "sha256": "6bf9c8e1489a1977e2e179ee9c181f1427138409949b116c1e73c520c2ecb4d7",
+      "bytes": 66
+    },
+    {
+      "path": "manifest.csv",
+      "sha256": "64319a6299f75b74d9f82155e000f5023bdb087179a1973fb387fa16e46e4418",
+      "bytes": 1837
+    },
+    {
+      "path": "README.md",
+      "sha256": "e96734ddb13353a1500edfe586ff9e8e5ea9675da1e4d587a6a5f6b5bb568eec",
+      "bytes": 1096
+    }
+  ]
+}

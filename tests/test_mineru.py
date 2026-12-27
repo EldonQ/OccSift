@@ -1,0 +1,163 @@
+"""Tests for MinerU API v4 client, ZIP extraction, table parsing, and SHA-256 caching."""
+
+from __future__ import annotations
+
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import httpx
+import pytest
+
+from occsift.config import MinerUConfig
+from occsift.ingest import parse_document
+from occsift.mineru import MinerUClient
+
+
+def _make_mock_zip_bytes() -> bytes:
+    buf = io.BytesIO()
+    content_list = [
+        {
+            "type": "text",
+            "text_level": 1,
+            "text": "中国短缝藻属植物二新记录",
+            "page_idx": 0,
+        },
+        {
+            "type": "text",
+            "text": "采自安徽黄山（30°08'N, 118°09'E）溪流中。",
+            "page_idx": 0,
+        },
+        {
+            "type": "table",
+            "table_caption": ["表1 采样点信息"],
+            "table_body": "<table><tr><th>Species</th><th>Locality</th><th>Lat</th><th>Lon</th></tr>"
+            "<tr><td>Eunotia incisa</td><td>Anhui</td><td>30.13</td><td>118.15</td></tr></table>",
+            "page_idx": 1,
+            "bbox": [10, 20, 300, 400],
+        },
+    ]
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("demo/auto/demo_content_list.json", json.dumps(content_list, ensure_ascii=False))
+        zf.writestr("demo/auto/full.md", "# 中国短缝藻属植物二新记录\n\n采自安徽黄山。")
+    return buf.getvalue()
+
+
+def test_mineru_v4_flow_and_sha256_cache(tmp_path: Path) -> None:
+    pdf_path = tmp_path / "scanned.pdf"
+    pdf_path.write_bytes(b"%PDF-1.4 dummy scanned bytes")
+
+    zip_bytes = _make_mock_zip_bytes()
+    calls: list[tuple[str, str, dict[str, str]]] = []
+    poll_count = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal poll_count
+        calls.append((request.method, str(request.url), dict(request.headers)))
+
+        if request.method == "POST" and str(request.url).endswith("/file-urls/batch"):
+            assert request.headers.get("authorization") == "Bearer test-mineru-token"
+            return httpx.Response(
+                200,
+                json={
+                    "code": 0,
+                    "data": {
+                        "batch_id": "batch-123",
+                        "file_urls": ["https://oss.example.com/upload/scanned.pdf?sig=abc"],
+                    },
+                },
+            )
+
+        if request.method == "PUT" and "oss.example.com" in str(request.url):
+            # Critical: pre-signed OSS PUT must NOT include Authorization header
+            assert "authorization" not in {k.lower() for k in request.headers.keys()}
+            assert request.content == b"%PDF-1.4 dummy scanned bytes"
+            return httpx.Response(200)
+
+        if request.method == "GET" and str(request.url).endswith("/extract-results/batch/batch-123"):
+            poll_count += 1
+            state = "pending" if poll_count == 1 else "done"
+            item = {
+                "file_name": "scanned.pdf",
+                "state": state,
+                "full_zip_url": "https://cdn.example.com/out.zip" if state == "done" else "",
+            }
+            return httpx.Response(200, json={"code": 0, "data": {"extract_result": [item]}})
+
+        if request.method == "GET" and "cdn.example.com/out.zip" in str(request.url):
+            return httpx.Response(200, content=zip_bytes)
+
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(handler)
+    mock_http = httpx.Client(transport=transport)
+    cfg = MinerUConfig(
+        enabled=True,
+        api_token="test-mineru-token",
+        poll_interval_s=0.01,
+        cache_dir=str(tmp_path / "mineru_cache"),
+    )
+    client = MinerUClient(cfg, http_client=mock_http)
+
+    # First run hits API
+    doc = parse_document(pdf_path, mineru_client=client)
+    assert doc.title == "中国短缝藻属植物二新记录"
+    assert len(doc.pages) == 2
+    assert "30°08'N, 118°09'E" in doc.pages[0].text
+    assert "Eunotia incisa | Anhui | 30.13 | 118.15" in doc.pages[1].text
+    table_block = next(block for block in doc.blocks if block.block_type == "table")
+    assert table_block.page_start == 2
+    assert table_block.bbox == (10.0, 20.0, 300.0, 400.0)
+    assert table_block.table_id is not None
+    assert len(table_block.rows) == 2
+    assert table_block.rows[1].cells[0].text == "Eunotia incisa"
+    assert table_block.rows[1].cells[0].cell_id.startswith(table_block.table_id)
+    assert len(calls) == 5  # POST + PUT + 2 polls + ZIP download
+
+    # Second run hits SHA-256 disk cache (zero additional HTTP calls)
+    doc_cached = parse_document(pdf_path, mineru_client=client)
+    assert doc_cached.title == doc.title
+    assert len(calls) == 5
+
+
+def test_mineru_test_connection_auth_failure(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(401, json={"msg": "unauthorized"})
+
+    mock_http = httpx.Client(transport=httpx.MockTransport(handler))
+    cfg = MinerUConfig(enabled=True, api_token="bad-token", cache_dir=str(tmp_path))
+    ok, msg = MinerUClient(cfg, http_client=mock_http).test_connection()
+    assert ok is False
+    assert "401" in msg
+
+
+def test_resume_completed_download_does_not_resubmit(tmp_path):
+    source = tmp_path / "page.pdf"
+    source.write_bytes(b"%PDF-1.4 fake")
+    calls = []
+
+    def handler(request):
+        calls.append(request.method)
+        if request.method == "POST":
+            data = {"batch_id": "resume-1", "file_urls": ["https://upload.example.org/file"]}
+        elif request.method == "PUT":
+            return httpx.Response(200)
+        elif request.url.host == "cdn.example.org":
+            if calls.count("GET") == 2:
+                raise httpx.ConnectError("TLS failed")
+            return httpx.Response(200, content=_make_mock_zip_bytes())
+        else:
+            assert request.url.path.endswith("/resume-1")
+            data = {"extract_result": [{"state": "done", "full_zip_url": "https://cdn.example.org/list.zip"}]}
+        return httpx.Response(200, json={"code": 0, "data": data})
+
+    config = MinerUConfig(api_token="mock", cache_dir=str(tmp_path / "cache"))
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = MinerUClient(config, http_client=http)
+        with pytest.raises(httpx.ConnectError):
+            client.parse_pdf(source)
+        assert client.parse_pdf(source).blocks
+    assert calls == ["POST", "PUT", "GET", "GET", "GET", "GET"]
+    assert not list(tmp_path.rglob(".completed-batch"))
+

@@ -1,0 +1,23 @@
+{
+  "benchmark": "clean_final_v1",
+  "split_date": "2026-12-15",
+  "record_unit": "unique species-locality-coordinate occurrence in a target-study collection event with an explicit printed coordinate pair",
+  "development": {
+    "papers": [
+      "en_insects_megachilidae_nakhchivan_2025"
+    ],
+    "records": 24,
+    "reason": "Only paper exposed to the aborted old-engine final runs (one StepFun deterministic-only attempt and one Qwen first-paper repeat). Used for agent development/pilot only."
+  },
+  "holdout": {
+    "papers": [
+      "en_insects_melandryidae_leigong_2025",
+      "en_isopods_brazil_caves_2024",
+      "es_scorpions_centruroides_2025"
+    ],
+    "records": 33,
+    "reason": "No model-run exposure as of 2026-12-15; reserved for the final multi-method comparison (ARETE, Specifind if reproducible, one-shot LLM, OccSift 0.2.0 and the agent)."
+  },
+  "labels": "AI-assisted source audit, locked second AI annotation and AI adjudication; no independent human annotation. The split was made after the aborted runs and before any new-paper method comparison.",
+  "note": "The old planned new 4-paper confirmation set was not created; this within-seed holdout keeps the MEE Applications paper small and cost-bounded."
+}

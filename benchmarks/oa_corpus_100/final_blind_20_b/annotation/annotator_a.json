@@ -1,0 +1,1720 @@
+{
+  "annotator": "E (Blind Subagents E1+E2)",
+  "papers": {
+    "01_plants_pmc13613079_2026": {
+      "records": [],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "36°57'47.76'' and 36°59'4.27'' Latitude; -25°3'0.8'' and -25°5'45.11'' Longitude",
+          "reason": "range",
+          "note": "Geographic coverage bounding box of Santa Maria Island study area"
+        },
+        {
+          "verbatimCoordinates": "36.978040, -25.087560",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-NFPA-T01 (Pico Alto T01); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.969886, -25.081848",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T02 (Casa dos Picos); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.973938, -25.088924",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T03 (Linha Média Tensão); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.984282, -25.093743",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T04 (Trilho BTT_Alto Nascente_1); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.984520, -25.095865",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T05 (Trilho BTT_Alto Nascente_2); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.963267, -25.077136",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T06-2 (Fontinhas Florestal Miradouro); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.981027, -25.050221",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T07-2 (Ribeira do Salto); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.976793, -25.090618",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T08 (Trilho Areia Branca 1); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.976312, -25.091595",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T09 (Trilho Areia Branca 2); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.971465, -25.083498",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T10-2 (Piquinhos); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.966181, -25.090315",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T11 (Ribeira da Fonte Rainha); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.974789, -25.08915",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T12 (Talhão B9); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        },
+        {
+          "verbatimCoordinates": "36.966839, -25.078916",
+          "reason": "background",
+          "note": "Arthropod SLAM trap sampling station SMR-SNAILS-T13 (Talhão G Fontinhas); no focal arthropod species assigned to individual sites in XML (Table 2 lists only surrounding habitat vegetation)"
+        }
+      ]
+    },
+    "01_plants_pmc13717478_2026": {
+      "records": [],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "25.156° N and 25.649° N Latitude; 121.772° E and 122.294° E Longitude",
+          "reason": "range",
+          "note": "Geographic coverage bounding box of Mianhua and Huaping Islets Wildlife Refuge survey"
+        },
+        {
+          "verbatimCoordinates": "25°29' N and 122°06' E",
+          "reason": "background",
+          "note": "General location of Mianhua Islet; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25°25' N and 121°56' E",
+          "reason": "background",
+          "note": "General location of Huaping Islet; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25.48483, 122.10535",
+          "reason": "other",
+          "note": "Point-Radius centroid for terrestrial records at Mianhua Islet; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25.48483, 122.10272",
+          "reason": "other",
+          "note": "Point-Radius centroid for marine records around Mianhua Islet; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25.42414, 121.94638",
+          "reason": "other",
+          "note": "Point-Radius centroid for Huaping Islet; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25.62849, 122.07898",
+          "reason": "other",
+          "note": "Point-Radius centroid for Pengjia Islet; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25.37926, 121.96444",
+          "reason": "other",
+          "note": "Point-Radius centroid for Waters off Keelung; no focal species linked in XML"
+        },
+        {
+          "verbatimCoordinates": "25.48548, 122.10439",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_70 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48488, 122.10485",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_71 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48488, 122.10495",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_72 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48498, 122.10509",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_73 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48427, 122.10484",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_74 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48473, 122.10604",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_75 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.4844, 122.10626",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_76 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48339, 122.10557",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_77 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48333, 122.10418",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_78 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48704, 122.10489",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_94 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48744, 122.10523",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_96 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48637, 122.1061",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_97 (5 x 5 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "25.48506, 122.10434",
+          "reason": "other",
+          "note": "Plant survey quadrat centroid MianhuaIslet_Plant_PostFire (10 x 10 m); no focal species listed in XML (occurrences stored externally in GBIF)"
+        }
+      ]
+    },
+    "01_plants_pmc13740955_2026": {
+      "records": [
+        {
+          "scientificName": "Melanoseris zhufengensis",
+          "verbatimLocality": "China, Xizang Autonomous Region, Shigatse City, Tingri County, Qudang Town",
+          "verbatimCoordinates": "28°06'43.8\"N, 87°20'29.4\"E",
+          "decimalLatitude": 28.112167,
+          "decimalLongitude": 87.3415
+        },
+        {
+          "scientificName": "Melanoseris zhufengensis",
+          "verbatimLocality": "China, Xizang Autonomous Region, Shigatse City, Tingri County, Qudang Town, Renqinglin Village",
+          "verbatimCoordinates": "28°07.62'N, 087°20.65'E",
+          "decimalLatitude": 28.127,
+          "decimalLongitude": 87.344167
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "01_plants_pmc13782979_2026": {
+      "records": [
+        {
+          "scientificName": "Poa akmanii",
+          "verbatimLocality": "Turkey, Isparta, Barladaği, Gelincikdağ, ca. 5 km W of Barla",
+          "verbatimCoordinates": "38.08°N, 30.45°E",
+          "decimalLatitude": 38.08,
+          "decimalLongitude": 30.45
+        },
+        {
+          "scientificName": "Poa akmanii",
+          "verbatimLocality": "Turkey, Antalya",
+          "verbatimCoordinates": "36.83306°N, 30.33944°E",
+          "decimalLatitude": 36.83306,
+          "decimalLongitude": 30.33944
+        },
+        {
+          "scientificName": "Poa bactriana subsp. drobovii",
+          "verbatimLocality": "Turkey, Prov. Bitlis, Distr. Adilcevaz, Mount Süphan, ESE slope, 3,100 m",
+          "verbatimCoordinates": "38°55'24\"N, 42°51'54\"E",
+          "decimalLatitude": 38.923333,
+          "decimalLongitude": 42.865
+        },
+        {
+          "scientificName": "Poa bactriana subsp. drobovii",
+          "verbatimLocality": "Turkey, Prov. Bitlis, Distr. Adilcevaz, Mount Süphan, ESE slope, 3,200–3,300 m",
+          "verbatimCoordinates": "38°55'22\"N, 42°51'29.30\"E",
+          "decimalLatitude": 38.922778,
+          "decimalLongitude": 42.858139
+        },
+        {
+          "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+          "verbatimLocality": "Turkey, Prov. Bitlis, Distr. Adilcevaz, Mount Süphan, ESE slope, 3,100 m",
+          "verbatimCoordinates": "38°55'24\"N, 42°51'54\"E",
+          "decimalLatitude": 38.923333,
+          "decimalLongitude": 42.865
+        },
+        {
+          "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+          "verbatimLocality": "Turkey, Prov. Bitlis, Distr. Adilcevaz, Mount Süphan, ESE slope, 3,200–3,300 m",
+          "verbatimCoordinates": "38°55'22\"N, 42°51'29.30\"",
+          "decimalLatitude": 38.922778,
+          "decimalLongitude": 42.858139
+        },
+        {
+          "scientificName": "Poa bulbosa subsp. bulbosa var. cabiana",
+          "verbatimLocality": "Turkey, Mersin, Karadiken Daği, ca. 16 km NNE of Anamur on road 33-62 to Ermenek",
+          "verbatimCoordinates": "36.2092°N, 32.9036°E",
+          "decimalLatitude": 36.2092,
+          "decimalLongitude": 32.9036
+        },
+        {
+          "scientificName": "Poa sinaica subsp. pamphyliensis",
+          "verbatimLocality": "Turkey, Antalya, forested plain above Varşak, Kepez district of Antalya",
+          "verbatimCoordinates": "37.011078°N, 30.70786°E",
+          "decimalLatitude": 37.011078,
+          "decimalLongitude": 30.70786
+        },
+        {
+          "scientificName": "Poa girdevensis",
+          "verbatimLocality": "Turkey, Muğla, Girdev Daği (Eren Dağ, west side), below summit",
+          "verbatimCoordinates": "36°43'32\"N, 29°37'56\"E",
+          "decimalLatitude": 36.725556,
+          "decimalLongitude": 29.632222
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "36°35'76\"N, 30°06'97\"E",
+          "reason": "other",
+          "note": "Physically invalid DMS coordinates (seconds 76\" and 97\" >= 60) quoted from Oreopoa anatolica Scholz & Parolly 2004 protologue"
+        },
+        {
+          "verbatimCoordinates": "32°21'52\"N, 50°4'39\"E",
+          "reason": "historical",
+          "note": "1966 comparative specimen from Iran (Archibald 2960 K); also annotates Zardeh-Kuh summit in braces"
+        },
+        {
+          "verbatimCoordinates": "35°35'05\"N, 27°08'E",
+          "reason": "historical",
+          "note": "1982 basionym holotype of Poa pelasgis H.Scholz (1985) from Karpathos, Greece (Greuter et al. WG-18935), not collected in this study"
+        },
+        {
+          "verbatimCoordinates": "36°32'N, 29°32'E",
+          "reason": "historical",
+          "note": "1984 comparative herbarium specimen of Poa anatolica from Muğla (Strid, Hartvig et Seçmen 23523, G), not collected in this study"
+        },
+        {
+          "verbatimCoordinates": "54°16.921'S, 36°29.662'W",
+          "reason": "historical",
+          "note": "Appendix 1 previously sequenced GenBank voucher (Poa flabellata, Wright 9NSG, EU792381) from South Georgia Island"
+        },
+        {
+          "verbatimCoordinates": "30–50°",
+          "reason": "range",
+          "note": "General mid-latitude distribution range statements (also 50° north, 55°)"
+        }
+      ]
+    },
+    "02_fungi_lichens_pmc13782982_2026": {
+      "records": [
+        {
+          "scientificName": "Ophiostoma querceti",
+          "verbatimLocality": "Republic of Korea, Gyeongsangnam-do, Sancheong-gun, Danseong-myeon, Baegun-ri, Mt. 254",
+          "verbatimCoordinates": "35°16'44.0\"N, 127°51'24.0\"E",
+          "decimalLatitude": 35.278889,
+          "decimalLongitude": 127.856667
+        },
+        {
+          "scientificName": "Ophiostoma guttiferum",
+          "verbatimLocality": "Republic of Korea, Gyeongsangnam-do, Sancheong-gun, Danseong-myeon, Baegun-ri, Mt. 254",
+          "verbatimCoordinates": "35°16'44.0\"N, 127°51'47.0\"E",
+          "decimalLatitude": 35.278889,
+          "decimalLongitude": 127.863056
+        },
+        {
+          "scientificName": "Ophiostoma subcorticale",
+          "verbatimLocality": "Republic of Korea, Gyeongsangnam-do, Sancheong-gun, Danseong-myeon, Baegun-ri, Mt. 254",
+          "verbatimCoordinates": "35°16'42.0\"N, 127°51'45.0\"E",
+          "decimalLatitude": 35.278333,
+          "decimalLongitude": 127.8625
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "35°16'26.80\"N, 127°51'33.421\"E",
+          "reason": "background",
+          "note": "General native forest stand survey coordinate in Sancheong, Republic of Korea; no specific focal species directly attached"
+        }
+      ]
+    },
+    "02_fungi_lichens_pmc13797744_2026": {
+      "records": [
+        {
+          "scientificName": "Asterostroma spina",
+          "verbatimLocality": "China, Hainan Province, Qiong Zhong County, National Park of Hainan Tropical Rainforest, Limu Mountain",
+          "verbatimCoordinates": "19.165119°N, 109.750721°E",
+          "decimalLatitude": 19.165119,
+          "decimalLongitude": 109.750721
+        },
+        {
+          "scientificName": "Asterostroma spina",
+          "verbatimLocality": "China, Hainan Province, Chang Jiang County, National Park of Hainan Tropical Rainforest, Bawangling",
+          "verbatimCoordinates": "19.119217°N, 109.090931°E",
+          "decimalLatitude": 19.119217,
+          "decimalLongitude": 109.090931
+        },
+        {
+          "scientificName": "Asterostroma spina",
+          "verbatimLocality": "China, Hainan Province, Le Dong County, National Park of Hainan Tropical Rainforest, Jianfengling",
+          "verbatimCoordinates": "18.699491°N, 108.869944°E",
+          "decimalLatitude": 18.699491,
+          "decimalLongitude": 108.869944
+        },
+        {
+          "scientificName": "Asterostroma spina",
+          "verbatimLocality": "China, Hainan Province, Ling Shui County, National Park of Hainan Tropical Rainforest, Diaoluo Mountain",
+          "verbatimCoordinates": "18.725211°N, 109.868396°E",
+          "decimalLatitude": 18.725211,
+          "decimalLongitude": 109.868396
+        },
+        {
+          "scientificName": "Steccherinum dacrydiicola",
+          "verbatimLocality": "China, Hainan Province, Chang Jiang County, National Park of Hainan Tropical Rainforest, Bawangling",
+          "verbatimCoordinates": "19.119217°N, 109.090931°E",
+          "decimalLatitude": 19.119217,
+          "decimalLongitude": 109.090931
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13809982_2026": {
+      "records": [
+        {
+          "scientificName": "Beauveria punctata",
+          "verbatimLocality": "China, Guizhou Province, Zunyi City, Suiyang County, Kuankuoshui National Nature Reserve, Maoya Town",
+          "verbatimCoordinates": "28°12.35'N, 107°10.75'E",
+          "decimalLatitude": 28.205833,
+          "decimalLongitude": 107.179167
+        },
+        {
+          "scientificName": "Papiliomyces catenoglobosus",
+          "verbatimLocality": "China, Guizhou Province, Zunyi City, Suiyang County, Kuankuoshui National Nature Reserve, Maoya Town",
+          "verbatimCoordinates": "28°12.99'N, 107°10.53'E",
+          "decimalLatitude": 28.2165,
+          "decimalLongitude": 107.1755
+        },
+        {
+          "scientificName": "Papiliomyces duyunensis",
+          "verbatimLocality": "China, Guizhou Province, Qiannan Buyei and Miao Autonomous Prefecture, Duyun City, Mayao River Valley",
+          "verbatimCoordinates": "26°22'N, 107°23'E",
+          "decimalLatitude": 26.366667,
+          "decimalLongitude": 107.383333
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13839291_2026": {
+      "records": [
+        {
+          "scientificName": "Gerronema distantae",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'11\"N, 110°13'48\"E",
+          "decimalLatitude": 28.769722,
+          "decimalLongitude": 110.23
+        },
+        {
+          "scientificName": "Gerronema distantae",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°48'31'N, 110°15'43'E",
+          "decimalLatitude": 28.808611,
+          "decimalLongitude": 110.261944
+        },
+        {
+          "scientificName": "Gerronema eccentricum",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°45'36\"N, 110°09'36\"E",
+          "decimalLatitude": 28.76,
+          "decimalLongitude": 110.16
+        },
+        {
+          "scientificName": "Gerronema eccentricum",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°39'43'N, 110°4'26''E",
+          "decimalLatitude": 28.661944,
+          "decimalLongitude": 110.073889
+        },
+        {
+          "scientificName": "Gerronema eccentricum",
+          "verbatimLocality": "China, Guangxi Zhuang Autonomous Region, Nanning City, Daming Mountain National Nature Reserve",
+          "verbatimCoordinates": "23°27'33\"N, 108°26'12\"E",
+          "decimalLatitude": 23.459167,
+          "decimalLongitude": 108.436667
+        },
+        {
+          "scientificName": "Gerronema eccentricum",
+          "verbatimLocality": "China, Guangxi Zhuang Autonomous Region, Nanning City, Daming Mountain National Nature Reserve",
+          "verbatimCoordinates": "23°27'11\"N, 108°25'33\"E",
+          "decimalLatitude": 23.453056,
+          "decimalLongitude": 108.425833
+        },
+        {
+          "scientificName": "Gerronema xiaoxiensis",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'52\"N, 110°13'14\"E",
+          "decimalLatitude": 28.781111,
+          "decimalLongitude": 110.220556
+        },
+        {
+          "scientificName": "Gerronema xiaoxiensis",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'59\"N, 110°16'6\"E",
+          "decimalLatitude": 28.783056,
+          "decimalLongitude": 110.268333
+        },
+        {
+          "scientificName": "Gerronema xiaoxiensis",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'44\"N, 110°13'03\"E",
+          "decimalLatitude": 28.778889,
+          "decimalLongitude": 110.2175
+        },
+        {
+          "scientificName": "Gerronema xiaoxiensis",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°48'53\"N, 110°15'31\"E",
+          "decimalLatitude": 28.814722,
+          "decimalLongitude": 110.258611
+        },
+        {
+          "scientificName": "Gerronema xiaoxiensis",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°42'43\"N, 110°15'33\"E",
+          "decimalLatitude": 28.711944,
+          "decimalLongitude": 110.259167
+        },
+        {
+          "scientificName": "Gerronema kuruvense",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'56\"N, 110°13'17\"E",
+          "decimalLatitude": 28.782222,
+          "decimalLongitude": 110.221389
+        },
+        {
+          "scientificName": "Gerronema kuruvense",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°38'31\"N, 110°4'43\"E",
+          "decimalLatitude": 28.641944,
+          "decimalLongitude": 110.078611
+        },
+        {
+          "scientificName": "Gerronema kuruvense",
+          "verbatimLocality": "China, Guangxi Zhuang Autonomous Region, Nanning City, Jiangnan District, Guangming North Road, Qipo Forest Farm",
+          "verbatimCoordinates": "22°39'54\"N, 108°12'22\"E",
+          "decimalLatitude": 22.665,
+          "decimalLongitude": 108.206111
+        },
+        {
+          "scientificName": "Gerronema kuruvense",
+          "verbatimLocality": "China, Guangxi Zhuang Autonomous Region, Nanning City, Jiangnan District, Jiangnan Park",
+          "verbatimCoordinates": "22°47'4\"N, 108°16'32\"E",
+          "decimalLatitude": 22.784444,
+          "decimalLongitude": 108.275556
+        },
+        {
+          "scientificName": "Gerronema lapidescens",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°39'43\"N , 110°4'26\"E",
+          "decimalLatitude": 28.661944,
+          "decimalLongitude": 110.073889
+        },
+        {
+          "scientificName": "Gerronema lapidescens",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Jishou City, Majing’ao Town, Mipo Village, Xiejialing",
+          "verbatimCoordinates": "28°21'31\"N, 109°48'47\"E",
+          "decimalLatitude": 28.358611,
+          "decimalLongitude": 109.813056
+        },
+        {
+          "scientificName": "Gerronema lapidescens",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'14\"N, 110°13'43\"E",
+          "decimalLatitude": 28.770556,
+          "decimalLongitude": 110.228611
+        },
+        {
+          "scientificName": "Gerronema lapidescens",
+          "verbatimLocality": "China, Hunan Province, Changsha City, Liuyang County, Daweishan National Forest Park",
+          "verbatimCoordinates": "28°26'33\"N, 114°5'40\"E",
+          "decimalLatitude": 28.4425,
+          "decimalLongitude": 114.094444
+        },
+        {
+          "scientificName": "Gerronema microcarpum",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°40'4\"N, 110°4'36\"E",
+          "decimalLatitude": 28.667778,
+          "decimalLongitude": 110.076667
+        },
+        {
+          "scientificName": "Gerronema microcarpum",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°40'4\"N, 110°4'37\"E",
+          "decimalLatitude": 28.667778,
+          "decimalLongitude": 110.076944
+        },
+        {
+          "scientificName": "Gerronema microcarpum",
+          "verbatimLocality": "China, Hunan Province, Zhuzhou City, Liling County, Guanzhuang Town",
+          "verbatimCoordinates": "27°52'55\"N, 113°30'5\"E",
+          "decimalLatitude": 27.881944,
+          "decimalLongitude": 113.501389
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'52\"N, 110°13'14\"E",
+          "decimalLatitude": 28.781111,
+          "decimalLongitude": 110.220556
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°47'27\"N, 110°15'42\"E",
+          "decimalLatitude": 28.790833,
+          "decimalLongitude": 110.261667
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°48'30\"N, 110°15'42\"E",
+          "decimalLatitude": 28.808333,
+          "decimalLongitude": 110.261667
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°47'25\"N, 110°15'43\"E",
+          "decimalLatitude": 28.790278,
+          "decimalLongitude": 110.261944
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°38'29\"N, 110°4'42\"E",
+          "decimalLatitude": 28.641389,
+          "decimalLongitude": 110.078333
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°40'23\"N, 110°4'52\"E",
+          "decimalLatitude": 28.673056,
+          "decimalLongitude": 110.081111
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Guzhang County, Gaowangjie National Nature Reserve",
+          "verbatimCoordinates": "28°39'21\"N, 110°5'14\"E",
+          "decimalLatitude": 28.655833,
+          "decimalLongitude": 110.087222
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Changde City, Shimen County, Hupingshan National Nature Reserve",
+          "verbatimCoordinates": "30°0'39\"N, 110°33'31\"E",
+          "decimalLatitude": 30.010833,
+          "decimalLongitude": 110.558611
+        },
+        {
+          "scientificName": "Gerronema nemorale",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°47'26\"N, 110°15'43\"E",
+          "decimalLatitude": 28.790556,
+          "decimalLongitude": 110.261944
+        },
+        {
+          "scientificName": "Gerronema sinense",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°48'29\"N, 110°15'44\"E",
+          "decimalLatitude": 28.808056,
+          "decimalLongitude": 110.262222
+        },
+        {
+          "scientificName": "Gerronema sinense",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'56\"N, 110°13'15\"E",
+          "decimalLatitude": 28.782222,
+          "decimalLongitude": 110.220833
+        },
+        {
+          "scientificName": "Gerronema sinense",
+          "verbatimLocality": "China, Hunan Province, Xiangxi Tujia-Miao Autonomous Prefecture, Yongshun County, Xiaoxi National Nature Reserve",
+          "verbatimCoordinates": "28°46'9\"N, 110°13'45\"E",
+          "decimalLatitude": 28.769167,
+          "decimalLongitude": 110.229167
+        },
+        {
+          "scientificName": "Gerronema sinense",
+          "verbatimLocality": "China, Hunan Province, Changde City, Shimen County, Hupingshan National Nature Reserve",
+          "verbatimCoordinates": "30°0'39\"N, 110°33'31\"E",
+          "decimalLatitude": 30.010833,
+          "decimalLongitude": 110.558611
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "03_invertebrates_pmc13109734_2026": {
+      "records": [],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "51.367°N,3.367°E",
+          "reason": "reference",
+          "note": "Illustrative NER annotation guideline example in Table 1 quoted from external literature (Silometopus ambiguus, Belgium)"
+        },
+        {
+          "verbatimCoordinates": "21.25 ° N, 76.03° E",
+          "reason": "reference",
+          "note": "Illustrative NER annotation guideline example in Table 1 quoted from external literature (Raver, India)"
+        },
+        {
+          "verbatimCoordinates": "39.8210N 2.7951E",
+          "reason": "other",
+          "note": "Synthetic/illustrative Coord format example in Table 1"
+        },
+        {
+          "verbatimCoordinates": "-41.0983, -121.1761",
+          "reason": "other",
+          "note": "Synthetic/illustrative Coord format example in Table 1"
+        },
+        {
+          "verbatimCoordinates": "41 05 54S 121 05 34W",
+          "reason": "other",
+          "note": "Synthetic/illustrative Coord format example in Table 1"
+        },
+        {
+          "verbatimCoordinates": "-77.508333, 164.754167",
+          "reason": "other",
+          "note": "Synthetic/illustrative Coord format example in Table 1"
+        },
+        {
+          "verbatimCoordinates": "77° 30.5' S, 164° 45.25' E",
+          "reason": "other",
+          "note": "Synthetic/illustrative Coord format example in Table 1"
+        },
+        {
+          "verbatimCoordinates": "77° 30' 29.9988\" S, 164° 45' 15.0012\" E",
+          "reason": "other",
+          "note": "Synthetic/illustrative Coord format example in Table 1"
+        }
+      ]
+    },
+    "03_invertebrates_pmc13421427_2026": {
+      "records": [],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "34.789 and 34.965 Latitude; 25.568 and 25.862 Longitude",
+          "reason": "range",
+          "note": "Geographic coverage bounding box around Chrysi and Mikronisi islands, Crete, Greece"
+        },
+        {
+          "verbatimCoordinates": "34.881497, 25.742922",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_1 (12 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.886600, 25.740489",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_2 (19 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.887611, 25.733400",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_3 (17 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.888353, 25.727981",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_4 (10 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.889922, 25.721833",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_5 (13 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.894031, 25.693367",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_6 (29 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.893994, 25.669850",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_7 (18 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.866286, 25.723319",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_8 (18 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.877822, 25.748736",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_10 (20 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.870156, 25.740253",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_11 (22 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        },
+        {
+          "verbatimCoordinates": "34.871444, 25.744711",
+          "reason": "other",
+          "note": "Macrobenthic sampling station Chrysi_12 (20 m); no focal species assigned per station in XML (occurrences stored externally in GBIF)"
+        }
+      ]
+    },
+    "03_invertebrates_pmc13778582_2026": {
+      "records": [
+        {
+          "scientificName": "Hyblaea puera",
+          "verbatimLocality": "Baoshan City, Yunnan Province, China",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Hyblaea puera",
+          "verbatimLocality": "Beihai City, Guangxi Province, China",
+          "verbatimCoordinates": "21°26'59\"N, 109°18'25\"E",
+          "decimalLatitude": 21.449722,
+          "decimalLongitude": 109.306944
+        },
+        {
+          "scientificName": "Hyblaea puera",
+          "verbatimLocality": "Zhanjiang City, Guangdong Province, China",
+          "verbatimCoordinates": "21°30'59.82\"N, 109°47'28.27\"E",
+          "decimalLatitude": 21.516617,
+          "decimalLongitude": 109.791186
+        },
+        {
+          "scientificName": "Hyblaea puera",
+          "verbatimLocality": "Xiamen City, Fujian Province, China",
+          "verbatimCoordinates": "24°26'33\"N, 118°3'52\"E",
+          "decimalLatitude": 24.4425,
+          "decimalLongitude": 118.064444
+        },
+        {
+          "scientificName": "Hyblaea puera",
+          "verbatimLocality": "Zhangzhou City, Fujian Province, China",
+          "verbatimCoordinates": "23°55'20\"N, 117°25'6\"E",
+          "decimalLatitude": 23.922222,
+          "decimalLongitude": 117.418333
+        },
+        {
+          "scientificName": "Cotesia hyblaea",
+          "verbatimLocality": "China, Guangdong Province, Zhanjiang City, Huguangyan",
+          "verbatimCoordinates": "21°30'59.82\"N, 109°47'28.27\"E",
+          "decimalLatitude": 21.516617,
+          "decimalLongitude": 109.791186
+        },
+        {
+          "scientificName": "Cotesia hyblaea",
+          "verbatimLocality": "China, Fujian Province, Xiamen City, Gulangyu",
+          "verbatimCoordinates": "24°26'33\"N, 118°3'52\"E",
+          "decimalLatitude": 24.4425,
+          "decimalLongitude": 118.064444
+        },
+        {
+          "scientificName": "Brachymeria lasus",
+          "verbatimLocality": "China, Guangdong Province, Zhanjiang City, Huguangyan",
+          "verbatimCoordinates": "21°30'59.82\"N, 109°47'28.27\"E",
+          "decimalLatitude": 21.516617,
+          "decimalLongitude": 109.791186
+        },
+        {
+          "scientificName": "Brachymeria lasus",
+          "verbatimLocality": "Baoshan City, Yunnan Province, China",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Echthromorpha agrestoria notulatoria",
+          "verbatimLocality": "China, Yunnan Province, Baoshan City, Mengnuo Town",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Theronia zebra iridipennis",
+          "verbatimLocality": "China, Yunnan Province, Baoshan City, Mengnuo Town",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Carcelia sp.",
+          "verbatimLocality": "China, Yunnan Province, Baoshan City, Mengnuo Town",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Drino sp.",
+          "verbatimLocality": "China, Yunnan Province, Baoshan City, Mengnuo Town",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Calleida sp.",
+          "verbatimLocality": "China, Yunnan Province, Baoshan City, Mengnuo Town",
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "decimalLatitude": 24.355278,
+          "decimalLongitude": 99.035
+        },
+        {
+          "scientificName": "Isyndus reticulatus",
+          "verbatimLocality": "China, Fujian Province, Zhangzhou City, Yunxiao County, Zhangjiangkou Mangrove Conservation Area",
+          "verbatimCoordinates": "23°55'20\"N, 117°25'6\"E",
+          "decimalLatitude": 23.922222,
+          "decimalLongitude": 117.418333
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "24°21'19\"N, 99°2'6\"E",
+          "reason": "other",
+          "note": "Copy-paste error in Isyndus reticulatus Material examined: Baoshan City, Yunnan coordinates printed next to Zhangzhou City, Yunxiao County, Zhangjiangkou Mangrove Conservation Area, Fujian Province (correct Zhangzhou survey site coordinate is 23°55'20\"N, 117°25'6\"E)."
+        }
+      ]
+    },
+    "03_invertebrates_pmc13782980_2026": {
+      "records": [
+        {
+          "scientificName": "Elmomorphus bachma",
+          "verbatimLocality": "Vietnam, Huế City, Bạch Mã NP, Pheasant Trail [2023/10]",
+          "verbatimCoordinates": "16°13'45.3\"N, 107°50'53.4\"E",
+          "decimalLatitude": 16.22925,
+          "decimalLongitude": 107.848167
+        },
+        {
+          "scientificName": "Elmomorphus bachma",
+          "verbatimLocality": "Vietnam, Huế City, Bạch Mã NP [2023/2]",
+          "verbatimCoordinates": "16°13'30.6\"N, 107°52'55.3\"E",
+          "decimalLatitude": 16.225167,
+          "decimalLongitude": 107.882028
+        },
+        {
+          "scientificName": "Elmomorphus bachma",
+          "verbatimLocality": "Vietnam, Huế City, Bạch Mã NP, Rhododendron Trail [2023/3]",
+          "verbatimCoordinates": "16°11'11.0\"N, 107°50'56.2\"E",
+          "decimalLatitude": 16.186389,
+          "decimalLongitude": 107.848944
+        },
+        {
+          "scientificName": "Elmomorphus bachma",
+          "verbatimLocality": "Vietnam, Huế City, Bạch Mã NP, Rhododendron Trail [2023/4]",
+          "verbatimCoordinates": "16°11'15.4\"N, 107°50'56.1\"E",
+          "decimalLatitude": 16.187611,
+          "decimalLongitude": 107.848917
+        },
+        {
+          "scientificName": "Elmomorphus bachma",
+          "verbatimLocality": "Vietnam, Huế City, Bạch Mã NP [2023/6]",
+          "verbatimCoordinates": "16°11'32.2\"N, 107°51'21.1\"E",
+          "decimalLatitude": 16.192278,
+          "decimalLongitude": 107.855861
+        },
+        {
+          "scientificName": "Elmomorphus bachma",
+          "verbatimLocality": "Vietnam, Huế City, Bạch Mã NP [2023/8]",
+          "verbatimCoordinates": "16°13'14.5\"N, 107°52'58.7\"E",
+          "decimalLatitude": 16.220694,
+          "decimalLongitude": 107.882972
+        },
+        {
+          "scientificName": "Elmomorphus bispinosus",
+          "verbatimLocality": "Vietnam, Nghệ An Province, Con Cuông District, Pù Mát NP [2023/11]",
+          "verbatimCoordinates": "18°57'41.5\"N, 104°49'04.6\"E",
+          "decimalLatitude": 18.961528,
+          "decimalLongitude": 104.817944
+        },
+        {
+          "scientificName": "Elmomorphus bispinosus",
+          "verbatimLocality": "Vietnam, Nghệ An Province, Con Cuông District, Pù Mát NP [2023/12]",
+          "verbatimCoordinates": "18°57'52.4\"N, 104°48'07.2\"E",
+          "decimalLatitude": 18.964556,
+          "decimalLongitude": 104.802
+        },
+        {
+          "scientificName": "Elmomorphus bispinosus",
+          "verbatimLocality": "Vietnam, Nghệ An Province, Con Cuông District, Pù Mát NP [2023/14]",
+          "verbatimCoordinates": "18°57'48.3\"N, 104°48'24.3\"E",
+          "decimalLatitude": 18.963417,
+          "decimalLongitude": 104.80675
+        },
+        {
+          "scientificName": "Elmomorphus bispinosus",
+          "verbatimLocality": "Vietnam, Huế City, Phong Điền District, Phong Mỹ [2022/15]",
+          "verbatimCoordinates": "16°31'15.3\"N, 107°15'00.3\"E",
+          "decimalLatitude": 16.520917,
+          "decimalLongitude": 107.250083
+        },
+        {
+          "scientificName": "Elmomorphus calvoides",
+          "verbatimLocality": "Vietnam, Nghệ An Province, Con Cuông District, Pù Mát NP [2023/12]",
+          "verbatimCoordinates": "18°57'52.4\"N, 104°48'07.2\"E",
+          "decimalLatitude": 18.964556,
+          "decimalLongitude": 104.802
+        },
+        {
+          "scientificName": "Elmomorphus calvoides",
+          "verbatimLocality": "Vietnam, Nghệ An Province, Con Cuông District, Pù Mát NP [2023/14]",
+          "verbatimCoordinates": "18°57'48.3\"N, 104°48'24.3\"E",
+          "decimalLatitude": 18.963417,
+          "decimalLongitude": 104.80675
+        },
+        {
+          "scientificName": "Elmomorphus cucphuong",
+          "verbatimLocality": "Vietnam, Ninh Bình Province, Cúc Phương NP [2023/16]",
+          "verbatimCoordinates": "20°21'00.7\"N, 105°36'09.5\"E",
+          "decimalLatitude": 20.350194,
+          "decimalLongitude": 105.602639
+        },
+        {
+          "scientificName": "Elmomorphus cucphuong",
+          "verbatimLocality": "Vietnam, Ninh Bình Province, Cúc Phương NP [2023/19]",
+          "verbatimCoordinates": "20°19'42.4\"N, 105°31'59.9\"E",
+          "decimalLatitude": 20.328444,
+          "decimalLongitude": 105.533306
+        },
+        {
+          "scientificName": "Elmomorphus parastriatellus",
+          "verbatimLocality": "Vietnam, Phú Thọ Province, Phúc Yên District, Mê Linh Station for Biodiversity [2023/23]",
+          "verbatimCoordinates": "21°23'05.4\"N, 105°42'43.3\"E",
+          "decimalLatitude": 21.384833,
+          "decimalLongitude": 105.712028
+        },
+        {
+          "scientificName": "Elmomorphus sarawakensis",
+          "verbatimLocality": "Malaysia, Sarawak, Mulu NP, Paku River [41]",
+          "verbatimCoordinates": "04.037183°N, 114.828933°E",
+          "decimalLatitude": 4.037183,
+          "decimalLongitude": 114.828933
+        },
+        {
+          "scientificName": "Elmomorphus vestitus",
+          "verbatimLocality": "Vietnam, Phú Thọ Province, Phúc Yên District, Mê Linh Station for Biodiversity [2022/22]",
+          "verbatimCoordinates": "21°23'35.3\"N, 105°42'52.7\"E",
+          "decimalLatitude": 21.393139,
+          "decimalLongitude": 105.714639
+        },
+        {
+          "scientificName": "Elmomorphus vestitus",
+          "verbatimLocality": "Vietnam, Nghệ An Province, Con Cuông District, Pù Mát NP [2023/12]",
+          "verbatimCoordinates": "18°57'52.4\"N, 104°48'07.2\"E",
+          "decimalLatitude": 18.964556,
+          "decimalLongitude": 104.802
+        },
+        {
+          "scientificName": "Elmomorphus vestitus",
+          "verbatimLocality": "Vietnam, Huế City, Phong Điền District, Phong Mỹ [2022/15]",
+          "verbatimCoordinates": "16°31'15.3\"N, 107°15'00.3\"E",
+          "decimalLatitude": 16.520917,
+          "decimalLongitude": 107.250083
+        },
+        {
+          "scientificName": "Elmomorphus vestitus",
+          "verbatimLocality": "Vietnam, Huế City, Phong Điền District, Phong Mỹ [2022/19]",
+          "verbatimCoordinates": "16°31'00.8\"N, 107°16'18.7\"E",
+          "decimalLatitude": 16.516889,
+          "decimalLongitude": 107.271861
+        },
+        {
+          "scientificName": "Elmomorphus vestitus",
+          "verbatimLocality": "Vietnam, Phú Thọ Province, Phúc Yên District, Mê Linh Station for Biodiversity [2022/20]",
+          "verbatimCoordinates": "21°23'10.3\"N, 105°42'43.5\"E",
+          "decimalLatitude": 21.386194,
+          "decimalLongitude": 105.712083
+        },
+        {
+          "scientificName": "Elmomorphus vestitus",
+          "verbatimLocality": "Vietnam, Phú Thọ Province, Phúc Yên District, Mê Linh Station for Biodiversity [2023/23]",
+          "verbatimCoordinates": "21°23'05.4\"N, 105°42'43.3\"E",
+          "decimalLatitude": 21.384833,
+          "decimalLongitude": 105.712028
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "03_invertebrates_pmc13812795_2026": {
+      "records": [
+        {
+          "scientificName": "Microcallobius huanggongluei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Qingyuan Dist., Donggu She Ethnic Tn., Dawu Mt.",
+          "verbatimCoordinates": "26°41'07.69\"N, 115°23'50.64\"E",
+          "decimalLatitude": 26.685469,
+          "decimalLongitude": 115.3974
+        },
+        {
+          "scientificName": "Microcallobius huanggongluei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Qingyuan Dist., Dawu Mt.",
+          "verbatimCoordinates": "26°40'48.69\"N, 115°25'07.79\"E",
+          "decimalLatitude": 26.680192,
+          "decimalLongitude": 115.418831
+        },
+        {
+          "scientificName": "Microcallobius huanggongluei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Taihe Co., Shuicha Tn., Tianhu Mt.",
+          "verbatimCoordinates": "26°27'41.45\"N, 115°02'37.10\"E",
+          "decimalLatitude": 26.461514,
+          "decimalLongitude": 115.043639
+        },
+        {
+          "scientificName": "Microcallobius huanggongluei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Qingyuan Dist., Donggu Tn.",
+          "verbatimCoordinates": "26°48'19.22\"N, 115°24'53.73\"E",
+          "decimalLatitude": 26.805339,
+          "decimalLongitude": 115.414925
+        },
+        {
+          "scientificName": "Microcallobius liangxingchui",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Qingyuan Dist., Tianyu Mt.",
+          "verbatimCoordinates": "27°07'59.41\"N, 115°05'34.78\"E",
+          "decimalLatitude": 27.133169,
+          "decimalLongitude": 115.092994
+        },
+        {
+          "scientificName": "Microcallobius liangxingchui",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Qingyuan Dist., Tianyu Mt.",
+          "verbatimCoordinates": "27°08'04.05\"N, 115°05'36.79\"E",
+          "decimalLatitude": 27.134458,
+          "decimalLongitude": 115.093553
+        },
+        {
+          "scientificName": "Microcallobius yuanxuezui",
+          "verbatimLocality": "China: Jiangxi Prov., Ganzhou City, Ningdu Co., Tianbu Tn., Wanli Vil.",
+          "verbatimCoordinates": "26°22'35.77\"N, 116°14'17.57\"E",
+          "decimalLatitude": 26.376603,
+          "decimalLongitude": 116.238214
+        },
+        {
+          "scientificName": "Microcallobius yushui",
+          "verbatimLocality": "China: Fujian Prov., Sanming City, Youxi Co., Yangzhong Tn., Wangyantou",
+          "verbatimCoordinates": "26°18'40.058\"N, 118°22'41.542\"E",
+          "decimalLatitude": 26.311127,
+          "decimalLongitude": 118.378206
+        },
+        {
+          "scientificName": "Microcallobius zhudei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Jinggangshan County Level City, Huang'ao Tn., Shijiao Vil.",
+          "verbatimCoordinates": "26°34'30.14\"N, 114°9'21.97\"E",
+          "decimalLatitude": 26.575039,
+          "decimalLongitude": 114.156103
+        },
+        {
+          "scientificName": "Microcallobius zhudei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Jinggangshan, Ciping Tn., Huangyangjie Scenic Spot",
+          "verbatimCoordinates": "26°37'22.8\"N, 114°7'1.2\"E",
+          "decimalLatitude": 26.623,
+          "decimalLongitude": 114.117
+        },
+        {
+          "scientificName": "Microcallobius zhudei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Jinggangshan, Maoping Tn., Shenshan Vil., Shenshan",
+          "verbatimCoordinates": "26°38'52.8\"N, 114°6'21.6\"E",
+          "decimalLatitude": 26.648,
+          "decimalLongitude": 114.106
+        },
+        {
+          "scientificName": "Microcallobius zhudei",
+          "verbatimLocality": "China: Jiangxi Prov., Ji'an City, Jinggangshan",
+          "verbatimCoordinates": "26°28'02.31\"N, 114°13'18.35\"E",
+          "decimalLatitude": 26.467308,
+          "decimalLongitude": 114.221764
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "25°N and 30°N",
+          "reason": "range",
+          "note": "Latitudinal distribution range of Microcallobius gen. nov., not a point locality."
+        }
+      ]
+    },
+    "04_vertebrates_pmc13570258_2026": {
+      "records": [
+        {
+          "scientificName": "Neoclavella holotrachia",
+          "verbatimLocality": "Tocopilla, northern Chile",
+          "verbatimCoordinates": "22°30'S, 70°40'W",
+          "decimalLatitude": -22.5,
+          "decimalLongitude": -70.666667
+        },
+        {
+          "scientificName": "Neoclavella holotrachia",
+          "verbatimLocality": "Iquique, northern Chile",
+          "verbatimCoordinates": "20°15'S, 70°40'W",
+          "decimalLatitude": -20.25,
+          "decimalLongitude": -70.666667
+        },
+        {
+          "scientificName": "Neoclavella holotrachia",
+          "verbatimLocality": "Constitución, central Chile",
+          "verbatimCoordinates": "35°15'S, 73°05'W",
+          "decimalLatitude": -35.25,
+          "decimalLongitude": -73.083333
+        },
+        {
+          "scientificName": "Clavellomimus macruri",
+          "verbatimLocality": "Tocopilla, northern Chile",
+          "verbatimCoordinates": "22°30'S, 70°40'W",
+          "decimalLatitude": -22.5,
+          "decimalLongitude": -70.666667
+        },
+        {
+          "scientificName": "Clavellomimus macruri",
+          "verbatimLocality": "Constitución, central Chile",
+          "verbatimCoordinates": "35°15'S, 73°05'W",
+          "decimalLatitude": -35.25,
+          "decimalLongitude": -73.083333
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "22°30'S, 70°40'W",
+          "reason": "other",
+          "note": "Publisher XML substitution artifact in Introduction inside 'Clavella adunca (Type locality. Tocopilla, northern Chile (22°30'S, 70°40'W), depth 1,000–2,200 m., 1762)' — erroneously inserted Neoclavella holotrachia type locality into the author/year citation of Clavella adunca (Strøm, 1762)."
+        }
+      ]
+    },
+    "04_vertebrates_pmc13589301_2026": {
+      "records": [
+        {
+          "scientificName": "Eremiothrips tetraenae",
+          "verbatimLocality": "Saudi Arabia, Jazan, Al Madaya",
+          "verbatimCoordinates": "16°48'44.0\"N, 42°42'01.3\"E",
+          "decimalLatitude": 16.812222,
+          "decimalLongitude": 42.700361
+        },
+        {
+          "scientificName": "Eremiothrips xerophilus",
+          "verbatimLocality": "Saudi Arabia, Al Jouf, Qariyat",
+          "verbatimCoordinates": "31°12'01.2\"N, 37°34'56.4\"E",
+          "decimalLatitude": 31.200333,
+          "decimalLongitude": 37.582333
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "04_vertebrates_pmc13650591_2026": {
+      "records": [
+        {
+          "scientificName": "Mesogobio lachneri",
+          "verbatimLocality": "Fengcheng City, Dandong City, Liaoning Province, Caohe River",
+          "verbatimCoordinates": "40.492°N, 124.086°E",
+          "decimalLatitude": 40.492,
+          "decimalLongitude": 124.086
+        },
+        {
+          "scientificName": "Mesogobio lachneri",
+          "verbatimLocality": "Linjiang City, Baishan City, Jilin Province, Yalu River",
+          "verbatimCoordinates": "41.748°N, 127.001°E",
+          "decimalLatitude": 41.748,
+          "decimalLongitude": 127.001
+        },
+        {
+          "scientificName": "Mesogobio lachneri",
+          "verbatimLocality": "Linjiang City, Baishan City, Jilin Province, Wudaogouhe River",
+          "verbatimCoordinates": "41.806°N, 126.910°E",
+          "decimalLatitude": 41.806,
+          "decimalLongitude": 126.91
+        },
+        {
+          "scientificName": "Gobio soldatovi",
+          "verbatimLocality": "Miyun District, Beijing, Andamuhe River",
+          "verbatimCoordinates": "40.650°N, 117.429°E",
+          "decimalLatitude": 40.65,
+          "decimalLongitude": 117.429
+        },
+        {
+          "scientificName": "Gobio soldatovi",
+          "verbatimLocality": "Xinglong County, Chengde City, Hebei Province, Liuhe River",
+          "verbatimCoordinates": "40.475°N, 117.567°E",
+          "decimalLatitude": 40.475,
+          "decimalLongitude": 117.567
+        },
+        {
+          "scientificName": "Gobio soldatovi",
+          "verbatimLocality": "Chengde County, Chengde City, Hebei Province, Laoniuhe River",
+          "verbatimCoordinates": "40.859°N, 118.229°E",
+          "decimalLatitude": 40.859,
+          "decimalLongitude": 118.229
+        },
+        {
+          "scientificName": "Gobio soldatovi",
+          "verbatimLocality": "Xunke County, Heihe City, Heilongjiang Province, Xunhe River",
+          "verbatimCoordinates": "49.378°N, 128.626°E",
+          "decimalLatitude": 49.378,
+          "decimalLongitude": 128.626
+        },
+        {
+          "scientificName": "Gobio soldatovi",
+          "verbatimLocality": "Pingquan County, Chengde City, Hebei Province, Baohe River",
+          "verbatimCoordinates": "40.983°N, 118.670°E",
+          "decimalLatitude": 40.983,
+          "decimalLongitude": 118.67
+        },
+        {
+          "scientificName": "Gobio soldatovi",
+          "verbatimLocality": "Acheng District, Harbin City, Heilongjiang Province, Toudaohe River",
+          "verbatimCoordinates": "45.470°N, 127.360°E",
+          "decimalLatitude": 45.47,
+          "decimalLongitude": 127.36
+        },
+        {
+          "scientificName": "Gobio tumenensis",
+          "verbatimLocality": "Hunchun County, Yanbian Chaoxianzu Autonomous Prefecture, Jilin Province, Hunchunhe River",
+          "verbatimCoordinates": "42.895°N, 130.781°E",
+          "decimalLatitude": 42.895,
+          "decimalLongitude": 130.781
+        },
+        {
+          "scientificName": "Gobio tumenensis",
+          "verbatimLocality": "Hunchun County, Yanbian Chaoxianzu Autonomous Prefecture, Jilin Province, Mijianghe River",
+          "verbatimCoordinates": "42.995°N, 130.144°E",
+          "decimalLatitude": 42.995,
+          "decimalLongitude": 130.144
+        },
+        {
+          "scientificName": "Gobio tumenensis",
+          "verbatimLocality": "Tumen County, Yanbian Chaoxianzu Autonomous Prefecture, Jilin Province, Gayahe River",
+          "verbatimCoordinates": "43.100°N, 129.788°E",
+          "decimalLatitude": 43.1,
+          "decimalLongitude": 129.788
+        },
+        {
+          "scientificName": "Gobio tumenensis",
+          "verbatimLocality": "Antu County, Yanbian Chaoxianzu Autonomous Prefecture, Jilin Province, Buerhatonghe River",
+          "verbatimCoordinates": "43.019°N, 129.039°E",
+          "decimalLatitude": 43.019,
+          "decimalLongitude": 129.039
+        },
+        {
+          "scientificName": "Gobio macrocephalus",
+          "verbatimLocality": "Tonghua County, Tonghua City, Jilin Province, Hunjiang River",
+          "verbatimCoordinates": "41.573°N, 125.863°E",
+          "decimalLatitude": 41.573,
+          "decimalLongitude": 125.863
+        },
+        {
+          "scientificName": "Gobio macrocephalus",
+          "verbatimLocality": "Antu County, Yanbian Chaoxianzu Autonomous Prefecture, Jilin Province, Buerhatonghe River",
+          "verbatimCoordinates": "43.019°N, 129.039°E",
+          "decimalLatitude": 43.019,
+          "decimalLongitude": 129.039
+        },
+        {
+          "scientificName": "Gobio macrocephalus",
+          "verbatimLocality": "Dongning County, Mudanjiang City, Heilongjiang Province, Suifenhe River",
+          "verbatimCoordinates": "44.071°N, 131.130°E",
+          "decimalLatitude": 44.071,
+          "decimalLongitude": 131.13
+        },
+        {
+          "scientificName": "Gobio macrocephalus",
+          "verbatimLocality": "Wangqing County, Yanbian Chaoxianzu Autonomous Prefecture, Jilin Province, Gayahe River",
+          "verbatimCoordinates": "44.365°N, 129.643°E",
+          "decimalLatitude": 44.365,
+          "decimalLongitude": 129.643
+        },
+        {
+          "scientificName": "Gobio tenuicorpus",
+          "verbatimLocality": "Xunke County, Heihe City, Heilongjiang Province, Amur River",
+          "verbatimCoordinates": "49.564°N, 128.368°E",
+          "decimalLatitude": 49.564,
+          "decimalLongitude": 128.368
+        },
+        {
+          "scientificName": "Gobio tenuicorpus",
+          "verbatimLocality": "Luanping County, Chengde City, Hebei Province, Luanhe River",
+          "verbatimCoordinates": "40.988°N, 117.499°E",
+          "decimalLatitude": 40.988,
+          "decimalLongitude": 117.499
+        },
+        {
+          "scientificName": "Gobio tenuicorpus",
+          "verbatimLocality": "Shuangluan District, Chengde City, Hebei Province, Luanhe River",
+          "verbatimCoordinates": "40.947°N, 117.791°E",
+          "decimalLatitude": 40.947,
+          "decimalLongitude": 117.791
+        },
+        {
+          "scientificName": "Gobio tenuicorpus",
+          "verbatimLocality": "Sujiatun District, Shenyang City, Liaoning Province, Beishahe River",
+          "verbatimCoordinates": "41.593°N, 123.487°E",
+          "decimalLatitude": 41.593,
+          "decimalLongitude": 123.487
+        },
+        {
+          "scientificName": "Gobio fushunensis",
+          "verbatimLocality": "Fengcheng City, Dandong City, Liaoning Province, Dayanghe River",
+          "verbatimCoordinates": "40.073°N, 123.700°E",
+          "decimalLatitude": 40.073,
+          "decimalLongitude": 123.7
+        },
+        {
+          "scientificName": "Gobio fushunensis",
+          "verbatimLocality": "Tonghua County, Tonghua City, Jilin Province, Daluoquanhe River",
+          "verbatimCoordinates": "41.625°N, 126.255°E",
+          "decimalLatitude": 41.625,
+          "decimalLongitude": 126.255
+        },
+        {
+          "scientificName": "Gobio cynocephalus",
+          "verbatimLocality": "Acheng District, Harbin City, Heilongjiang Province, Toudaohe River",
+          "verbatimCoordinates": "45.420°N, 127.364°E",
+          "decimalLatitude": 45.42,
+          "decimalLongitude": 127.364
+        },
+        {
+          "scientificName": "Gobio cynocephalus",
+          "verbatimLocality": "Xunke County, Heihe City, Heilongjiang Province, Wudihe River",
+          "verbatimCoordinates": "49.338°N, 128.737°E",
+          "decimalLatitude": 49.338,
+          "decimalLongitude": 128.737
+        },
+        {
+          "scientificName": "Gobio cynocephalus",
+          "verbatimLocality": "Xunke County, Heihe City, Heilongjiang Province, Xunhe River",
+          "verbatimCoordinates": "49.378°N, 128.626°E",
+          "decimalLatitude": 49.378,
+          "decimalLongitude": 128.626
+        },
+        {
+          "scientificName": "Gobio cynocephalus",
+          "verbatimLocality": "Xunke County, Heihe City, Heilongjiang Province, Amur River",
+          "verbatimCoordinates": "49.564°N, 128.368°E",
+          "decimalLatitude": 49.564,
+          "decimalLongitude": 128.368
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Qinghe County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Ulungur River",
+          "verbatimCoordinates": "46.053°N, 90.149°E",
+          "decimalLatitude": 46.053,
+          "decimalLongitude": 90.149
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Fuyun County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Ulungur River",
+          "verbatimCoordinates": "46.482°N, 89.332°E",
+          "decimalLatitude": 46.482,
+          "decimalLongitude": 89.332
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Fuyun County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Ulungur River",
+          "verbatimCoordinates": "46.482°N, 89.334°E",
+          "decimalLatitude": 46.482,
+          "decimalLongitude": 89.334
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Fuyun County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Ulungur River",
+          "verbatimCoordinates": "46.553°N, 88.476°E",
+          "decimalLatitude": 46.553,
+          "decimalLongitude": 88.476
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Qinghe County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Ulungur River",
+          "verbatimCoordinates": "46.187°N, 90.803°E",
+          "decimalLatitude": 46.187,
+          "decimalLongitude": 90.803
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Qinghe County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Ulungur River",
+          "verbatimCoordinates": "46.188°N, 90.802°E",
+          "decimalLatitude": 46.188,
+          "decimalLongitude": 90.802
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Fuyun County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Irtysh River",
+          "verbatimCoordinates": "47.215°N, 89.761°E",
+          "decimalLatitude": 47.215,
+          "decimalLongitude": 89.761
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Burqin County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Burqinhe River",
+          "verbatimCoordinates": "48.172°N, 87.143°E",
+          "decimalLatitude": 48.172,
+          "decimalLongitude": 87.143
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Burqin County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Burqinhe River",
+          "verbatimCoordinates": "48.120°N, 87.119°E",
+          "decimalLatitude": 48.12,
+          "decimalLongitude": 87.119
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Burqin County, Altay Prefecture, Xinjiang Uygur Autonomous Region, Burqinhe River",
+          "verbatimCoordinates": "48.223°N, 87.234°E",
+          "decimalLatitude": 48.223,
+          "decimalLongitude": 87.234
+        },
+        {
+          "scientificName": "Gobio acutipinnatus",
+          "verbatimLocality": "Altay City, Altay Prefecture, Xinjiang Uygur Autonomous Region, Irtysh River",
+          "verbatimCoordinates": "47.372°N, 87.816°E",
+          "decimalLatitude": 47.372,
+          "decimalLongitude": 87.816
+        },
+        {
+          "scientificName": "Gobio multipunctatus",
+          "verbatimLocality": "Emin River, Yumin County, Tacheng Prefecture, Xinjiang Uygur Autonomous Region",
+          "verbatimCoordinates": "46.472°N, 82.808°E",
+          "decimalLatitude": 46.472,
+          "decimalLongitude": 82.808
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "04_vertebrates_pmc13723010_2026": {
+      "records": [
+        {
+          "scientificName": "Centrotypus belus",
+          "verbatimLocality": "Singapore, Dairy Farm Road",
+          "verbatimCoordinates": "1.3624°N, 103.7710°E",
+          "decimalLatitude": 1.3624,
+          "decimalLongitude": 103.771
+        },
+        {
+          "scientificName": "Gargara luconica",
+          "verbatimLocality": "Singapore, Temasek Hall Blk C",
+          "verbatimCoordinates": "1.2927°N, 103.7705°E",
+          "decimalLatitude": 1.2927,
+          "decimalLongitude": 103.7705
+        },
+        {
+          "scientificName": "Gargara projecta",
+          "verbatimLocality": "Singapore, Upper Seletar Reservoir",
+          "verbatimCoordinates": "1.3991°N, 103.8052°E",
+          "decimalLatitude": 1.3991,
+          "decimalLongitude": 103.8052
+        },
+        {
+          "scientificName": "Gargara sordida",
+          "verbatimLocality": "Singapore, Central Catchment Nature Reserve",
+          "verbatimCoordinates": "1.3525°N, 103.8242°E",
+          "decimalLatitude": 1.3525,
+          "decimalLongitude": 103.8242
+        },
+        {
+          "scientificName": "Gargara sordida",
+          "verbatimLocality": "Singapore, Chestnut Nature Park",
+          "verbatimCoordinates": "1.3711°N, 103.7815°E",
+          "decimalLatitude": 1.3711,
+          "decimalLongitude": 103.7815
+        },
+        {
+          "scientificName": "Gargara triangulata",
+          "verbatimLocality": "Singapore, Toa Payoh",
+          "verbatimCoordinates": "1.3395°N, 103.8522°E",
+          "decimalLatitude": 1.3395,
+          "decimalLongitude": 103.8522
+        },
+        {
+          "scientificName": "Sipylus sp.",
+          "verbatimLocality": "Singapore, Holland Woods",
+          "verbatimCoordinates": "1.3383°N, 103.7813°E",
+          "decimalLatitude": 1.3383,
+          "decimalLongitude": 103.7813
+        },
+        {
+          "scientificName": "Tricentrus fulgidus",
+          "verbatimLocality": "Singapore, East Coast Park",
+          "verbatimCoordinates": "1.3008°N, 103.9122°E",
+          "decimalLatitude": 1.3008,
+          "decimalLongitude": 103.9122
+        },
+        {
+          "scientificName": "Tricentrus fulgidus",
+          "verbatimLocality": "Singapore, Mandai Lake Road",
+          "verbatimCoordinates": "1.4093°N, 103.7801°E",
+          "decimalLatitude": 1.4093,
+          "decimalLongitude": 103.7801
+        },
+        {
+          "scientificName": "Tricentrus fulgidus",
+          "verbatimLocality": "Singapore, Clementi Woods",
+          "verbatimCoordinates": "1.2978°N, 103.7681°E",
+          "decimalLatitude": 1.2978,
+          "decimalLongitude": 103.7681
+        },
+        {
+          "scientificName": "Tricentrus spinis",
+          "verbatimLocality": "Singapore, NUS Behind S2 [National University of Singapore]",
+          "verbatimCoordinates": "1.2965°N, 103.7779°E",
+          "decimalLatitude": 1.2965,
+          "decimalLongitude": 103.7779
+        },
+        {
+          "scientificName": "Tricentrus spinis",
+          "verbatimLocality": "Singapore, Kent Ridge",
+          "verbatimCoordinates": "1.2960°N, 103.7761°E",
+          "decimalLatitude": 1.296,
+          "decimalLongitude": 103.7761
+        },
+        {
+          "scientificName": "Tricentrus spinis",
+          "verbatimLocality": "Singapore, Kent Ridge Park",
+          "verbatimCoordinates": "1.2835°N, 103.7912°E",
+          "decimalLatitude": 1.2835,
+          "decimalLongitude": 103.7912
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Bukit Batok",
+          "verbatimCoordinates": "1.3599°N, 103.7458°E",
+          "decimalLatitude": 1.3599,
+          "decimalLongitude": 103.7458
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Green corridor [Rail Corridor]",
+          "verbatimCoordinates": "1.3135°N, 103.7890°E",
+          "decimalLatitude": 1.3135,
+          "decimalLongitude": 103.789
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Choa Chu Kang",
+          "verbatimCoordinates": "1.3832°N, 103.7573°E",
+          "decimalLatitude": 1.3832,
+          "decimalLongitude": 103.7573
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, NUS University Hall [National University of Singapore]",
+          "verbatimCoordinates": "1.2973°N, 103.7768°E",
+          "decimalLatitude": 1.2973,
+          "decimalLongitude": 103.7768
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Kent Ridge",
+          "verbatimCoordinates": "1.2952°N, 103.7770°E",
+          "decimalLatitude": 1.2952,
+          "decimalLongitude": 103.777
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Kent Ridge",
+          "verbatimCoordinates": "1.2953°N, 103.7757°E",
+          "decimalLatitude": 1.2953,
+          "decimalLongitude": 103.7757
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, 1 Lim Chu Kang Lane 3A",
+          "verbatimCoordinates": "1.4310°N, 103.7078°E",
+          "decimalLatitude": 1.431,
+          "decimalLongitude": 103.7078
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Bukit Timah Railway Station",
+          "verbatimCoordinates": "1.3340°N, 103.7812°E",
+          "decimalLatitude": 1.334,
+          "decimalLongitude": 103.7812
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Palawan Beach Sentosa",
+          "verbatimCoordinates": "1.2477°N, 103.6241°E",
+          "decimalLatitude": 1.2477,
+          "decimalLongitude": 103.6241
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Holland Woods",
+          "verbatimCoordinates": "1.3338°N, 103.7813°E",
+          "decimalLatitude": 1.3338,
+          "decimalLongitude": 103.7813
+        },
+        {
+          "scientificName": "Tricentrus cf. albomaculatus",
+          "verbatimLocality": "Singapore, Lorong Chencharu",
+          "verbatimCoordinates": "1.4154°N, 103.8313°E",
+          "decimalLatitude": 1.4154,
+          "decimalLongitude": 103.8313
+        },
+        {
+          "scientificName": "Leptobelus aff. elevatus",
+          "verbatimLocality": "Singapore, Windsor Nature Park",
+          "verbatimCoordinates": "1.3542°N, 103.8264°E",
+          "decimalLatitude": 1.3542,
+          "decimalLongitude": 103.8264
+        },
+        {
+          "scientificName": "Leptocentrus taurus",
+          "verbatimLocality": "Singapore, St. John's Island",
+          "verbatimCoordinates": "1.2218°N, 103.8479°E",
+          "decimalLatitude": 1.2218,
+          "decimalLongitude": 103.8479
+        },
+        {
+          "scientificName": "Leptocentrus sp.",
+          "verbatimLocality": "Singapore, Pulau Ubin, Ubin Living Lab",
+          "verbatimCoordinates": "1.4070°N, 103.9545°E",
+          "decimalLatitude": 1.407,
+          "decimalLongitude": 103.9545
+        },
+        {
+          "scientificName": "Leptocentrus sp.",
+          "verbatimLocality": "Singapore, Sentosa, Fort Imbiah",
+          "verbatimCoordinates": "1.2570°N, 103.8150°E",
+          "decimalLatitude": 1.257,
+          "decimalLongitude": 103.815
+        },
+        {
+          "scientificName": "Nilautama minutispina",
+          "verbatimLocality": "Singapore, St. John's Island",
+          "verbatimCoordinates": "1.2218°N, 103.8479°E",
+          "decimalLatitude": 1.2218,
+          "decimalLongitude": 103.8479
+        },
+        {
+          "scientificName": "Nilautama minutispina",
+          "verbatimLocality": "Singapore, Holland Woods",
+          "verbatimCoordinates": "1.3275°N, 103.7815°E",
+          "decimalLatitude": 1.3275,
+          "decimalLongitude": 103.7815
+        },
+        {
+          "scientificName": "Nilautama minutispina",
+          "verbatimLocality": "Singapore, St. John's Island",
+          "verbatimCoordinates": "1.2195°N, 103.8484°E",
+          "decimalLatitude": 1.2195,
+          "decimalLongitude": 103.8484
+        },
+        {
+          "scientificName": "Nilautama minutispina",
+          "verbatimLocality": "Singapore, Bukit Batok Hillside Nature Park",
+          "verbatimCoordinates": "1.3540°N, 103.7400°E",
+          "decimalLatitude": 1.354,
+          "decimalLongitude": 103.74
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13578431_2026": {
+      "records": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13851063_2026": {
+      "records": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13885639_2026": {
+      "records": [],
+      "excluded_coordinates": []
+    }
+  }
+}

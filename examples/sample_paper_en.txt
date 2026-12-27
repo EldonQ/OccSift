@@ -1,0 +1,12 @@
+# Multi-taxon Biodiversity Survey along the East China Montane-Coastal Gradient
+
+## 1. Taxonomic Records: Ginkgo biloba (Gymnosperm)
+Wild populations of Ginkgo biloba were recorded at Xitianmu Mountain, Zhejiang, China (30°20'12"N, 119°25'40"E) at 980 m a.s.l. on 2024-05-14.
+A second isolated stand of G. biloba was surveyed near Mount Tianmu (30.3250°N, 119.4458°E) at 1120 m elevation on 2024-05-16.
+
+## 2. Taxonomic Records: Tragopan caboti (Aves)
+Adult individuals of Tragopan caboti were observed at Baishanzu National Park (27°45'22"N, 119°11'37"E) at 1450 m a.s.l. on 2024-06-03.
+Additional vocal detections of T. caboti occurred at Gutianshan Nature Reserve (29.2485°N, 118.1162°E) in 2024-06-10.
+
+## 3. Taxonomic Records: Eriocheir sinensis (Crustacea)
+Juvenile specimens of Eriocheir sinensis were collected in the Yangtze Estuary near Chongming Island without precise GPS coordinates on 2024-07-01.

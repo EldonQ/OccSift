@@ -1,0 +1,87 @@
+{
+  "note": "Genuine raw A/B disagreements adjudicated strictly against raw JATS XML and DMS physical validity (minutes and seconds must be < 60). Never consulted model predictions.",
+  "papers": {
+    "04_vertebrates_pmc13601919_2026": {
+      "included": [
+        {
+          "scientificName": "Panelus (Panelus) jinilli",
+          "verbatimLocality": "South Korea, Jeollabuk-do Prov., Wanju-gun, Gosan-myeon, Seongjae-ri",
+          "verbatimCoordinates": "35°56'32.26\"N, 127°13'14.19\"E",
+          "decimalLatitude": 35.942294,
+          "decimalLongitude": 127.220608
+        },
+        {
+          "scientificName": "Panelus (Panelus) jinilli",
+          "verbatimLocality": "South Korea, Jeollanam-do Prov., Jangseong-gun, Bugi-myeon, Jukcheong-ri",
+          "verbatimCoordinates": "35°26'25.42\"N, 126°45'10.66\"E",
+          "decimalLatitude": 35.440394,
+          "decimalLongitude": 126.752961
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Gongju-si, Banpo-myeon, Sangsin-ri, Mt. Gyeryongsan, Pagodas Nammaetap",
+          "verbatimCoordinates": "36°21'19\"N, 127°13'21\"E",
+          "decimalLatitude": 36.355278,
+          "decimalLongitude": 127.2225
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Gongju-si, Banpo-myeon, Hakbong-ri, Mt. Gyeryongsan, Temple Gapsa",
+          "verbatimCoordinates": "36°22'03.2\"N, 127°12'50\"E",
+          "decimalLatitude": 36.367556,
+          "decimalLongitude": 127.213889
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Dongwol valley, Gongju-si, Banpo-myeon, Hakbong-ri, Mt. Gyeryongsan",
+          "verbatimCoordinates": "36°19'39\"N, 127°15'46.7\"E",
+          "decimalLatitude": 36.3275,
+          "decimalLongitude": 127.262972
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Gongju-si, Banpo-myeon, Hakbong-ri, Mt. Gyeryongsan",
+          "verbatimCoordinates": "36°20'27.8\"N, 127°15'11.5\"E",
+          "decimalLatitude": 36.341056,
+          "decimalLongitude": 127.253194
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Gongju-si, Banpo-myeon, Hakbong-ri, Mt. Gyeryongsan, Eunseon waterfall",
+          "verbatimCoordinates": "36°20'58.7\"N, 127°12'41.3\"E",
+          "decimalLatitude": 36.349639,
+          "decimalLongitude": 127.211472
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Gongju-si, Banpo-myeon, Hakbong-ri, Mt. Gyeryongsan, Temple Donghaksa",
+          "verbatimCoordinates": "36°21'17.4\"N, 127°14'55.7\"E",
+          "decimalLatitude": 36.354833,
+          "decimalLongitude": 127.248806
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Chungcheongnam-do Prov., Gongju-si, Banpo-myeon, Sangsin-ri, Mt. Gyeryongsan, Pagodas Nammaetap",
+          "verbatimCoordinates": "36°21'11.8\"N, 127°13'20.8\"E",
+          "decimalLatitude": 36.353278,
+          "decimalLongitude": 127.222444
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Jeollanam-do Prov., Haenam-gun, Samsan-myeon, Gurim-ri, Mt. Duryunsan",
+          "verbatimCoordinates": "34°28'4.0\"N, 126°37'36.4\"E",
+          "decimalLatitude": 34.467778,
+          "decimalLongitude": 126.626778
+        },
+        {
+          "scientificName": "Panelus (Panelus) virginalis",
+          "verbatimLocality": "South Korea, Jeollanam-do Prov., Jangseong-gun, Bugi-myeon, Jukcheong-ri",
+          "verbatimCoordinates": "35°26'25.42\"N, 126°45'10.66\"E",
+          "decimalLatitude": 35.440394,
+          "decimalLongitude": 126.752961
+        }
+      ],
+      "note": "Excluded 3 physically impossible DMS strings (minutes>=60 or seconds>=60: 127°93'49.8\"E, 34°92'50.9\"N 127°09'70.1\"E, 34°35'72.3\"N 126°71'31.1\"E) where author placed decimal-degree digits inside DMS punctuation; deterministic parsers must reject invalid DMS."
+    }
+  }
+}

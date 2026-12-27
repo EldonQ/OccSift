@@ -1,0 +1,4195 @@
+{
+  "distance_threshold_km": 1.0,
+  "pre_registered_split_commit": "1f06ed5",
+  "frozen_commit": "af827cb",
+  "v1_pre_fix": {
+    "run_name": "oa_corpus_100_step_v1",
+    "overall": {
+      "papers": 20,
+      "gt": 183,
+      "pred": 160,
+      "tp": 131,
+      "fp": 29,
+      "fn": 52,
+      "precision": 0.8187,
+      "recall": 0.7158,
+      "f1": 0.7638,
+      "mean_err_km": 0.0,
+      "grounding": 1.0,
+      "review": 50,
+      "tokens": 47298,
+      "calls": 34
+    },
+    "by_stratum": {
+      "01_plants": {
+        "papers": 4,
+        "gt": 10,
+        "pred": 11,
+        "tp": 6,
+        "fp": 5,
+        "fn": 4,
+        "precision": 0.5455,
+        "recall": 0.6,
+        "f1": 0.5714,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 7,
+        "tokens": 5956,
+        "calls": 6
+      },
+      "02_fungi_lichens": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 44,
+        "tp": 44,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "tokens": 9997,
+        "calls": 7
+      },
+      "03_invertebrates": {
+        "papers": 5,
+        "gt": 49,
+        "pred": 33,
+        "tp": 31,
+        "fp": 2,
+        "fn": 18,
+        "precision": 0.9394,
+        "recall": 0.6327,
+        "f1": 0.7561,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 33,
+        "tokens": 14731,
+        "calls": 11
+      },
+      "04_vertebrates": {
+        "papers": 4,
+        "gt": 78,
+        "pred": 72,
+        "tp": 50,
+        "fp": 22,
+        "fn": 28,
+        "precision": 0.6944,
+        "recall": 0.641,
+        "f1": 0.6667,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 9,
+        "tokens": 16614,
+        "calls": 10
+      },
+      "06_negative_controls": {
+        "papers": 3,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      }
+    },
+    "by_journal": {
+      "Biodiversity Data Journal": {
+        "papers": 4,
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 18,
+        "tokens": 5956,
+        "calls": 6
+      },
+      "MycoKeys": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 44,
+        "tp": 44,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "tokens": 9997,
+        "calls": 7
+      },
+      "PLOS One": {
+        "papers": 2,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "PhytoKeys": {
+        "papers": 2,
+        "gt": 10,
+        "pred": 11,
+        "tp": 6,
+        "fp": 5,
+        "fn": 4,
+        "precision": 0.5455,
+        "recall": 0.6,
+        "f1": 0.5714,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 4,
+        "tokens": 3297,
+        "calls": 3
+      },
+      "Scientific Reports": {
+        "papers": 1,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "ZooKeys": {
+        "papers": 7,
+        "gt": 127,
+        "pred": 104,
+        "tp": 81,
+        "fp": 23,
+        "fn": 46,
+        "precision": 0.7788,
+        "recall": 0.6378,
+        "f1": 0.7013,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 27,
+        "tokens": 28048,
+        "calls": 18
+      }
+    },
+    "fn_causes": {
+      "wrong_or_missing_cooccurring_species": 41,
+      "review(unsupported_evidence)": 11
+    },
+    "papers": [
+      {
+        "paper_id": "01_plants_pmc13613079_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 3,
+        "calls": 2,
+        "tokens": 1933,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13717478_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 1,
+        "tokens": 726,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13740955_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 728,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13782979_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 8,
+        "pred": 9,
+        "tp": 4,
+        "fp": 5,
+        "fn": 4,
+        "precision": 0.4444,
+        "recall": 0.5,
+        "f1": 0.4706,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 4,
+        "calls": 2,
+        "tokens": 2569,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 38.08,
+            "lon": 30.45
+          },
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 36.83306,
+            "lon": 30.33944
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 32.364444,
+            "lon": 50.0775
+          },
+          {
+            "scientificName": "Poa iconia var. pelasgis",
+            "lat": 35.584722,
+            "lon": 27.133333
+          },
+          {
+            "scientificName": "Poa anatolica",
+            "lat": 36.533333,
+            "lon": 29.533333
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.923333,
+            "lon": 42.865,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bulbosa subsp. bulbosa var. cabiana",
+            "lat": 36.2092,
+            "lon": 32.9036,
+            "cause": "review(unsupported_evidence)"
+          }
+        ]
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13782982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 1,
+        "tokens": 1427,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13797744_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 5,
+        "pred": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1197,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13809982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 843,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13839291_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 35,
+        "pred": 33,
+        "tp": 33,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9429,
+        "f1": 0.9706,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 6530,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Gerronema distantae",
+            "lat": 28.808611,
+            "lon": 110.261944,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gerronema eccentricum",
+            "lat": 28.661944,
+            "lon": 110.073889,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13109734_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 5,
+        "calls": 1,
+        "tokens": 1433,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Silometopus ambiguus",
+            "lat": 51.367,
+            "lon": 3.367
+          }
+        ],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13421427_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 10,
+        "calls": 2,
+        "tokens": 1864,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13778582_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 15,
+        "pred": 6,
+        "tp": 5,
+        "fp": 1,
+        "fn": 10,
+        "precision": 0.8333,
+        "recall": 0.3333,
+        "f1": 0.4762,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "calls": 2,
+        "tokens": 2124,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 24.355278,
+            "lon": 99.035
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Hyblaea puera",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Hyblaea puera",
+            "lat": 21.449722,
+            "lon": 109.306944,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Hyblaea puera",
+            "lat": 21.516617,
+            "lon": 109.791186,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Hyblaea puera",
+            "lat": 24.4425,
+            "lon": 118.064444,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Hyblaea puera",
+            "lat": 23.922222,
+            "lon": 117.418333,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 21.516617,
+            "lon": 109.791186,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 24.4425,
+            "lon": 118.064444,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Brachymeria lasus",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Calleida sp.",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 23.922222,
+            "lon": 117.418333,
+            "cause": "review(unsupported_evidence)"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13782980_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 22,
+        "pred": 14,
+        "tp": 14,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.6364,
+        "f1": 0.7778,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 12,
+        "calls": 4,
+        "tokens": 6621,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Elmomorphus bispinosus",
+            "lat": 18.961528,
+            "lon": 104.817944,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Elmomorphus bispinosus",
+            "lat": 18.963417,
+            "lon": 104.80675,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Elmomorphus bispinosus",
+            "lat": 18.964556,
+            "lon": 104.802,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Elmomorphus calvoides",
+            "lat": 18.963417,
+            "lon": 104.80675,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Elmomorphus calvoides",
+            "lat": 18.964556,
+            "lon": 104.802,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Elmomorphus cucphuong",
+            "lat": 20.328444,
+            "lon": 105.533306,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Elmomorphus cucphuong",
+            "lat": 20.350194,
+            "lon": 105.602639,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Elmomorphus parastriatellus",
+            "lat": 21.384833,
+            "lon": 105.712028,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13812795_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 12,
+        "pred": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 2,
+        "tokens": 2689,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13570258_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 5,
+        "pred": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 928,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13589301_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 741,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13650591_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 39,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 8233,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13723010_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 32,
+        "pred": 26,
+        "tp": 4,
+        "fp": 22,
+        "fn": 28,
+        "precision": 0.1538,
+        "recall": 0.125,
+        "f1": 0.1379,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 9,
+        "calls": 4,
+        "tokens": 6712,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Centrotypus asmodeus",
+            "lat": 1.3624,
+            "lon": 103.771
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.2927,
+            "lon": 103.7705
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.3991,
+            "lon": 103.8052
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3525,
+            "lon": 103.8242
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3711,
+            "lon": 103.7815
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3395,
+            "lon": 103.8522
+          },
+          {
+            "scientificName": "Sipylus nodipennis",
+            "lat": 1.3383,
+            "lon": 103.7813
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.3008,
+            "lon": 103.9122
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.4093,
+            "lon": 103.7801
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.2978,
+            "lon": 103.7681
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2965,
+            "lon": 103.7779
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.296,
+            "lon": 103.7761
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2835,
+            "lon": 103.7912
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2953,
+            "lon": 103.7757
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.431,
+            "lon": 103.7078
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.334,
+            "lon": 103.7812
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2477,
+            "lon": 103.6241
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.3338,
+            "lon": 103.7813
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.4154,
+            "lon": 103.8313
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.2218,
+            "lon": 103.8479
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.407,
+            "lon": 103.9545
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.257,
+            "lon": 103.815
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Centrotypus belus",
+            "lat": 1.3624,
+            "lon": 103.771,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara luconica",
+            "lat": 1.2927,
+            "lon": 103.7705,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara projecta",
+            "lat": 1.3991,
+            "lon": 103.8052,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3525,
+            "lon": 103.8242,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3711,
+            "lon": 103.7815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara triangulata",
+            "lat": 1.3395,
+            "lon": 103.8522,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptobelus aff. elevatus",
+            "lat": 1.3542,
+            "lon": 103.8264,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.257,
+            "lon": 103.815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.407,
+            "lon": 103.9545,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus taurus",
+            "lat": 1.2218,
+            "lon": 103.8479,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Sipylus sp.",
+            "lat": 1.3383,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2477,
+            "lon": 103.6241,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2952,
+            "lon": 103.777,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2953,
+            "lon": 103.7757,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2973,
+            "lon": 103.7768,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3135,
+            "lon": 103.789,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3338,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.334,
+            "lon": 103.7812,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3599,
+            "lon": 103.7458,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3832,
+            "lon": 103.7573,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.4154,
+            "lon": 103.8313,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.431,
+            "lon": 103.7078,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.2978,
+            "lon": 103.7681,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.3008,
+            "lon": 103.9122,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.4093,
+            "lon": 103.7801,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.2835,
+            "lon": 103.7912,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.296,
+            "lon": 103.7761,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.2965,
+            "lon": 103.7779,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13578431_2026",
+        "stratum": "06_negative_controls",
+        "journal": "Scientific Reports",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13851063_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13885639_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      }
+    ]
+  },
+  "v2_phase1_4d0f210": {
+    "run_name": "oa_corpus_100_step_v2",
+    "overall": {
+      "papers": 20,
+      "gt": 183,
+      "pred": 163,
+      "tp": 142,
+      "fp": 21,
+      "fn": 41,
+      "precision": 0.8712,
+      "recall": 0.776,
+      "f1": 0.8208,
+      "mean_err_km": 0.0,
+      "grounding": 1.0,
+      "review": 46,
+      "tokens": 58286,
+      "calls": 38
+    },
+    "by_stratum": {
+      "01_plants": {
+        "papers": 4,
+        "gt": 10,
+        "pred": 8,
+        "tp": 5,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.625,
+        "recall": 0.5,
+        "f1": 0.5556,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 24,
+        "tokens": 9886,
+        "calls": 8
+      },
+      "02_fungi_lichens": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 44,
+        "tp": 44,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "tokens": 10654,
+        "calls": 7
+      },
+      "03_invertebrates": {
+        "papers": 5,
+        "gt": 49,
+        "pred": 45,
+        "tp": 43,
+        "fp": 2,
+        "fn": 6,
+        "precision": 0.9556,
+        "recall": 0.8776,
+        "f1": 0.9149,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "tokens": 16666,
+        "calls": 11
+      },
+      "04_vertebrates": {
+        "papers": 4,
+        "gt": 78,
+        "pred": 66,
+        "tp": 50,
+        "fp": 16,
+        "fn": 28,
+        "precision": 0.7576,
+        "recall": 0.641,
+        "f1": 0.6944,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 15,
+        "tokens": 21080,
+        "calls": 12
+      },
+      "06_negative_controls": {
+        "papers": 3,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      }
+    },
+    "by_journal": {
+      "Biodiversity Data Journal": {
+        "papers": 4,
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 23,
+        "tokens": 9815,
+        "calls": 7
+      },
+      "MycoKeys": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 44,
+        "tp": 44,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1": 0.9778,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "tokens": 10654,
+        "calls": 7
+      },
+      "PLOS One": {
+        "papers": 2,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "PhytoKeys": {
+        "papers": 2,
+        "gt": 10,
+        "pred": 8,
+        "tp": 5,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.625,
+        "recall": 0.5,
+        "f1": 0.5556,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "tokens": 4183,
+        "calls": 4
+      },
+      "Scientific Reports": {
+        "papers": 1,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "ZooKeys": {
+        "papers": 7,
+        "gt": 127,
+        "pred": 110,
+        "tp": 93,
+        "fp": 17,
+        "fn": 34,
+        "precision": 0.8455,
+        "recall": 0.7323,
+        "f1": 0.7848,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 16,
+        "tokens": 33634,
+        "calls": 20
+      }
+    },
+    "fn_causes": {
+      "wrong_or_missing_cooccurring_species": 34,
+      "review(unsupported_evidence)": 6,
+      "review(ambiguous)": 1
+    },
+    "papers": [
+      {
+        "paper_id": "01_plants_pmc13613079_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 13,
+        "calls": 3,
+        "tokens": 4873,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13717478_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 5,
+        "calls": 1,
+        "tokens": 830,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13740955_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 801,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13782979_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 8,
+        "pred": 6,
+        "tp": 3,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.5,
+        "recall": 0.375,
+        "f1": 0.4286,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "calls": 3,
+        "tokens": 3382,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 38.08,
+            "lon": 30.45
+          },
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 36.83306,
+            "lon": 30.33944
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 32.364444,
+            "lon": 50.0775
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.923333,
+            "lon": 42.865,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bulbosa subsp. bulbosa var. cabiana",
+            "lat": 36.2092,
+            "lon": 32.9036,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Poa girdevensis",
+            "lat": 36.725556,
+            "lon": 29.632222,
+            "cause": "review(ambiguous)"
+          }
+        ]
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13782982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 1,
+        "tokens": 1586,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13797744_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 5,
+        "pred": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1311,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13809982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 957,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13839291_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 35,
+        "pred": 33,
+        "tp": 33,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9429,
+        "f1": 0.9706,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 6800,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Gerronema distantae",
+            "lat": 28.808611,
+            "lon": 110.261944,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gerronema eccentricum",
+            "lat": 28.661944,
+            "lon": 110.073889,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13109734_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 5,
+        "calls": 1,
+        "tokens": 1681,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Silometopus ambiguus",
+            "lat": 51.367,
+            "lon": 3.367
+          }
+        ],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13421427_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 2,
+        "tokens": 2431,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13778582_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 15,
+        "pred": 11,
+        "tp": 10,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.9091,
+        "recall": 0.6667,
+        "f1": 0.7693,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 2,
+        "tokens": 2556,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 24.355278,
+            "lon": 99.035
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 21.516617,
+            "lon": 109.791186,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 24.4425,
+            "lon": 118.064444,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Brachymeria lasus",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Calleida sp.",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 23.922222,
+            "lon": 117.418333,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13782980_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 22,
+        "pred": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 7042,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13812795_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 12,
+        "pred": 11,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 2,
+        "tokens": 2956,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Microcallobius liangxingchui",
+            "lat": 27.134458,
+            "lon": 115.093553,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13570258_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 5,
+        "pred": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1096,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13589301_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 855,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13650591_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 39,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 8688,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13723010_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 32,
+        "pred": 20,
+        "tp": 4,
+        "fp": 16,
+        "fn": 28,
+        "precision": 0.2,
+        "recall": 0.125,
+        "f1": 0.1538,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 15,
+        "calls": 6,
+        "tokens": 10441,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Centrotypus asmodeus",
+            "lat": 1.3624,
+            "lon": 103.771
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.2927,
+            "lon": 103.7705
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.3991,
+            "lon": 103.8052
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3525,
+            "lon": 103.8242
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3711,
+            "lon": 103.7815
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3395,
+            "lon": 103.8522
+          },
+          {
+            "scientificName": "Sipylus nodipennis",
+            "lat": 1.3383,
+            "lon": 103.7813
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.3008,
+            "lon": 103.9122
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.4093,
+            "lon": 103.7801
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.2978,
+            "lon": 103.7681
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2965,
+            "lon": 103.7779
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.296,
+            "lon": 103.7761
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2835,
+            "lon": 103.7912
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.2218,
+            "lon": 103.8479
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.407,
+            "lon": 103.9545
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.257,
+            "lon": 103.815
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Centrotypus belus",
+            "lat": 1.3624,
+            "lon": 103.771,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara luconica",
+            "lat": 1.2927,
+            "lon": 103.7705,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara projecta",
+            "lat": 1.3991,
+            "lon": 103.8052,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3525,
+            "lon": 103.8242,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3711,
+            "lon": 103.7815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara triangulata",
+            "lat": 1.3395,
+            "lon": 103.8522,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptobelus aff. elevatus",
+            "lat": 1.3542,
+            "lon": 103.8264,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.257,
+            "lon": 103.815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.407,
+            "lon": 103.9545,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus taurus",
+            "lat": 1.2218,
+            "lon": 103.8479,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Sipylus sp.",
+            "lat": 1.3383,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2477,
+            "lon": 103.6241,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2952,
+            "lon": 103.777,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2953,
+            "lon": 103.7757,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2973,
+            "lon": 103.7768,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3135,
+            "lon": 103.789,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3338,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.334,
+            "lon": 103.7812,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3599,
+            "lon": 103.7458,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3832,
+            "lon": 103.7573,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.4154,
+            "lon": 103.8313,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.431,
+            "lon": 103.7078,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.2978,
+            "lon": 103.7681,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.3008,
+            "lon": 103.9122,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.4093,
+            "lon": 103.7801,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.2835,
+            "lon": 103.7912,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.296,
+            "lon": 103.7761,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.2965,
+            "lon": 103.7779,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13578431_2026",
+        "stratum": "06_negative_controls",
+        "journal": "Scientific Reports",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13851063_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13885639_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      }
+    ]
+  },
+  "v3_phase2b_5bf5736": {
+    "run_name": "oa_corpus_100_step_v3",
+    "overall": {
+      "papers": 20,
+      "gt": 183,
+      "pred": 165,
+      "tp": 134,
+      "fp": 31,
+      "fn": 49,
+      "precision": 0.8121,
+      "recall": 0.7322,
+      "f1": 0.7701,
+      "mean_err_km": 0.0,
+      "grounding": 1.0,
+      "review": 52,
+      "tokens": 65114,
+      "calls": 40
+    },
+    "by_stratum": {
+      "01_plants": {
+        "papers": 4,
+        "gt": 10,
+        "pred": 9,
+        "tp": 5,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.5556,
+        "recall": 0.5,
+        "f1": 0.5263,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 19,
+        "tokens": 15543,
+        "calls": 10
+      },
+      "02_fungi_lichens": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.8478,
+        "f1": 0.9176,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 7,
+        "tokens": 12727,
+        "calls": 8
+      },
+      "03_invertebrates": {
+        "papers": 5,
+        "gt": 49,
+        "pred": 46,
+        "tp": 44,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.9565,
+        "recall": 0.898,
+        "f1": 0.9263,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 17,
+        "tokens": 18423,
+        "calls": 12
+      },
+      "04_vertebrates": {
+        "papers": 4,
+        "gt": 78,
+        "pred": 71,
+        "tp": 46,
+        "fp": 25,
+        "fn": 32,
+        "precision": 0.6479,
+        "recall": 0.5897,
+        "f1": 0.6174,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 9,
+        "tokens": 18421,
+        "calls": 10
+      },
+      "06_negative_controls": {
+        "papers": 3,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      }
+    },
+    "by_journal": {
+      "Biodiversity Data Journal": {
+        "papers": 4,
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 30,
+        "tokens": 17033,
+        "calls": 11
+      },
+      "MycoKeys": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.8478,
+        "f1": 0.9176,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 7,
+        "tokens": 12727,
+        "calls": 8
+      },
+      "PLOS One": {
+        "papers": 2,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "PhytoKeys": {
+        "papers": 2,
+        "gt": 10,
+        "pred": 9,
+        "tp": 5,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.5556,
+        "recall": 0.5,
+        "f1": 0.5263,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "tokens": 3999,
+        "calls": 3
+      },
+      "Scientific Reports": {
+        "papers": 1,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "ZooKeys": {
+        "papers": 7,
+        "gt": 127,
+        "pred": 116,
+        "tp": 90,
+        "fp": 26,
+        "fn": 37,
+        "precision": 0.7759,
+        "recall": 0.7087,
+        "f1": 0.7407,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 9,
+        "tokens": 31355,
+        "calls": 18
+      }
+    },
+    "fn_causes": {
+      "wrong_or_missing_cooccurring_species": 40,
+      "review(invalid_decision)": 5,
+      "review(unsupported_evidence)": 4
+    },
+    "papers": [
+      {
+        "paper_id": "01_plants_pmc13613079_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 13,
+        "calls": 4,
+        "tokens": 7778,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13717478_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 3,
+        "tokens": 3766,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13740955_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 844,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13782979_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 8,
+        "pred": 7,
+        "tp": 3,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.4286,
+        "recall": 0.375,
+        "f1": 0.4,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "calls": 2,
+        "tokens": 3155,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Poa bulbosa var. vivipara",
+            "lat": 38.965,
+            "lon": -77.0988
+          },
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 38.08,
+            "lon": 30.45
+          },
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 36.83306,
+            "lon": 30.33944
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 32.364444,
+            "lon": 50.0775
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.923333,
+            "lon": 42.865,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bulbosa subsp. bulbosa var. cabiana",
+            "lat": 36.2092,
+            "lon": 32.9036,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Poa girdevensis",
+            "lat": 36.725556,
+            "lon": 29.632222,
+            "cause": "review(unsupported_evidence)"
+          }
+        ]
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13782982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 1,
+        "tokens": 1650,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13797744_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 5,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 6,
+        "calls": 2,
+        "tokens": 2991,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 18.699491,
+            "lon": 108.869944,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 18.725211,
+            "lon": 109.868396,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 19.119217,
+            "lon": 109.090931,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 19.165119,
+            "lon": 109.750721,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Steccherinum dacrydiicola",
+            "lat": 19.119217,
+            "lon": 109.090931,
+            "cause": "review(invalid_decision)"
+          }
+        ]
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13809982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1000,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13839291_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 35,
+        "pred": 33,
+        "tp": 33,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9429,
+        "f1": 0.9706,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 7086,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Gerronema distantae",
+            "lat": 28.808611,
+            "lon": 110.261944,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gerronema eccentricum",
+            "lat": 28.661944,
+            "lon": 110.073889,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13109734_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 6,
+        "calls": 1,
+        "tokens": 1736,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Silometopus ambiguus",
+            "lat": 51.367,
+            "lon": 3.367
+          }
+        ],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13421427_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 11,
+        "calls": 3,
+        "tokens": 3753,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13778582_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 15,
+        "pred": 11,
+        "tp": 10,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.9091,
+        "recall": 0.6667,
+        "f1": 0.7693,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 2,
+        "tokens": 2642,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 24.355278,
+            "lon": 99.035
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 21.516617,
+            "lon": 109.791186,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 24.4425,
+            "lon": 118.064444,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Brachymeria lasus",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Calleida sp.",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 23.922222,
+            "lon": 117.418333,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13782980_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 22,
+        "pred": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 7255,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13812795_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 12,
+        "pred": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 2,
+        "tokens": 3037,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13570258_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 5,
+        "pred": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1139,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13589301_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 898,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13650591_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 39,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 9045,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13723010_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 32,
+        "pred": 25,
+        "tp": 0,
+        "fp": 25,
+        "fn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 9,
+        "calls": 4,
+        "tokens": 7339,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Centrotypus asmodeus",
+            "lat": 1.3624,
+            "lon": 103.771
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.2927,
+            "lon": 103.7705
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.3991,
+            "lon": 103.8052
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3525,
+            "lon": 103.8242
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3711,
+            "lon": 103.7815
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3395,
+            "lon": 103.8522
+          },
+          {
+            "scientificName": "Sipylus nodipennis",
+            "lat": 1.3383,
+            "lon": 103.7813
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.3008,
+            "lon": 103.9122
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.4093,
+            "lon": 103.7801
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.2978,
+            "lon": 103.7681
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2965,
+            "lon": 103.7779
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.296,
+            "lon": 103.7761
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2835,
+            "lon": 103.7912
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2953,
+            "lon": 103.7757
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.431,
+            "lon": 103.7078
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.334,
+            "lon": 103.7812
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.2477,
+            "lon": 103.6241
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.3338,
+            "lon": 103.7813
+          },
+          {
+            "scientificName": "Otaris intermedius",
+            "lat": 1.4154,
+            "lon": 103.8313
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.2218,
+            "lon": 103.8479
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.407,
+            "lon": 103.9545
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.257,
+            "lon": 103.815
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.3275,
+            "lon": 103.7815
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.2195,
+            "lon": 103.8484
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.354,
+            "lon": 103.74
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Centrotypus belus",
+            "lat": 1.3624,
+            "lon": 103.771,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara luconica",
+            "lat": 1.2927,
+            "lon": 103.7705,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara projecta",
+            "lat": 1.3991,
+            "lon": 103.8052,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3525,
+            "lon": 103.8242,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3711,
+            "lon": 103.7815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara triangulata",
+            "lat": 1.3395,
+            "lon": 103.8522,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptobelus aff. elevatus",
+            "lat": 1.3542,
+            "lon": 103.8264,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.257,
+            "lon": 103.815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.407,
+            "lon": 103.9545,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus taurus",
+            "lat": 1.2218,
+            "lon": 103.8479,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Nilautama minutispina",
+            "lat": 1.2195,
+            "lon": 103.8484,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Nilautama minutispina",
+            "lat": 1.2218,
+            "lon": 103.8479,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Nilautama minutispina",
+            "lat": 1.3275,
+            "lon": 103.7815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Nilautama minutispina",
+            "lat": 1.354,
+            "lon": 103.74,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Sipylus sp.",
+            "lat": 1.3383,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2477,
+            "lon": 103.6241,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2952,
+            "lon": 103.777,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2953,
+            "lon": 103.7757,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2973,
+            "lon": 103.7768,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3135,
+            "lon": 103.789,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3338,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.334,
+            "lon": 103.7812,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3599,
+            "lon": 103.7458,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3832,
+            "lon": 103.7573,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.4154,
+            "lon": 103.8313,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.431,
+            "lon": 103.7078,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.2978,
+            "lon": 103.7681,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.3008,
+            "lon": 103.9122,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.4093,
+            "lon": 103.7801,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.2835,
+            "lon": 103.7912,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.296,
+            "lon": 103.7761,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus spinis",
+            "lat": 1.2965,
+            "lon": 103.7779,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13578431_2026",
+        "stratum": "06_negative_controls",
+        "journal": "Scientific Reports",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13851063_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13885639_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      }
+    ]
+  },
+  "v4_phase2c_frozen_af827cb": {
+    "run_name": "oa_corpus_100_step_v4",
+    "overall": {
+      "papers": 20,
+      "gt": 183,
+      "pred": 158,
+      "tp": 136,
+      "fp": 22,
+      "fn": 47,
+      "precision": 0.8608,
+      "recall": 0.7432,
+      "f1": 0.7977,
+      "mean_err_km": 0.0,
+      "grounding": 1.0,
+      "review": 55,
+      "tokens": 65834,
+      "calls": 40
+    },
+    "by_stratum": {
+      "01_plants": {
+        "papers": 4,
+        "gt": 10,
+        "pred": 9,
+        "tp": 5,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.5556,
+        "recall": 0.5,
+        "f1": 0.5263,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 24,
+        "tokens": 8076,
+        "calls": 6
+      },
+      "02_fungi_lichens": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.8478,
+        "f1": 0.9176,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 7,
+        "tokens": 16816,
+        "calls": 11
+      },
+      "03_invertebrates": {
+        "papers": 5,
+        "gt": 49,
+        "pred": 46,
+        "tp": 44,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.9565,
+        "recall": 0.898,
+        "f1": 0.9263,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 9,
+        "tokens": 21605,
+        "calls": 13
+      },
+      "04_vertebrates": {
+        "papers": 4,
+        "gt": 78,
+        "pred": 64,
+        "tp": 48,
+        "fp": 16,
+        "fn": 30,
+        "precision": 0.75,
+        "recall": 0.6154,
+        "f1": 0.6761,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 15,
+        "tokens": 19337,
+        "calls": 10
+      },
+      "06_negative_controls": {
+        "papers": 3,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      }
+    },
+    "by_journal": {
+      "Biodiversity Data Journal": {
+        "papers": 4,
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 25,
+        "tokens": 11985,
+        "calls": 8
+      },
+      "MycoKeys": {
+        "papers": 4,
+        "gt": 46,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.8478,
+        "f1": 0.9176,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 7,
+        "tokens": 16816,
+        "calls": 11
+      },
+      "PLOS One": {
+        "papers": 2,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "PhytoKeys": {
+        "papers": 2,
+        "gt": 10,
+        "pred": 9,
+        "tp": 5,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.5556,
+        "recall": 0.5,
+        "f1": 0.5263,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "tokens": 4270,
+        "calls": 3
+      },
+      "Scientific Reports": {
+        "papers": 1,
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "tokens": 0,
+        "calls": 0
+      },
+      "ZooKeys": {
+        "papers": 7,
+        "gt": 127,
+        "pred": 109,
+        "tp": 92,
+        "fp": 17,
+        "fn": 35,
+        "precision": 0.844,
+        "recall": 0.7244,
+        "f1": 0.7797,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 17,
+        "tokens": 32763,
+        "calls": 18
+      }
+    },
+    "fn_causes": {
+      "wrong_or_missing_cooccurring_species": 35,
+      "review(unsupported_evidence)": 7,
+      "review(invalid_decision)": 5
+    },
+    "papers": [
+      {
+        "paper_id": "01_plants_pmc13613079_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 13,
+        "calls": 2,
+        "tokens": 2764,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13717478_2026",
+        "stratum": "01_plants",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 5,
+        "calls": 1,
+        "tokens": 1042,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13740955_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 952,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "01_plants_pmc13782979_2026",
+        "stratum": "01_plants",
+        "journal": "PhytoKeys",
+        "gt": 8,
+        "pred": 7,
+        "tp": 3,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.4286,
+        "recall": 0.375,
+        "f1": 0.4,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 6,
+        "calls": 2,
+        "tokens": 3318,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Poa bulbosa var. vivipara",
+            "lat": 38.965,
+            "lon": -77.0988
+          },
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 38.08,
+            "lon": 30.45
+          },
+          {
+            "scientificName": "Poa akmanii",
+            "lat": 36.83306,
+            "lon": 30.33944
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 32.364444,
+            "lon": 50.0775
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Poa bactriana subsp. drobovii",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.923333,
+            "lon": 42.865,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bactriana subsp. drobovii var. spicata",
+            "lat": 38.922778,
+            "lon": 42.858139,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Poa bulbosa subsp. bulbosa var. cabiana",
+            "lat": 36.2092,
+            "lon": 32.9036,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Poa girdevensis",
+            "lat": 36.725556,
+            "lon": 29.632222,
+            "cause": "review(unsupported_evidence)"
+          }
+        ]
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13782982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 1,
+        "tokens": 1717,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13797744_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 5,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 6,
+        "calls": 2,
+        "tokens": 3061,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 18.699491,
+            "lon": 108.869944,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 18.725211,
+            "lon": 109.868396,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 19.119217,
+            "lon": 109.090931,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Asterostroma spina",
+            "lat": 19.165119,
+            "lon": 109.750721,
+            "cause": "review(invalid_decision)"
+          },
+          {
+            "scientificName": "Steccherinum dacrydiicola",
+            "lat": 19.119217,
+            "lon": 109.090931,
+            "cause": "review(invalid_decision)"
+          }
+        ]
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13809982_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 3,
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1067,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "02_fungi_lichens_pmc13839291_2026",
+        "stratum": "02_fungi_lichens",
+        "journal": "MycoKeys",
+        "gt": 35,
+        "pred": 33,
+        "tp": 33,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9429,
+        "f1": 0.9706,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 7,
+        "tokens": 10971,
+        "error": null,
+        "fps": [],
+        "fns": [
+          {
+            "scientificName": "Gerronema distantae",
+            "lat": 28.808611,
+            "lon": 110.261944,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gerronema eccentricum",
+            "lat": 28.661944,
+            "lon": 110.073889,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13109734_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 6,
+        "calls": 1,
+        "tokens": 1875,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Silometopus ambiguus",
+            "lat": 51.367,
+            "lon": 3.367
+          }
+        ],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13421427_2026",
+        "stratum": "03_invertebrates",
+        "journal": "Biodiversity Data Journal",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 1,
+        "calls": 4,
+        "tokens": 6304,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13778582_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 15,
+        "pred": 11,
+        "tp": 10,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.9091,
+        "recall": 0.6667,
+        "f1": 0.7693,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 2,
+        "tokens": 2777,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 24.355278,
+            "lon": 99.035
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 21.516617,
+            "lon": 109.791186,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Cotesia hyblaea",
+            "lat": 24.4425,
+            "lon": 118.064444,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Brachymeria lasus",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Calleida sp.",
+            "lat": 24.355278,
+            "lon": 99.035,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Isyndus reticulatus",
+            "lat": 23.922222,
+            "lon": 117.418333,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13782980_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 22,
+        "pred": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 1,
+        "calls": 4,
+        "tokens": 7523,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "03_invertebrates_pmc13812795_2026",
+        "stratum": "03_invertebrates",
+        "journal": "ZooKeys",
+        "gt": 12,
+        "pred": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 2,
+        "tokens": 3126,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13570258_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 5,
+        "pred": 3,
+        "tp": 0,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1204,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Macrourus holotrachys",
+            "lat": -22.5,
+            "lon": -70.666667
+          },
+          {
+            "scientificName": "Macrourus holotrachys",
+            "lat": -20.25,
+            "lon": -70.666667
+          },
+          {
+            "scientificName": "Macrourus holotrachys",
+            "lat": -35.25,
+            "lon": -73.083333
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Clavellomimus macruri",
+            "lat": -35.25,
+            "lon": -73.083333,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Clavellomimus macruri",
+            "lat": -22.5,
+            "lon": -70.666667,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Neoclavella holotrachia",
+            "lat": -35.25,
+            "lon": -73.083333,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Neoclavella holotrachia",
+            "lat": -22.5,
+            "lon": -70.666667,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Neoclavella holotrachia",
+            "lat": -20.25,
+            "lon": -70.666667,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13589301_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 2,
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 1,
+        "tokens": 1180,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13650591_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 39,
+        "pred": 39,
+        "tp": 39,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 0,
+        "calls": 4,
+        "tokens": 9313,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "04_vertebrates_pmc13723010_2026",
+        "stratum": "04_vertebrates",
+        "journal": "ZooKeys",
+        "gt": 32,
+        "pred": 20,
+        "tp": 7,
+        "fp": 13,
+        "fn": 25,
+        "precision": 0.35,
+        "recall": 0.2188,
+        "f1": 0.2693,
+        "mean_err_km": 0.0,
+        "grounding": 1.0,
+        "review": 15,
+        "calls": 4,
+        "tokens": 7640,
+        "error": null,
+        "fps": [
+          {
+            "scientificName": "Centrotypus asmodeus",
+            "lat": 1.3624,
+            "lon": 103.771
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.2927,
+            "lon": 103.7705
+          },
+          {
+            "scientificName": "Membracis luconica",
+            "lat": 1.3991,
+            "lon": 103.8052
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3525,
+            "lon": 103.8242
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3711,
+            "lon": 103.7815
+          },
+          {
+            "scientificName": "Centrotus semivitreus",
+            "lat": 1.3395,
+            "lon": 103.8522
+          },
+          {
+            "scientificName": "Sipylus nodipennis",
+            "lat": 1.3383,
+            "lon": 103.7813
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.3008,
+            "lon": 103.9122
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.4093,
+            "lon": 103.7801
+          },
+          {
+            "scientificName": "Centrotus congestus",
+            "lat": 1.2978,
+            "lon": 103.7681
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.2218,
+            "lon": 103.8479
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.407,
+            "lon": 103.9545
+          },
+          {
+            "scientificName": "Leptocentrus gazella",
+            "lat": 1.257,
+            "lon": 103.815
+          }
+        ],
+        "fns": [
+          {
+            "scientificName": "Centrotypus belus",
+            "lat": 1.3624,
+            "lon": 103.771,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara luconica",
+            "lat": 1.2927,
+            "lon": 103.7705,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara projecta",
+            "lat": 1.3991,
+            "lon": 103.8052,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3525,
+            "lon": 103.8242,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara sordida",
+            "lat": 1.3711,
+            "lon": 103.7815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Gargara triangulata",
+            "lat": 1.3395,
+            "lon": 103.8522,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptobelus aff. elevatus",
+            "lat": 1.3542,
+            "lon": 103.8264,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.257,
+            "lon": 103.815,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus sp.",
+            "lat": 1.407,
+            "lon": 103.9545,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Leptocentrus taurus",
+            "lat": 1.2218,
+            "lon": 103.8479,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Sipylus sp.",
+            "lat": 1.3383,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2477,
+            "lon": 103.6241,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2952,
+            "lon": 103.777,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2953,
+            "lon": 103.7757,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.2973,
+            "lon": 103.7768,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3135,
+            "lon": 103.789,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3338,
+            "lon": 103.7813,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.334,
+            "lon": 103.7812,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3599,
+            "lon": 103.7458,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.3832,
+            "lon": 103.7573,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.4154,
+            "lon": 103.8313,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus cf. albomaculatus",
+            "lat": 1.431,
+            "lon": 103.7078,
+            "cause": "review(unsupported_evidence)"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.2978,
+            "lon": 103.7681,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.3008,
+            "lon": 103.9122,
+            "cause": "wrong_or_missing_cooccurring_species"
+          },
+          {
+            "scientificName": "Tricentrus fulgidus",
+            "lat": 1.4093,
+            "lon": 103.7801,
+            "cause": "wrong_or_missing_cooccurring_species"
+          }
+        ]
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13578431_2026",
+        "stratum": "06_negative_controls",
+        "journal": "Scientific Reports",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13851063_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      },
+      {
+        "paper_id": "06_negative_controls_pmc13885639_2026",
+        "stratum": "06_negative_controls",
+        "journal": "PLOS One",
+        "gt": 0,
+        "pred": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mean_err_km": null,
+        "grounding": null,
+        "review": 0,
+        "calls": 0,
+        "tokens": 0,
+        "error": null,
+        "fps": [],
+        "fns": []
+      }
+    ]
+  }
+}

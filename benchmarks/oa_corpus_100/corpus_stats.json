@@ -1,0 +1,101 @@
+{
+  "corpus": "oa_corpus_100",
+  "license_requirement": "CC BY (verified inside JATS XML <license>)",
+  "total_papers": 100,
+  "positive_papers": 85,
+  "negative_control_papers": 15,
+  "total_scanned_points": 876,
+  "total_tables": 319,
+  "total_size_mb": 17.51,
+  "unique_journals": 8,
+  "overlap_with_clean_final_or_oa_expanded": {
+    "doi": 0,
+    "pmcid": 0
+  },
+  "by_stratum": {
+    "01_plants": {
+      "papers": 20,
+      "scanned_points": 168,
+      "tables": 43,
+      "blocks": 3131,
+      "size_mb": 2.8,
+      "unique_journals": 2,
+      "journals": {
+        "PhytoKeys": 12,
+        "Biodiversity Data Journal": 8
+      }
+    },
+    "02_fungi_lichens": {
+      "papers": 20,
+      "scanned_points": 200,
+      "tables": 38,
+      "blocks": 2753,
+      "size_mb": 4.56,
+      "unique_journals": 2,
+      "journals": {
+        "MycoKeys": 12,
+        "Journal of Fungi": 8
+      }
+    },
+    "03_invertebrates": {
+      "papers": 20,
+      "scanned_points": 191,
+      "tables": 27,
+      "blocks": 2729,
+      "size_mb": 2.31,
+      "unique_journals": 2,
+      "journals": {
+        "ZooKeys": 12,
+        "Biodiversity Data Journal": 8
+      }
+    },
+    "04_vertebrates": {
+      "papers": 15,
+      "scanned_points": 232,
+      "tables": 65,
+      "blocks": 2527,
+      "size_mb": 3.04,
+      "unique_journals": 2,
+      "journals": {
+        "ZooKeys": 12,
+        "PeerJ": 3
+      }
+    },
+    "05_marine_ecological_surveys": {
+      "papers": 10,
+      "scanned_points": 85,
+      "tables": 33,
+      "blocks": 1060,
+      "size_mb": 1.1,
+      "unique_journals": 1,
+      "journals": {
+        "Biodiversity Data Journal": 10
+      }
+    },
+    "06_negative_controls": {
+      "papers": 15,
+      "scanned_points": 0,
+      "tables": 113,
+      "blocks": 2973,
+      "size_mb": 3.7,
+      "unique_journals": 2,
+      "journals": {
+        "PLOS One": 8,
+        "Scientific Reports": 7
+      }
+    }
+  },
+  "by_journal": {
+    "Biodiversity Data Journal": 26,
+    "ZooKeys": 24,
+    "PhytoKeys": 12,
+    "MycoKeys": 12,
+    "Journal of Fungi": 8,
+    "PLOS One": 8,
+    "Scientific Reports": 7,
+    "PeerJ": 3
+  },
+  "by_year": {
+    "2026": 100
+  }
+}

@@ -1,0 +1,1029 @@
+{
+  "metadata": {
+    "annotator": "annotator_a",
+    "annotator_type": "independent_blind_subagent",
+    "date": "2026-12-27",
+    "subagent_ids": {
+      "group1": "cb9fb7d7-d4bf-44f0-b675-7bf84077a3ff",
+      "group2": "31e29a5c-2674-46de-a7ea-e9e3a0137e97"
+    },
+    "blind_to": [
+      "src/",
+      "benchmarks/runs/",
+      "tools/",
+      "gold_20/",
+      "output/",
+      "annotator_b"
+    ],
+    "annotated_before_viewing_predictions": true
+  },
+  "papers": {
+    "01_plants_pmc13717518_2026": {
+      "included": [
+        {
+          "scientificName": "Impatiens lianchengensis",
+          "verbatimLocality": "China • Fujian: Liancheng County, Guanzhaishan, moist places in the valley",
+          "verbatimCoordinates": "25.7167, 116.8000",
+          "decimalLatitude": 25.7167,
+          "decimalLongitude": 116.8,
+          "verbatimQuote": "China • Fujian: Liancheng County, Guanzhaishan, moist places in the valley, 432 m; 25.7167, 116.8000; 6 May 2012; Fl., Jiedong Lin, J. D. Lin 1201",
+          "notes": "Holotype/isotypes of newly described focal species."
+        },
+        {
+          "scientificName": "Impatiens lianchengensis",
+          "verbatimLocality": "China • Fujian Province: Liancheng County, Guanzhaishan",
+          "verbatimCoordinates": "25.71221°N, 116.78815°E",
+          "decimalLatitude": 25.71221,
+          "decimalLongitude": 116.78815,
+          "verbatimQuote": "China • Fujian Province: Liancheng County, Guanzhaishan, 565 m, 25.71221°N, 116.78815°E, 30 Jun 2022, Xinjie Jin, Junke Li & Jiedong Lin Jin Xin Jie 347.",
+          "notes": "Paratype of newly described focal species."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "01_plants_pmc13732283_2026": {
+      "included": [],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "38.712925, -27.234912",
+          "reason": "no_focal_taxon",
+          "detail": "General study area centroid coordinate for Terceira Island; not linked to a specific focal species."
+        },
+        {
+          "verbatimCoordinates": "38.658 and 38.746 Latitude; -27.292 and -27.104 Longitude",
+          "reason": "range",
+          "detail": "Geographic bounding box coordinates covering the study area on Terceira Island."
+        },
+        {
+          "verbatimCoordinates": "38.746111, -27.103889",
+          "reason": "no_focal_taxon",
+          "detail": "Table 1 site-only orchard coordinate (Fontinhas); focal arthropod species are not linked to individual sites (text lists only cultivated/hedgerow plant habitat)."
+        },
+        {
+          "verbatimCoordinates": "38.664167, -27.244444",
+          "reason": "no_focal_taxon",
+          "detail": "Table 1 site-only orchard coordinate (São Pedro); focal arthropod species are not linked to individual sites (text lists only cultivated/hedgerow plant habitat)."
+        },
+        {
+          "verbatimCoordinates": "38.657778, -27.254444",
+          "reason": "no_focal_taxon",
+          "detail": "Table 1 site-only orchard coordinate (São Mateus); focal arthropod species are not linked to individual sites (text lists only cultivated/hedgerow plant habitat)."
+        },
+        {
+          "verbatimCoordinates": "38.674722, -27.291944",
+          "reason": "no_focal_taxon",
+          "detail": "Table 1 site-only orchard coordinate (São Bartolomeu); focal arthropod species are not linked to individual sites (text lists only cultivated/hedgerow plant habitat)."
+        },
+        {
+          "verbatimCoordinates": "38.685833, -27.268611",
+          "reason": "no_focal_taxon",
+          "detail": "Table 1 site-only orchard coordinate (Terra-Chã); focal arthropod species are not linked to individual sites (text lists only cultivated/hedgerow plant habitat)."
+        },
+        {
+          "verbatimCoordinates": "38.675, -27.214722",
+          "reason": "no_focal_taxon",
+          "detail": "Table 1 site-only orchard coordinate (Conceição); focal arthropod species are not linked to individual sites (text lists only cultivated/hedgerow plant habitat)."
+        }
+      ]
+    },
+    "01_plants_pmc13768863_2026": {
+      "included": [
+        {
+          "scientificName": "Columnea baqueroi",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar, western slopes of the Cordillera Occidental, Serranía de los Paraguas, Reserva Natural Comunitaria Cerro El Inglés, trail from Santico towards La Florida",
+          "verbatimCoordinates": "4°45'34.5\"N 76°18'03.9\"W",
+          "decimalLatitude": 4.759583,
+          "decimalLongitude": -76.301083,
+          "verbatimQuote": "Reserva Natural Comunitaria Cerro El Inglés, trail from Santico towards La Florida, 4°45'34.5\"N 76°18'03.9\"W, 2000–2300 m, 15 August 2024, J.L. Clark, E. Barco, N. Salinas & L. Clavijo 19474",
+          "notes": "Type collection (holotype/isotypes) of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar, road from Ansermanuevo to San José del Palmar, San Antonio village, trail leading to Las Cascadas stream and Mina Rica",
+          "verbatimCoordinates": "4.847750, -76.226528",
+          "decimalLatitude": 4.84775,
+          "decimalLongitude": -76.226528,
+          "verbatimQuote": "San Antonio village, trail leading to Las Cascadas stream and Mina Rica, 4.847750, -76.226528, 1100–1600 m, 9 Aug 2011, L. Clavijo, A. Zuluaga, Ó.H. Marín Gómez & M. Pineda 1782",
+          "notes": "Type collection (holotype) of new species."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Cauca: El Tambo, Parque Nacional Munchique, camino a Lopez de Micay, entre El Boquerón y La Cueva",
+          "verbatimCoordinates": "2°46'5.4\"N, 76°58'27.7\"W",
+          "decimalLatitude": 2.768167,
+          "decimalLongitude": -76.974361,
+          "verbatimQuote": "Colombia • Cauca: El Tambo, Parque Nacional Munchique, camino a Lopez de Micay, entre El Boquerón y La Cueva, 2°46'5.4\"N, 76°58'27.7\"W, 900–1050 m, 15 June 2017, L. Clavijo et al. 1889 (COL).",
+          "notes": "Additional specimen examined of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar, Serranía de los Paraguas, western slopes of the Cordillera Occidental, sector San Antonio, road towards San José del Palmar, near the departmental border of Valle del Cauca",
+          "verbatimCoordinates": "4°50'24.7\"N, 76°13'1.42\"W",
+          "decimalLatitude": 4.840194,
+          "decimalLongitude": -76.217061,
+          "verbatimQuote": "road towards San José del Palmar, near the departmental border of Valle del Cauca, 4°50'24.7\"N, 76°13'1.42\"W, 1650–1750 m, 11 August 2024, J.L. Clark et al. 19292 (COL, SEL)",
+          "notes": "Additional specimen examined of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar, carretera de Ansermanuevo a San José del Palmar, vereda San Antonio, camino a Las Cascadas",
+          "verbatimCoordinates": "4°50'32.3\"N, 76°12'58.6\"W",
+          "decimalLatitude": 4.842306,
+          "decimalLongitude": -76.216278,
+          "verbatimQuote": "Municipio San José del Palmar, carretera de Ansermanuevo a San José del Palmar, vereda San Antonio, camino a Las Cascadas, 4°50'32.3\"N, 76°12'58.6\"W, 1600–1710 m, 8 August 2011, L. Clavijo et al. 1759 (COL)",
+          "notes": "Additional specimen examined of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar, vereda San Antonio, Escuela San Antonio",
+          "verbatimCoordinates": "4°52'N, 76°13'W",
+          "decimalLatitude": 4.866667,
+          "decimalLongitude": -76.216667,
+          "verbatimQuote": "Municipio San José del Palmar, vereda San Antonio, Escuela San Antonio, 4°52'N, 76°13'W, 1300 m, 13 May 2011, O.H. Marín-Gómez & A. Gómez-Hoyos 85 (COL)",
+          "notes": "Additional specimen examined of new species; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar y Cairo, sector La Florida, camino Los Santicos la Florida, Reserva Natural Cerro del Inglés",
+          "verbatimCoordinates": "4.7417°N, 76.2962°W",
+          "decimalLatitude": 4.7417,
+          "decimalLongitude": -76.2962,
+          "verbatimQuote": "Municipio San José del Palmar y Cairo, sector La Florida, camino Los Santicos la Florida, Reserva Natural Cerro del Inglés, 4.7417°N, 76.2962°W, 2177 m, 20 May 2013, J.F. Smith et al. 10843 (COL, SRP)",
+          "notes": "Additional specimen examined of new species."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Chocó: Municipio San José del Palmar, camino hacia el río Habita",
+          "verbatimCoordinates": "4°50.845'N, 76°13.174'W",
+          "decimalLatitude": 4.847417,
+          "decimalLongitude": -76.219567,
+          "verbatimQuote": "Municipio San José del Palmar, camino hacia el río Habita, 4°50.845'N, 76°13.174'W, 1100–1700 m, 25 May 2013, J.F. Smith et al. 10928 (COL, SRP).",
+          "notes": "Additional specimen examined of new species; DDM converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea galeanoae",
+          "verbatimLocality": "Colombia • Risaralda: Municipio Mistrató, Reserva Natural Mesenia-Paramillo (Fundación Bioconservancy), trail from El Alto to Descanso de La Madre Laura, near Río San Juan Bravo",
+          "verbatimCoordinates": "5°28'27.81\"N, 75°53'41.77\"W",
+          "decimalLatitude": 5.474392,
+          "decimalLongitude": -75.894936,
+          "verbatimQuote": "trail from El Alto to Descanso de La Madre Laura, near Río San Juan Bravo, 5°28'27.81\"N, 75°53'41.77\"W, 1900–2200 m, 24 March 2026, J.L. Clark & U. Rendón 20603 (COL, JAUM, SEL).",
+          "notes": "Additional specimen examined of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea magnicalyx",
+          "verbatimLocality": "Colombia • Risaralda: Municipio Mistrató, Cordillera Occidental, path from Río San Juan to San Antonio de Chamí",
+          "verbatimCoordinates": "5°28'58\"N 75°53'42\"W",
+          "decimalLatitude": 5.482778,
+          "decimalLongitude": -75.895,
+          "verbatimQuote": "Colombia • Risaralda: Municipio Mistrató, Cordillera Occidental, path from Río San Juan to San Antonio de Chamí, 5°28'58\"N 75°53'42\"W, 2200–2500 m, 17 May 2012, J.L. Clark, J. Anderson, L. Clavijo & U. Rendón 12978",
+          "notes": "Type collection (holotype/isotype) of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea magnicalyx",
+          "verbatimLocality": "Colombia • Risaralda: municipio Mistrató, Reserva Natural Mesenia-Paramillo (Fundación Bioconservancy), trail from MPNR to El Alto and continuing toward Cerro Paramillo",
+          "verbatimCoordinates": "5°28'59.739\"N, 75°53'42.835\"W",
+          "decimalLatitude": 5.483261,
+          "decimalLongitude": -75.895232,
+          "verbatimQuote": "trail from MPNR to El Alto and continuing toward Cerro Paramillo, 5°28'59.739\"N, 75°53'42.835\"W, 2500–2800 m, 23 March 2026, J.L. Clark, S.E. Hoyos-Gómez, G. Wahlert, S. Clark, A. Clark, A. Suárez & U. Rendón 20564",
+          "notes": "Additional specimen examined of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Columnea magnicalyx",
+          "verbatimLocality": "Colombia • Jardín–Mistrató, on the border between the departments of Antioquia and Risaralda, Reserva Natural Mesenia-Paramillo, trail between the cabin and San Antonio del Chamí, between Alto del Chamí and “Care Perro,”",
+          "verbatimCoordinates": "5°28'45.5\"N, 75°53'43.2\"W",
+          "decimalLatitude": 5.479306,
+          "decimalLongitude": -75.895333,
+          "verbatimQuote": "between Alto del Chamí and “Care Perro,” 5°28'45.5\"N, 75°53'43.2\"W, 2436 m, 9 Aug 2022, L. Clavijo et al. 2671 (COL, JAUM, CUVC, MO).",
+          "notes": "Additional specimen examined of new species; DMS converted to WGS84."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13413331_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13514841_2026": {
+      "included": [
+        {
+          "scientificName": "Montagnula minispora",
+          "verbatimLocality": "CHINA, Zhejiang Province, Zhoushan city, from intertidal sediment of a mudflat",
+          "verbatimCoordinates": "122.22° E, 30.32° N",
+          "decimalLatitude": 30.32,
+          "decimalLongitude": 122.22,
+          "verbatimQuote": "CHINA, Zhejiang Province, Zhoushan city (122.22° E, 30.32° N), from intertidal sediment of a mudflat, 4 July 2023, W. Li, M.M. Wang, H.H. Ma and S.Y. Yang (HMAS 354888",
+          "notes": "Holotype (WL07369); collapsed duplicate isolates WL07370 and WL07371 at exact same coordinates. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium ellipsosporum",
+          "verbatimLocality": "CHINA, Shandong Province, Qingdao city, from intertidal sediment",
+          "verbatimCoordinates": "120.47° E, 36.09° N",
+          "decimalLatitude": 36.09,
+          "decimalLongitude": 120.47,
+          "verbatimQuote": "CHINA, Shandong Province, Qingdao city (120.47° E, 36.09° N), from intertidal sediment, 12 March 2021, Y. Zheng, Z.H. Pan and Y.R. Ma (HMAS 354889",
+          "notes": "Holotype (WL05874). Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium ellipsosporum",
+          "verbatimLocality": "CHINA, Liaoning Province, Huludao city, from intertidal sediment",
+          "verbatimCoordinates": "120.79° E, 40.60° N",
+          "decimalLatitude": 40.6,
+          "decimalLongitude": 120.79,
+          "verbatimQuote": "CHINA, Liaoning Province, Huludao city (120.79° E, 40.60° N), from intertidal sediment, 9 May 2014, W. Li and X.M. Bian (WL02373)",
+          "notes": "Other examined isolate. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium ellipsosporum",
+          "verbatimLocality": "ibid. (after China, Liaoning Province, Huludao city), from intertidal seawater",
+          "verbatimCoordinates": "120.34° E, 36.06° N",
+          "decimalLatitude": 36.06,
+          "decimalLongitude": 120.34,
+          "verbatimQuote": "ibid. (120.34° E, 36.06° N), from intertidal seawater, 18 April 2022, M.M. Wang and Y. Zheng (WL06131); ibid. (WL06137)",
+          "notes": "Other examined isolates (collapsed WL06131 and WL06137). Note lon-before-lat order in XML; coordinates match Qingdao, Shandong (same as P. qingdaoense) despite 'ibid.' following Huludao."
+        },
+        {
+          "scientificName": "Paraconiothyrium ellipsosporum",
+          "verbatimLocality": "Shandong Province, Weihai city, from intertidal seawater",
+          "verbatimCoordinates": "122.19° E, 37.50° N",
+          "decimalLatitude": 37.5,
+          "decimalLongitude": 122.19,
+          "verbatimQuote": "Shandong Province, Weihai city (122.19° E, 37.50° N), from intertidal seawater, 25 November 2020, M.M. Wang and Y. Zheng (WL05908)",
+          "notes": "Other examined isolate. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium ellipsosporum",
+          "verbatimLocality": "the Western Pacific Ocean, from deep-sea sediment",
+          "verbatimCoordinates": "128.95° E, 11.78° N",
+          "decimalLatitude": 11.78,
+          "decimalLongitude": 128.95,
+          "verbatimQuote": "the Western Pacific Ocean (128.95° E, 11.78° N), from deep-sea sediment, 8 July 2019, C.H. Feng (WL04294).",
+          "notes": "Other examined isolate. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium microconidium",
+          "verbatimLocality": "CHINA, Shandong Province, Weihai city, from intertidal sediment of a beach",
+          "verbatimCoordinates": "122.17° E, 37.50° N",
+          "decimalLatitude": 37.5,
+          "decimalLongitude": 122.17,
+          "verbatimQuote": "CHINA, Shandong Province, Weihai city (122.17° E, 37.50° N), from intertidal sediment of a beach, 25 November 2020, M.M. Wang and Y. Zheng (HMAS 354890",
+          "notes": "Holotype (WL05643). Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium microconidium",
+          "verbatimLocality": "CHINA, Shandong Province, Yantai city, from intertidal sediment of a mudflat",
+          "verbatimCoordinates": "121.29° E, 37.57° N",
+          "decimalLatitude": 37.57,
+          "decimalLongitude": 121.29,
+          "verbatimQuote": "CHINA, Shandong Province, Yantai city (121.29° E, 37.57° N), from intertidal sediment of a mudflat, 14 June 2014, X.M. Bian (WL03660).",
+          "notes": "Other examined isolate. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Paraconiothyrium qingdaoense",
+          "verbatimLocality": "CHINA, Shandong Province, Qingdao city, from intertidal seawater of a beach",
+          "verbatimCoordinates": "120.34° E, 36.06° N",
+          "decimalLatitude": 36.06,
+          "decimalLongitude": 120.34,
+          "verbatimQuote": "CHINA, Shandong Province, Qingdao city (120.34° E, 36.06° N), from intertidal seawater of a beach, 12 March 2021, Y. Zheng, Z.H. Pan and Y.R. Ma (HMAS 354891",
+          "notes": "Holotype (WL05883); collapsed duplicate isolates WL07372 and WL07373 at exact same coordinates. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Westerdykella fulva",
+          "verbatimLocality": "CHINA, Shandong Province, Qingdao city, from intertidal seawater of a beach",
+          "verbatimCoordinates": "120.34° E, 36.06° N",
+          "decimalLatitude": 36.06,
+          "decimalLongitude": 120.34,
+          "verbatimQuote": "CHINA, Shandong Province, Qingdao city (120.34° E, 36.06° N), from intertidal seawater of a beach, 12 March 2021, Y. Zheng, Z.H. Pan and Y.R. Ma (WL05882)",
+          "notes": "Other examined isolate (type locality has unknown coordinates). Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Westerdykella microcarpa",
+          "verbatimLocality": "CHINA, Guangdong Province, Shantou city, from intertidal sediment of a beach",
+          "verbatimCoordinates": "116.76° E, 23.31° N",
+          "decimalLatitude": 23.31,
+          "decimalLongitude": 116.76,
+          "verbatimQuote": "CHINA, Guangdong Province, Shantou city (116.76° E, 23.31° N), from intertidal sediment of a beach, 26 May 2014, W. Li and X.M. Bian (HMAS 354893",
+          "notes": "Holotype (WL02396); collapsed duplicate isolates WL07376 and WL07377 at exact same coordinates. Note lon-before-lat order in XML."
+        },
+        {
+          "scientificName": "Westerdykella sedimenticola",
+          "verbatimLocality": "CHINA, Jiangsu Province, Yancheng city, from intertidal sediment of a beach",
+          "verbatimCoordinates": "119.88° E, 34.46° N",
+          "decimalLatitude": 34.46,
+          "decimalLongitude": 119.88,
+          "verbatimQuote": "CHINA, Jiangsu Province, Yancheng city (119.88° E, 34.46° N), from intertidal sediment of a beach, 21 April 2021, Z.Q. Zeng and C. Liu (HMAS 354894",
+          "notes": "Holotype (WL05930); collapsed duplicate isolates WL07374 and WL07375 at exact same coordinates. Note lon-before-lat order in XML."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13782974_2026": {
+      "included": [
+        {
+          "scientificName": "Simplicillium formicae",
+          "verbatimLocality": "Thailand • Chiang Mai Province, Mushroom Research Centre",
+          "verbatimCoordinates": "19°07'N, 98°44'E",
+          "decimalLatitude": 19.116667,
+          "decimalLongitude": 98.733333,
+          "verbatimQuote": "Thailand • Chiang Mai Province, Mushroom Research Centre (19°07'N, 98°44'E, 670 m above sea level), on adult ants, May 2023, Yao Wang (GMB 3237, GMB 3242; living culture: GMBC 3237)",
+          "notes": "Focal fungus on adult ant hosts; collapsed GMB 3237 and GMB 3242 at same coordinates. DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium formicae",
+          "verbatimLocality": "Laos • Vientiane Province",
+          "verbatimCoordinates": "17°58'N, 102°36'E",
+          "decimalLatitude": 17.966667,
+          "decimalLongitude": 102.6,
+          "verbatimQuote": "Laos • Vientiane Province (17°58'N, 102°36'E, 177 m above sea level), on an adult ant, May 2024, Yao Wang (GMB 3238; living culture: GMBC 3238)",
+          "notes": "Focal fungus on adult ant host; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium formicae",
+          "verbatimLocality": "CHINA • Yunnan Province, Pu’er City, Lancang Lahu Autonomous County",
+          "verbatimCoordinates": "22°38'N, 99°51'E",
+          "decimalLatitude": 22.633333,
+          "decimalLongitude": 99.85,
+          "verbatimQuote": "CHINA • Yunnan Province, Pu’er City, Lancang Lahu Autonomous County (22°38'N, 99°51'E, 1143 m above sea level), on an adult ant, June 2025, Hui Chen (GMB 3239; living culture: GMBC 3239).",
+          "notes": "Focal fungus on adult ant host; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium mekongense",
+          "verbatimLocality": "China • Yunnan Province, Pu’er City, Lancang Lahu Autonomous County",
+          "verbatimCoordinates": "22°32'N, 99°55'E",
+          "decimalLatitude": 22.533333,
+          "decimalLongitude": 99.916667,
+          "verbatimQuote": "China • Yunnan Province, Pu’er City, Lancang Lahu Autonomous County (22°32'N, 99°55'E, 1147 m above sea level), isolated from soil, August 2023, Yao Wang (holotype: GMB 3232",
+          "notes": "Type collection of new species isolated from soil; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium mekongense",
+          "verbatimLocality": "Laos • Oudomxay Province, Nam Kat Yorla Pa Resort",
+          "verbatimCoordinates": "20°41'N, 101°59'E",
+          "decimalLatitude": 20.683333,
+          "decimalLongitude": 101.983333,
+          "verbatimQuote": "Laos • Oudomxay Province, Nam Kat Yorla Pa Resort (20°41'N, 101°59'E, 760 m above sea level), isolated from soil, August 2024, Yao Wang (GMB 3233; living culture: GMBC 3233)",
+          "notes": "Additional material examined of new species isolated from soil; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium mekongense",
+          "verbatimLocality": "Thailand • Chiang Mai Province, Maejo University",
+          "verbatimCoordinates": "18°54'N, 99°01'E",
+          "decimalLatitude": 18.9,
+          "decimalLongitude": 99.016667,
+          "verbatimQuote": "Thailand • Chiang Mai Province, Maejo University (18°54'N, 99°01'E, 330 m above sea level), isolated from soil, August 2023, Yao Wang (GMB 3234; living culture: GMBC 3234).",
+          "notes": "Additional material examined of new species isolated from soil; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium ovoideum",
+          "verbatimLocality": "China • Yunnan Province, Xishuangbanna Dai Autonomous Prefecture, Mengla County, Mohan Town",
+          "verbatimCoordinates": "21°12'N, 101°44'E",
+          "decimalLatitude": 21.2,
+          "decimalLongitude": 101.733333,
+          "verbatimQuote": "China • Yunnan Province, Xishuangbanna Dai Autonomous Prefecture, Mengla County, Mohan Town (21°12'N, 101°44'E, 1080 m above sea level), isolated from soil, August 2024, Yao Wang (holotype, dried culture: GMB 3235",
+          "notes": "Type collection of new species isolated from soil; DM converted to WGS84."
+        },
+        {
+          "scientificName": "Simplicillium ovoideum",
+          "verbatimLocality": "Laos • Oudomxay Province, Nam Kat Yorla Pa Resort",
+          "verbatimCoordinates": "20°41'N, 101°59'E",
+          "decimalLatitude": 20.683333,
+          "decimalLongitude": 101.983333,
+          "verbatimQuote": "Laos • Oudomxay Province, Nam Kat Yorla Pa Resort (20°41'N, 101°59'E, 760 m above sea level), isolated from soil, August 2024, Yao Wang (GMB 3236; living culture: GMBC 3236)",
+          "notes": "Additional material examined of new species isolated from soil; DM converted to WGS84."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "02_fungi_lichens_pmc13815777_2026": {
+      "included": [
+        {
+          "scientificName": "Entoloma gaoligongense",
+          "verbatimLocality": "China • Yunnan Province: Nujiang Lisu Autonomous Prefecture, Lushui",
+          "verbatimCoordinates": "26°0'16.38\"N, 98°36'39.68\"E",
+          "decimalLatitude": 26.00455,
+          "decimalLongitude": 98.611022,
+          "verbatimQuote": "China • Yunnan Province: Nujiang Lisu Autonomous Prefecture, Lushui, 26°0'16.38\"N, 98°36'39.68\"E, 2,031 m alt., 18 Jul. 2023",
+          "notes": "Holotype (HKAS 142100) of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Entoloma gaoligongense",
+          "verbatimLocality": "China • Yunnan Province: Nujiang Lisu Autonomous Prefecture, Gongshan Dulong and Nu Autonomous County",
+          "verbatimCoordinates": "27°58'24.49\"N, 98°37'56.65\"E",
+          "decimalLatitude": 27.973469,
+          "decimalLongitude": 98.632403,
+          "verbatimQuote": "China • Yunnan Province: Nujiang Lisu Autonomous Prefecture, Gongshan Dulong and Nu Autonomous County, 27°58'24.49\"N, 98°37'56.65\"E, 2300 m alt., 22 Jul. 2023",
+          "notes": "Additional specimen examined (HKAS 142170) of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Entoloma constricticolle",
+          "verbatimLocality": "China • Yunnan Province: Nujiang Lisu Autonomous Prefecture, Lushui",
+          "verbatimCoordinates": "25°58'26\"N, 98°42'23\"E",
+          "decimalLatitude": 25.973889,
+          "decimalLongitude": 98.706389,
+          "verbatimQuote": "China • Yunnan Province: Nujiang Lisu Autonomous Prefecture, Lushui, 25°58'26\"N, 98°42'23\"E, 2690 m alt., 6 Aug. 2022, in the litter layer of a mixed broad-leaved and coniferous forest, Xue-Ping Fan 432 (HKAS 154755).",
+          "notes": "Holotype of new species; DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Entoloma constricticolle",
+          "verbatimLocality": "China • Yunnan Province: Baoshan, Longyang District",
+          "verbatimCoordinates": "25°18'41\"N, 98°46'13\"E",
+          "decimalLatitude": 25.311389,
+          "decimalLongitude": 98.770278,
+          "verbatimQuote": "Baoshan, Longyang District, 25°18'41\"N, 98°46'13\"E, 2317 m alt., 1 Jun. 2022, in the litter layer of a mixed broad-leaved and coniferous forest, Zi-Rui Wang 9 (HKAS 154756); • same location, 1 June 2022, Geng-Shen Wang 27 (HKAS 139082).",
+          "notes": "Additional specimens examined of new species; collapsed HKAS 154756 and HKAS 139082 at exact same coordinates. DMS converted to WGS84."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "03_invertebrates_pmc13491012_2026": {
+      "included": [
+        {
+          "scientificName": "Dendrodoris arborescens",
+          "verbatimLocality": "Heishijiao, Shahekou District, Dalian City, Liaoning Province, China",
+          "verbatimCoordinates": "38.864987N, 121.548425E",
+          "decimalLatitude": 38.864987,
+          "decimalLongitude": 121.548425,
+          "verbatimQuote": "twenty specimens collected from the lower intertidal zone at Heishijiao, Dalian, China (38.864987N, 121.548425E) between December 2023 and September 2024.",
+          "notes": "First Yellow Sea record (DLOUDA01–DLOUDA20, collapsed to single occurrence). Methods/DwC print the same point rounded to 5 decimals as '38.86499°N, 121.54843°E' / '38.86499, 121.54843' alongside decimalLatitude 38.864987 and decimalLongitude 121.548425."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "03_invertebrates_pmc13821180_2026": {
+      "included": [
+        {
+          "scientificName": "Phytoliriomyza argentifasciata",
+          "verbatimLocality": "China, Chongqing City, Jiangjin District, Yunwuping forest park",
+          "verbatimCoordinates": "29°9'10.43\"N, 105°57'26.66\"E",
+          "decimalLatitude": 29.152897,
+          "decimalLongitude": 105.957406,
+          "verbatimQuote": "China, Chongqing City, Jiangjin District, Yunwuping forest park, 659 m a.s.l., 29°9'10.43\"N, 105°57'26.66\"E, 10.VII.2022, leg. Xu-Long Chen.",
+          "notes": "New record for China (2♂♂); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza chongqingensis",
+          "verbatimLocality": "China, Chongqing City, Zhanggong Mountain, Fairy Cave",
+          "verbatimCoordinates": "28°57'10.27\"N, 106°8'57.34\"E",
+          "decimalLatitude": 28.952853,
+          "decimalLongitude": 106.149261,
+          "verbatimQuote": "China, Chongqing City, Zhanggong Mountain, Fairy Cave, 809 m a.s.l., 28°57'10.27\"N, 106°8'57.34\"E, 12.VII.2022, leg. Xu-Long Chen.",
+          "notes": "Holotype and 2 paratypes of new species (collapsed); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, the end of the main line from Qiqian to Yonganshan at the point of 126 km, unburned area",
+          "verbatimCoordinates": "52°29'32.80\"N, 121°02'45.50\"E",
+          "decimalLatitude": 52.492444,
+          "decimalLongitude": 121.045972,
+          "verbatimQuote": "malaise trap 12 (1 m above the ground), 52°29'32.80\"N, 121°02'45.50\"E, 856.7 m a.s.l., 14.VII.2022, leg. Li Shi, Zhi-Wei Wang, Rui Ma",
+          "notes": "New record for China (21♂♂, trap 12); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Wulonggan forestry center at 4217 m a.s.l., unburned area",
+          "verbatimCoordinates": "52°47'05.26\"N, 120°53'40.10\"E",
+          "decimalLatitude": 52.784794,
+          "decimalLongitude": 120.894472,
+          "verbatimQuote": "malaise trap 14 (1 m above the ground), 52°47'05.26\"N, 120°53'40.10\"E, 789 m a.s.l., 28.VII.2022, leg. Rui Ma, Qin-Jianrong Liu",
+          "notes": "New record for China (2♂♂, trap 14); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Aba River Third Branch Line, burned area in 2018",
+          "verbatimCoordinates": "52°19'54.70\"N, 121°25'38.40\"E",
+          "decimalLatitude": 52.331861,
+          "decimalLongitude": 121.427333,
+          "verbatimQuote": "Aba River Third Branch Line, burned area in 2018, Larix gmelinii, malaise trap 32 (1 m above the ground), 52°19'54.70\"N, 121°25'38.40\"E, 615 m a.s.l., 14.VII.2022",
+          "notes": "New record for China; collapsed trap 32 (8♂♂, 615 m) and trap 31 (1♂, 651 m) sharing exact same printed coordinates. DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Changliangbeishan near stock ground, unburned area",
+          "verbatimCoordinates": "52°28'55.60\"N, 121°02'40.50\"E",
+          "decimalLatitude": 52.482111,
+          "decimalLongitude": 121.044583,
+          "verbatimQuote": "Changliangbeishan near stock ground, unburned area, Pinus pumila, malaise trap 10 (1 m above the ground), 52°28'55.60\"N, 121°02'40.50\"E, 937 m a.s.l., 28.VII.2022",
+          "notes": "New record for China (1♂, trap 10); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Aba River first Branch Line, unburned area",
+          "verbatimCoordinates": "52°12'44.00\"N, 121°25'54.50\"E",
+          "decimalLatitude": 52.212222,
+          "decimalLongitude": 121.431806,
+          "verbatimQuote": "Aba River first Branch Line, unburned area, Larix gmelinii, malaise trap 42 (1 m above the ground), 52°12'44.00\"N, 121°25'54.50\"E, 878 m a.s.l., 09.VIII.2022",
+          "notes": "New record for China (1♂, trap 42); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Wulonggan forestry center at 4209 m a.s.l., burned area in 2007",
+          "verbatimCoordinates": "52°50'57.90\"N, 121°57'33.50\"E",
+          "decimalLatitude": 52.849417,
+          "decimalLongitude": 121.959306,
+          "verbatimQuote": "Wulonggan forestry center at 4209 m a.s.l., burned area in 2007, Larix gmelinii, malaise trap 16 (1 m above the ground), 52°50'57.90\"N, 121°57'33.50\"E, 809 m a.s.l., 13.VII.2022",
+          "notes": "New record for China (2♂♂, trap 16); DMS converted verbatim (longitude printed as 121°57'E, possibly a typo for 120°57'E)."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Wulonggan forestry center at 4207 m a.s.l., burned area in 2007",
+          "verbatimCoordinates": "52°51'53.10\"N, 120°58'55.80\"E",
+          "decimalLatitude": 52.86475,
+          "decimalLongitude": 120.982167,
+          "verbatimQuote": "malaise trap 18 (1 m above the ground), 52°51'53.10\"N, 120°58'55.80\"E, 823 m a.s.l., 28.VII.2022, leg. Rui Ma, Qin-Jianrong Liu",
+          "notes": "New record for China (3♂♂, trap 18); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza dorsata",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Aba River First Branch Line at the end of the Tower Road, unburned area",
+          "verbatimCoordinates": "52°13'23.30\"N, 121°22'46.80\"E",
+          "decimalLatitude": 52.223139,
+          "decimalLongitude": 121.379667,
+          "verbatimQuote": "malaise trap 39 (3 m above the ground), 52°13'23.30\"N, 121°22'46.80\"E, 742 m a.s.l., 14.VII.2022, leg. Li Shi, Zhi-Wei Wang, Rui Ma",
+          "notes": "New record for China (1♂, trap 39); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza melampyga",
+          "verbatimLocality": "China, Hebei Province, Chengde City, Weichang County, Saihanba National Forest Park, Dahuanqi",
+          "verbatimCoordinates": "42°13'12.04\"N, 117°21'57.40\"E",
+          "decimalLatitude": 42.220011,
+          "decimalLongitude": 117.365944,
+          "verbatimQuote": "Dahuanqi, Quercus mongolica, malaise trap 6, 42°13'12.04\"N, 117°21'57.40\"E, 1361 m a.s.l., 09.VIII.2023, leg. Qi Liu, Sheng Jin",
+          "notes": "New record for China (2♂♂, trap 6); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza melampyga",
+          "verbatimLocality": "China, Hebei Province, Chengde City, Weichang County, Saihanba National Forest Park, Dahuanqi",
+          "verbatimCoordinates": "42°11'8.57\"N, 117°22'41.23\"E",
+          "decimalLatitude": 42.185714,
+          "decimalLongitude": 117.378119,
+          "verbatimQuote": "Dahuanqi, Betula platyphylla, malaise trap 5, 42°11'8.57\"N, 117°22'41.23\"E, 1300 m a.s.l., 24.VII.2023, leg. Qi Liu, Sheng Jin",
+          "notes": "New record for China (1♂, trap 5); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza melampyga",
+          "verbatimLocality": "China, Hebei Province, Chengde City, Weichang County, Saihanba National Forest Park, Sidaogou",
+          "verbatimCoordinates": "42°32'15.80\"N, 117°25'18.04\"E",
+          "decimalLatitude": 42.537722,
+          "decimalLongitude": 117.421678,
+          "verbatimQuote": "Sidaogou, Larix pricepis-ruprechtii, malaise trap 3, 42°32'15.80\"N, 117°25'18.04\"E, 1652 m a.s.l., 09.VII.2023, leg. Qi Liu, Sheng Jin.",
+          "notes": "New record for China (1♂, trap 3); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza triangulata",
+          "verbatimLocality": "China, Inner Mongolia Xing’an League, Arxan City, Wuchagou Forestry center, sunny slope",
+          "verbatimCoordinates": "46°59'15.31\"N, 120°22'53.01\"E",
+          "decimalLatitude": 46.987586,
+          "decimalLongitude": 120.381392,
+          "verbatimQuote": "China, Inner Mongolia Xing’an League, Arxan City, Wuchagou Forestry center, sunny slope, malaise trap 5, 46°59'15.31\"N, 120°22'53.01\"E, 1003 m a.s.l., 09–24.VIII.2023, 08.IX.2023, leg. Qi Liu, Sheng Jin.",
+          "notes": "New record for China (5♂♂, trap 5); DMS converted to WGS84."
+        },
+        {
+          "scientificName": "Phytoliriomyza tsukuyomi",
+          "verbatimLocality": "China, Inner Mongolia, Genhe City, Mangui Town, the northern primitive forest region of Greater Khingan Mountains, Aba River Third Branch Line, burned area in 2018",
+          "verbatimCoordinates": "52°19'54.70\"N, 121°25'38.40\"E",
+          "decimalLatitude": 52.331861,
+          "decimalLongitude": 121.427333,
+          "verbatimQuote": "Aba River Third Branch Line, burned area in 2018, Larix gmelinii, malaise trap 31 (3 m above the ground), 52°19'54.70\"N, 121°25'38.40\"E, 651 m a.s.l., 18.VII.2023, leg. Rui Ma, Qin-Jianrong Liu.",
+          "notes": "New record for China (3♂♂2♀♀, trap 31); DMS converted to WGS84."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "03_invertebrates_pmc13839319_2026": {
+      "included": [
+        {
+          "scientificName": "Sarcophaga (Thyrsocnema) platariae",
+          "verbatimLocality": "Türkiye, Yozgat Province, Yozgat, Yozgat Bozok University Erdoğan Akdağ Campus",
+          "verbatimCoordinates": "39°46'22\"N, 34°48'11\"E",
+          "decimalLatitude": 39.772778,
+          "decimalLongitude": 34.803056,
+          "verbatimQuote": "TürkİyE • 1 ♂; Yozgat Province, Yozgat, Yozgat Bozok University Erdoğan Akdağ Campus; 39°46'22\"N, 34°48'11\"E; alt. 1339 m; 2018; G. Pekbey leg.",
+          "notes": "Collapsed 18 males (PPDY-SAR-2018-001 to PPDY-SAR-2019-018) at exact same locality/coordinates; DMS converted to WGS84."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "04_vertebrates_pmc13239490_2026": {
+      "included": [
+        {
+          "scientificName": "Allochthonius buanensis",
+          "verbatimLocality": "Jeollabukdo-Province, Buan-gun, Byeonsan-myeon, Junggye-ri",
+          "verbatimCoordinates": "35°38′6.22″N, 126°34′28.29″E",
+          "decimalLatitude": 35.635061,
+          "decimalLongitude": 126.574525,
+          "verbatimQuote": "KOREA 2♀, 3♂: Jeollabukdo-Province, Buan-gun, Byeonsan-myeon, Junggye-ri: 35°38′6.22″N, 126°34′28.29″E; 31 May 2024; KH Jeong leg; JBNU-KH129JB (JBNU).",
+          "notes": "Material examined; 2♀, 3♂ collapsed into one unique species-coordinate record."
+        },
+        {
+          "scientificName": "Allochthonius coreanus",
+          "verbatimLocality": "Gangwondo-Province, Jeongseon-gun, Bukpyeong-myeon, Najeon-ri, 256-1",
+          "verbatimCoordinates": "37°26′21.4″N 128°37′30.7″E",
+          "decimalLatitude": 37.439278,
+          "decimalLongitude": 128.625194,
+          "verbatimQuote": "KOREA 1♀, 2♂: Gangwondo-Province, Jeongseon-gun, Bukpyeong-myeon, Najeon-ri, 256-1; 37°26′21.4″N 128°37′30.7″E; 23 April 2020; YJ Choi and UJ Byeon leg; JBNU-KH1086GW (JBNU).",
+          "notes": "Materials examined; 1♀, 2♂ collapsed into one unique species-coordinate record."
+        },
+        {
+          "scientificName": "Allochthonius coreanus",
+          "verbatimLocality": "Gyeonggido-Province, Yangpyeong-gun, Yangdong-myeon, Hwanggeo-gil, 262-10",
+          "verbatimCoordinates": "37°27′39.60″N, 127°43′5.68″E",
+          "decimalLatitude": 37.461,
+          "decimalLongitude": 127.718244,
+          "verbatimQuote": "KOREA 1♀, 3♂: Gyeonggido-Province, Yangpyeong-gun, Yangdong-myeon, Hwanggeo-gil, 262-10; 37°27′39.60″N, 127°43′5.68″E; 14 May 2022; KH Jeong leg; ZMH-A@@ (ZMH; 1♀, 1♂), JBNU-KH028GG (JBNU, 2♂).",
+          "notes": "Materials examined; 1♀, 3♂ across ZMH and JBNU sharing exact coordinates collapsed."
+        },
+        {
+          "scientificName": "Allochthonius jungsuni",
+          "verbatimLocality": "Gyeongsangnamdo-Province, Geoje-si, Dongbu-myeon, Gojejungang-ro, 325",
+          "verbatimCoordinates": "34°46′59.54″N, 128°37′33.06″E",
+          "decimalLatitude": 34.783206,
+          "decimalLongitude": 128.62585,
+          "verbatimQuote": "Holotype: KOREA ♀: Gyeongsangnamdo-Province, Geoje-si, Dongbu-myeon, Gojejungang-ro, 325; 34°46′59.54″N, 128°37′33.06″E; 18 April 2024; KH Jeong and Y Cha leg; NIBRIV0000932089 (NIBR).",
+          "notes": "Type material (sp. nov. stripped); holotype and 3♂ paratypes with same data collapsed."
+        },
+        {
+          "scientificName": "Allochthonius maximus",
+          "verbatimLocality": "Gyeongsangbukdo-Province, Yeongcheon-si, Hwabuk-myeon, Janggak-ri, 1121",
+          "verbatimCoordinates": "36°07′45.29″N, 128°16′18.31″E",
+          "decimalLatitude": 36.129247,
+          "decimalLongitude": 128.271753,
+          "verbatimQuote": "Holotype: Korea ♂; Gyeongsangbukdo-Province, Yeongcheon-si, Hwabuk-myeon, Janggak-ri, 1121; 36°07′45.29″N, 128°16′18.31″E; 22 May. 2023; JH Oh leg; NIBRIV0000932087 (NIBR).",
+          "notes": "Type material (sp. nov. stripped); holotype and 2♀ paratypes with same data collapsed."
+        },
+        {
+          "scientificName": "Allochthonius rufimanus",
+          "verbatimLocality": "Gyeongsangnamdo-Province, Sacheon-si, Sanam-myeon, Gacheon-ri, 333-1",
+          "verbatimCoordinates": "35°0′2.76″N, 128°7′33.17″E",
+          "decimalLatitude": 35.000767,
+          "decimalLongitude": 128.125881,
+          "verbatimQuote": "Holotype: KOREA ♂; Gyeongsangnamdo-Province, Sacheon-si, Sanam-myeon, Gacheon-ri, 333-1; 35°0′2.76″N, 128°7′33.17″E; 31 Mar 2024; KH Jeong and J Park leg; NIBRIV0000932088 (NIBR).",
+          "notes": "Type material (sp. nov. stripped); holotype and 9♀, 12♂ paratypes with same data collapsed."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "04_vertebrates_pmc13283368_2026": {
+      "included": [
+        {
+          "scientificName": "Pheidole epaoensis",
+          "verbatimLocality": "Vanuatu: Efate, 3 km W Epao",
+          "verbatimCoordinates": "−17.6155, 168.4743",
+          "decimalLatitude": -17.6155,
+          "decimalLongitude": 168.4743,
+          "verbatimQuote": "Vanuatu: Efate, 3 km W Epao, 200 m a.s.l., −17.6155, 168.4743, primary forest, stray from sifted leaf litter, leg. C. Rabeling, collection code CR111103-10-09, collection date 03.xi.2011.",
+          "notes": "Type locality (200 m a.s.l.); holotype and paratypes CR111103-10-09, -06-07, -07-02, -11-04 collapsed."
+        },
+        {
+          "scientificName": "Pheidole epaoensis",
+          "verbatimLocality": "Efate, 3.5 km NWW Epao",
+          "verbatimCoordinates": "−17.6127, 168.4686",
+          "decimalLatitude": -17.6127,
+          "decimalLongitude": 168.4686,
+          "verbatimQuote": "Efate, 3.5 km NWW Epao, 241 m a.s.l., −17.6127, 168.4686, primary forest, leg. C. Rabeling & E.O. Wilson, collection codes CR111104-02-04, CR111104-06-01, CR111104-08-09, collection date 04.xi.2011",
+          "notes": "Additional material examined (241 m a.s.l.); 9 minors, 1 major collapsed."
+        },
+        {
+          "scientificName": "Pheidole epaoensis",
+          "verbatimLocality": "Efate, Pang Pang",
+          "verbatimCoordinates": "−17.6749, 168.5450",
+          "decimalLatitude": -17.6749,
+          "decimalLongitude": 168.545,
+          "verbatimQuote": "one minor (Efate, Pang Pang, 10 m a.s.l., −17.6749, 168.5450, forest edge, leg. J.K. Wetterer, collection code Wetterer #313)",
+          "notes": "Additional material examined (10 m a.s.l.); Efate, Worowloa lacks printed coordinates."
+        },
+        {
+          "scientificName": "Pheidole nivanuatu",
+          "verbatimLocality": "Vanuatu: Espiritu Santo, Mount Saratsi, 9 km E Penaoru",
+          "verbatimCoordinates": "−14.9716, 166.6901",
+          "decimalLatitude": -14.9716,
+          "decimalLongitude": 166.6901,
+          "verbatimQuote": "Vanuatu: Espiritu Santo, Mount Saratsi, 9 km E Penaoru, 1431 m a.s.l., −14.9716, 166.6901, primary forest, collected from foraging column at night, leg. C. Rabeling, collection code CR120624-14, collection date 24.vi.2012.",
+          "notes": "Type locality (1431 m a.s.l.); holotype and paratypes from CR120624-14 collapsed."
+        },
+        {
+          "scientificName": "Pheidole nivanuatu",
+          "verbatimLocality": "Espiritu Santo, Mount Saratsi, 9 km E Penaoru",
+          "verbatimCoordinates": "−14.9776, 166.6788",
+          "decimalLatitude": -14.9776,
+          "decimalLongitude": 166.6788,
+          "verbatimQuote": "(same locality as holotype but 1,311 m a.s.l., −14.9776, 166.6788, leg. C. Rabeling, collection code CR120624-16, collection date 24.vi.2012)",
+          "notes": "Paratypes (1,311 m a.s.l.); distinct printed coordinates from type locality; CR120624-16, -13, -17 collapsed."
+        },
+        {
+          "scientificName": "Pheidole nivanuatu",
+          "verbatimLocality": "Espiritu Santo, “Conservation Site,” 5 km Penaoru",
+          "verbatimCoordinates": "−14.9471, 166.6335",
+          "decimalLatitude": -14.9471,
+          "decimalLongitude": 166.6335,
+          "verbatimQuote": "four minors (Espiritu Santo, “Conservation Site,” 5 km Penaoru, 380 m a.s.l., −14.9471, 166.6335, primary forest, leg. C. Rabeling, collection code CR120630-04-06, collection date 30.vi.2012)",
+          "notes": "Additional material examined (380 m a.s.l.); 4 minors collapsed."
+        },
+        {
+          "scientificName": "Pheidole nivanuatu",
+          "verbatimLocality": "Espiritu Santo, Mount Tanakar, 4.5 km NW Tatafo",
+          "verbatimCoordinates": "−15.3682, 166.9780",
+          "decimalLatitude": -15.3682,
+          "decimalLongitude": 166.978,
+          "verbatimQuote": "10 minors (Espiritu Santo, Mount Tanakar, 4.5 km NW Tatafo, 705 m a.s.l., −15.3682, 166.9780, primary forest, leg. C. Rabeling & E.O. Wilson, collection code CR111114-04-07, collection date 14.xi.2011",
+          "notes": "Additional material examined (705 m a.s.l.); CR111114-04-07 and CR111116-* series collapsed."
+        },
+        {
+          "scientificName": "Pheidole nivanuatu",
+          "verbatimLocality": "Espiritu Santo, Mount Voutemele, 11 km SE Penaoru",
+          "verbatimCoordinates": "−15.0387, 166.6868",
+          "decimalLatitude": -15.0387,
+          "decimalLongitude": 166.6868,
+          "verbatimQuote": "three minors (Espiritu Santo, Mount Voutemele, 11 km SE Penaoru, 825 m a.s.l., −15.0387, 166.6868, primary forest, leg. C. Rabeling, collection codes CR120702-14-02, CR120702-18-10, CR120702-20-12",
+          "notes": "Additional material examined (825 m a.s.l.); 3 minors collapsed."
+        },
+        {
+          "scientificName": "Pheidole nivanuatu",
+          "verbatimLocality": "Espiritu Santo, Mount Voutemele, 11 km SE Penaoru",
+          "verbatimCoordinates": "−15.0430, 166.6834",
+          "decimalLatitude": -15.043,
+          "decimalLongitude": 166.6834,
+          "verbatimQuote": "two minors (Espiritu Santo, Mount Voutemele, 11 km SE Penaoru, 879 m a.s.l., −15.0430, 166.6834, primary forest, leg. C. Rabeling, collection codes CR120702-22-06, CR120702-29-05, collection date 02.vii.2012)",
+          "notes": "Additional material examined (879 m a.s.l.); distinct coordinates from 825 m site; 2 minors collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Vanuatu: Espiritu Santo, Mount Tanakar, 4.5 km NW Tatafo",
+          "verbatimCoordinates": "−15.3682, 166.9780",
+          "decimalLatitude": -15.3682,
+          "decimalLongitude": 166.978,
+          "verbatimQuote": "Vanuatu: Espiritu Santo, Mount Tanakar, 4.5 km NW Tatafo, 705 m a.s.l., −15.3682, 166.9780, primary forest, colony nesting under bark of rotting branch, leg. C. Rabeling & E.O. Wilson, collection code CR111116-43",
+          "notes": "Type locality (705 m a.s.l.); holotype and paratypes CR111116-43, CR111114-29, CR111114-03-06 collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Espiritu Santo, “Butmas,” 19 km NW Luganville",
+          "verbatimCoordinates": "−15.3489, 167.0026",
+          "decimalLatitude": -15.3489,
+          "decimalLongitude": 167.0026,
+          "verbatimQuote": "two minors (Espiritu Santo, “Butmas,” 19 km NW Luganville, 505 m a.s.l., −15.3489, 167.0026, forest edge, leg. C. Rabeling & E.O. Wilson, collection code CR111114-26, collection date 14.xi.2011)",
+          "notes": "Additional material examined (505 m a.s.l.); 2 minors collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Espiritu Santo, Oyster Island, 16 km NNE Luganville",
+          "verbatimCoordinates": "−15.3757, 167.1941",
+          "decimalLatitude": -15.3757,
+          "decimalLongitude": 167.1941,
+          "verbatimQuote": "nine minors, eight majors (Espiritu Santo, Oyster Island, 16 km NNE Luganville, 1 m a.s.l., −15.3757, 167.1941, human dominated, leg. C. Rabeling, collection codes CR120613-01-03, CR120613-01-07",
+          "notes": "Additional material examined (1 m a.s.l.); CR120613-01-03, -01-07, -05-05, -06 collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Espiritu Santo, “Conservation Site,” 5 km Penaoru",
+          "verbatimCoordinates": "−14.9471, 166.6335",
+          "decimalLatitude": -14.9471,
+          "decimalLongitude": 166.6335,
+          "verbatimQuote": "six minors, two majors (Espiritu Santo, “Conservation Site,” 5 km Penaoru, 380 m a.s.l., −14.9471, 166.6335, primary forest, leg. C. Rabeling, collection code CR120630-10-03, collection date 30.vi.2012)",
+          "notes": "Additional material examined (380 m a.s.l.); 6 minors, 2 majors collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Espiritu Santo, Mount Saratsi, 9 km E Penaoru",
+          "verbatimCoordinates": "−14.9861, 166.6564",
+          "decimalLatitude": -14.9861,
+          "decimalLongitude": 166.6564,
+          "verbatimQuote": "one minor, one queen (Espiritu Santo, Mount Saratsi, 9 km E Penaoru, 671 m a.s.l., −14.9861, 166.6564, primary forest, leg. C. Rabeling, collection codes CR120624-32-07, CR120624-37-12, CR120624-37-15",
+          "notes": "Additional material examined (671 m a.s.l.); CR120624-32-07, -37-12, -37-15 collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Espiritu Santo, Mount Saratsi, 9 km E Penaoru",
+          "verbatimCoordinates": "−14.9847, 166.6616",
+          "decimalLatitude": -14.9847,
+          "decimalLongitude": 166.6616,
+          "verbatimQuote": "six minors (Espiritu Santo, Mount Saratsi, 9 km E Penaoru 950 m a.s.l., −14.9847, 166.6616, primary forest, leg. C. Rabeling, collection code CR120625-54, collection date 25.vi.2012)",
+          "notes": "Additional material examined (950 m a.s.l.); distinct coordinates from 671 m site; 6 minors collapsed."
+        },
+        {
+          "scientificName": "Pheidole tanakarensis",
+          "verbatimLocality": "Espiritu Santo, Mount Voutemele, 11 km SE Penaoru",
+          "verbatimCoordinates": "−15.0387, 166.6868",
+          "decimalLatitude": -15.0387,
+          "decimalLongitude": 166.6868,
+          "verbatimQuote": "two minors (Espiritu Santo, Mount Voutemele, 11 km SE Penaoru, 825 m a.s.l., −15.0387, 166.6868, primary forest, leg. C. Rabeling, collection code CR120702-04-03, collection date 02.vii.2012)",
+          "notes": "Additional material examined (825 m a.s.l.); 2 minors collapsed; Maewo lacks printed coordinates."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "04_vertebrates_pmc13839316_2026": {
+      "included": [
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Tamdil NW, Mizoram State, India",
+          "verbatimCoordinates": "23.844166°N, 93.0369444°E",
+          "decimalLatitude": 23.844166,
+          "decimalLongitude": 93.036944,
+          "verbatimQuote": "two males (ZSI A10962, holotype of Leptolalax tamdil; MZMU 2675) and one female (ZSI A10963, paratype of Leptolalax tamdil), Tamdil NW (23.844166°N, 93.0369444°E; altitude 745 to 782 m a.s.l.)",
+          "notes": "Material examined; ZSI A10962, MZMU 2675, and ZSI A10963 collapsed."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Maubawk, Siaha District, Mizoram State, India",
+          "verbatimCoordinates": "22.437625°N, 92.97122°E",
+          "decimalLatitude": 22.437625,
+          "decimalLongitude": 92.97122,
+          "verbatimQuote": "one male (MZMU 3680), Maubawk, Siaha District (22.437625°N, 92.97122°E; altitude 848 m a.s.l.) collected by Mara Duasa Hlychho at 19:10 h",
+          "notes": "Material examined; voucher MZMU 3680."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Sialring Stream, Dampa TR, Mizoram State, India",
+          "verbatimCoordinates": "23.626572°N, 92.477578°E",
+          "decimalLatitude": 23.626572,
+          "decimalLongitude": 92.477578,
+          "verbatimQuote": "one male (MZMU 739E) and four females (MZMU 739A–D), Sialring Stream, Dampa TR (23.626572°N, 92.477578°E; altitude 518 m a.s.l.)",
+          "notes": "Material examined; MZMU 739E and MZMU 739A–D collapsed."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Hmuifang CRF, Mizoram State, India",
+          "verbatimCoordinates": "23.355006°N, 92.753772°E",
+          "decimalLatitude": 23.355006,
+          "decimalLongitude": 92.753772,
+          "verbatimQuote": "two males (MZMU 2265–2266), Hmuifang CRF (23.355006°N, 92.753772°E; altitude 1,458 m a.s.l.)",
+          "notes": "Material examined; MZMU 2265–2266 collapsed."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Tuilut Stream, Dampa TR, Mizoram State, India",
+          "verbatimCoordinates": "23.6970°N, 92.3710°E",
+          "decimalLatitude": 23.697,
+          "decimalLongitude": 92.371,
+          "verbatimQuote": "one male (MZMU 1631), Tuilut Stream, Dampa TR (23.6970°N, 92.3710°E; altitude 449 m a.s.l.), collected by H.T. Lalremsanga and team in February 2020",
+          "notes": "Material examined; voucher MZMU 1631."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Zotlang, Champhai District, Mizoram State, India",
+          "verbatimCoordinates": "23.449886°N, 93.303097°E",
+          "decimalLatitude": 23.449886,
+          "decimalLongitude": 93.303097,
+          "verbatimQuote": "six males (MZMU 2367B, 2367C, 2367E–H) and two females (MZMU 2367A, 2367D), Zotlang, Champhai District (23.449886°N, 93.303097°E; 1,385 m a.s.l.)",
+          "notes": "Material examined; MZMU 2367A–H collapsed."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Chakpi Stream bed, Manipur State, India",
+          "verbatimCoordinates": "24.1454°N, 93.5856°E",
+          "decimalLatitude": 24.1454,
+          "decimalLongitude": 93.5856,
+          "verbatimQuote": "two males (MZMU 2224–2225), Chakpi Stream bed (24.1454°N, 93.5856°E; altitude 1,122 m a.s.l.), collected at ~ 17:40 h",
+          "notes": "Material examined; MZMU 2224–2225 collapsed; kept distinct from MZMU 2226."
+        },
+        {
+          "scientificName": "Leptobrachella khasiorum",
+          "verbatimLocality": "Chakpi Stream bed, Manipur State, India",
+          "verbatimCoordinates": "24.1453°N, 93.5857°E",
+          "decimalLatitude": 24.1453,
+          "decimalLongitude": 93.5857,
+          "verbatimQuote": "one female (MZMU 2226), Chakpi Stream bed (24.1453°N, 93.5857°E; altitude 1,228 m a.s.l.), collected on 23 January 2021 at 19:59 h by H.T. Decemson.",
+          "notes": "Material examined; voucher MZMU 2226; distinct coordinates from MZMU 2224–2225."
+        }
+      ],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "25°26'80.8\"N, 91°44'99.8\"E",
+          "reason": "historical",
+          "detail": "Historical type locality citation for Leptolalax khasiorum from Das et al. (2010: 44); also flagged [sic] for invalid DMS seconds."
+        },
+        {
+          "verbatimCoordinates": "25°29'0.09\"N, 90°18'55.2\"E",
+          "reason": "historical",
+          "detail": "Historical type locality citation for Leptobrachium nokrekensis from Mathew & Sen (2010: 91)."
+        },
+        {
+          "verbatimCoordinates": "23°44.399'N, 92°57.313'E",
+          "reason": "historical",
+          "detail": "Historical type locality citation for Leptolalax tamdil from Sengupta et al. (2010: 60); re-examined holotype ZSI A10962 is included under Material examined with updated decimal coordinates."
+        }
+      ]
+    },
+    "05_marine_ecological_surveys_pmc13294930_2026": {
+      "included": [
+        {
+          "scientificName": "Chondrilla nucula",
+          "verbatimLocality": "Crete, South Aegean",
+          "verbatimCoordinates": "35.3357°N, 25.2815°E",
+          "decimalLatitude": 35.3357,
+          "decimalLongitude": 25.2815,
+          "verbatimQuote": "Specimens of C. nucula and H. trunculus were collected from two wild populations in the Aegean Sea: Crete, South Aegean (35.3357°N, 25.2815°E, ≤ 5 m depth) and Chalkidiki, North Aegean (39.9315°N, 23.7348°E, ≤ 5 m depth).",
+          "notes": "Expanded C. nucula to Chondrilla nucula from same XML; wild sampling site for focal species."
+        },
+        {
+          "scientificName": "Chondrilla nucula",
+          "verbatimLocality": "Chalkidiki, North Aegean",
+          "verbatimCoordinates": "39.9315°N, 23.7348°E",
+          "decimalLatitude": 39.9315,
+          "decimalLongitude": 23.7348,
+          "verbatimQuote": "Specimens of C. nucula and H. trunculus were collected from two wild populations in the Aegean Sea: Crete, South Aegean (35.3357°N, 25.2815°E, ≤ 5 m depth) and Chalkidiki, North Aegean (39.9315°N, 23.7348°E, ≤ 5 m depth).",
+          "notes": "Expanded C. nucula to Chondrilla nucula from same XML; wild sampling site for focal species."
+        },
+        {
+          "scientificName": "Hexaplex trunculus",
+          "verbatimLocality": "Crete, South Aegean",
+          "verbatimCoordinates": "35.3357°N, 25.2815°E",
+          "decimalLatitude": 35.3357,
+          "decimalLongitude": 25.2815,
+          "verbatimQuote": "Specimens of C. nucula and H. trunculus were collected from two wild populations in the Aegean Sea: Crete, South Aegean (35.3357°N, 25.2815°E, ≤ 5 m depth) and Chalkidiki, North Aegean (39.9315°N, 23.7348°E, ≤ 5 m depth).",
+          "notes": "Expanded H. trunculus to Hexaplex trunculus from same XML; wild sampling site for focal species."
+        },
+        {
+          "scientificName": "Hexaplex trunculus",
+          "verbatimLocality": "Chalkidiki, North Aegean",
+          "verbatimCoordinates": "39.9315°N, 23.7348°E",
+          "decimalLatitude": 39.9315,
+          "decimalLongitude": 23.7348,
+          "verbatimQuote": "Specimens of C. nucula and H. trunculus were collected from two wild populations in the Aegean Sea: Crete, South Aegean (35.3357°N, 25.2815°E, ≤ 5 m depth) and Chalkidiki, North Aegean (39.9315°N, 23.7348°E, ≤ 5 m depth).",
+          "notes": "Expanded H. trunculus to Hexaplex trunculus from same XML; wild sampling site for focal species."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "05_marine_ecological_surveys_pmc13482321_2026": {
+      "included": [
+        {
+          "scientificName": "Nitella gracilis",
+          "verbatimLocality": "Krupinská planina Mts. near the road to Čabraď Castle",
+          "verbatimCoordinates": "48 13 55.9 N, 19 06 00.2 E",
+          "decimalLatitude": 48.232194,
+          "decimalLongitude": 19.100056,
+          "verbatimQuote": "locality: Krupinská planina Mts. near the road to Čabraď Castle; verbatimElevation: 406; verbatimLatitude: 48 13 55.9 N; verbatimLongitude: 19 06 00.2 E",
+          "notes": "Taxon treatment Material (a); separate verbatimLatitude and verbatimLongitude fields joined."
+        },
+        {
+          "scientificName": "Nitella gracilis",
+          "verbatimLocality": "Turčianska kotlina basin, north of the Sklené village in Turčianska kotlina basin, \"Rovná hora”",
+          "verbatimCoordinates": "48 48 50.9N, 18 50 43.8E",
+          "decimalLatitude": 48.814139,
+          "decimalLongitude": 18.8455,
+          "verbatimQuote": "locality: Turčianska kotlina basin, north of the Sklené village in Turčianska kotlina basin, \"Rovná hora”; verbatimElevation: 624; verbatimLatitude: 48 48 50.9N; verbatimLongitude: 18 50 43.8E",
+          "notes": "Taxon treatment Material (b); collapsed with Table 2 relevé 1 (48°48'50.90\"N, 18°50'43.80\"E), which has identical coordinates."
+        },
+        {
+          "scientificName": "Nitella gracilis",
+          "verbatimLocality": "Turčianska kotlina Basin, Sklené Village, north of the village, Rovná hora (Sk)",
+          "verbatimCoordinates": "48°48'6.88\"N, 18°50'19.22\"E",
+          "decimalLatitude": 48.801911,
+          "decimalLongitude": 18.838672,
+          "verbatimQuote": "2. Sk, 48°48'6.88\"N, 18°50'19.22\"E, 565 m a.s.l., 15–30 cm, 7 m², total cover 80%",
+          "notes": "Table 2 (Relevés of Nitelletum gracilis in Slovakia), relevé 2; focal species Nitella gracilis cover = 4."
+        },
+        {
+          "scientificName": "Nitella gracilis",
+          "verbatimLocality": "Turčianska kotlina Basin, Sklené Village, north of the village, Rovná hora (Sk)",
+          "verbatimCoordinates": "48°47'58.11\"N, 18°50'27.28\"E",
+          "decimalLatitude": 48.799475,
+          "decimalLongitude": 18.840911,
+          "verbatimQuote": "3. Sk, 48°47'58.11\"N, 18°50'27.28\"E, 572 m a.s.l., 20–60 cm, 8 m², 95%",
+          "notes": "Table 2 (Relevés of Nitelletum gracilis in Slovakia), relevé 3; focal species Nitella gracilis cover = 5."
+        },
+        {
+          "scientificName": "Nitella gracilis",
+          "verbatimLocality": "Turčianska kotlina Basin, Sklené Village, north of the village, Rovná hora (Sk)",
+          "verbatimCoordinates": "48°48'31.38\"N, 18°50'4.42\"E",
+          "decimalLatitude": 48.808717,
+          "decimalLongitude": 18.834561,
+          "verbatimQuote": "4. Sk, 48°48'31.38\"N, 18°50'4.42\"E, 559 m a.s.l., 20–30 cm, 5 m², 98%",
+          "notes": "Table 2 (Relevés of Nitelletum gracilis in Slovakia), relevé 4; focal species Nitella gracilis cover = 5."
+        }
+      ],
+      "excluded_coordinates": []
+    },
+    "05_marine_ecological_surveys_pmc13749067_2026": {
+      "included": [],
+      "excluded_coordinates": [
+        {
+          "verbatimCoordinates": "34.00° N, 119.40° W",
+          "reason": "historical",
+          "detail": "CAS-SU(ICH)-40091: lost 1942 museum specimen off Anacapa Island, California, USA, originally identified as Carcharhinus azureus; assessed by authors as unconfirmed."
+        },
+        {
+          "verbatimCoordinates": "28.97° N, 113.48° W",
+          "reason": "no_focal_taxon",
+          "detail": "TCWC-Ichthyology-15531.01: Bahía de Los Angeles, Gulf of California, Mexico; preserved claspers only, reliable species identification as Carcharhinus leucas impossible."
+        }
+      ]
+    },
+    "06_negative_controls_pmc13569836_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13578247_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13847360_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    },
+    "06_negative_controls_pmc13885559_2026": {
+      "included": [],
+      "excluded_coordinates": []
+    }
+  }
+}
