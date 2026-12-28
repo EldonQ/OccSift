@@ -9,14 +9,6 @@ from occsift.evaluation import benchmark
 from occsift.schemas import OccurrenceRecord
 
 
-class _FakePipeline:
-    def __init__(self, records: list[OccurrenceRecord]) -> None:
-        self.records = records
-
-    def extract_batch(self, inputs: list[Path]):
-        return self.records, SimpleNamespace(model="fake", elapsed_s=0.1, total_tokens=0, failed_files=[])
-
-
 def _record(source_file: Path, locality: str) -> OccurrenceRecord:
     return OccurrenceRecord(
         record_id=locality,
@@ -69,7 +61,11 @@ def test_corpus_benchmark_keeps_same_species_separate_per_paper(tmp_path: Path, 
         writer.writeheader()
         writer.writerows(papers)
 
-    monkeypatch.setattr(benchmark, "_pipeline_for_spec", lambda spec, template: _FakePipeline(records))
+    monkeypatch.setattr(
+        benchmark,
+        "_execute_spec_point_agent",
+        lambda spec, template, inputs: (records, "fake", 0.1, 0, []),
+    )
     out_dir = tmp_path / "results"
     rows = benchmark.run_corpus_benchmark(
         corpus,

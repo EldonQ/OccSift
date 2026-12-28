@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 
 from occsift.config import LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
-from occsift.pipeline.extractor import _strip_json_fences
 from occsift.llm.clients import (
     AnthropicClient,
     MockLLMClient,
     OpenAICompatibleClient,
+    _strip_json_fences,
     create_llm_client,
 )
 
@@ -41,6 +41,7 @@ def test_yaml_round_trip(tmp_path: Path) -> None:
     cfg.llm.model = "qwen2.5:14b"
     cfg.llm.reasoning_effort = "low"
     cfg.geocoding.enabled = True
+    cfg.mineru.bypass_proxy = True
     cfg.qc.min_grounding_score = 0.8
 
     yaml_path = tmp_path / "occsift.yaml"
@@ -51,6 +52,7 @@ def test_yaml_round_trip(tmp_path: Path) -> None:
     assert loaded.llm.model == "qwen2.5:14b"
     assert loaded.llm.reasoning_effort == "low"
     assert loaded.geocoding.enabled is True
+    assert loaded.mineru.bypass_proxy is True
     assert loaded.qc.min_grounding_score == 0.8
 
 

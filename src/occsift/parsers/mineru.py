@@ -10,6 +10,7 @@ import re
 import time
 import zipfile
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Optional
 
@@ -78,7 +79,7 @@ class MinerUClient:
     def _get_client(self) -> httpx.Client:
         if self._external_client is not None:
             return self._external_client
-        return httpx.Client(timeout=self.config.timeout_s)
+        return httpx.Client(timeout=self.config.timeout_s, trust_env=not self.config.bypass_proxy)
 
     def _auth_headers(self, token: str) -> dict[str, str]:
         return {
@@ -201,8 +202,17 @@ class MinerUClient:
             blocks=blocks,
         )
 
-    def parse_pdf(self, pdf_path: str | Path, doc_id: Optional[str] = None) -> ParsedDocument:
+    def parse_pdf(
+        self,
+        pdf_path: str | Path,
+        doc_id: Optional[str] = None,
+        on_event: Optional[Callable[[dict[str, object]], None]] = None,
+    ) -> ParsedDocument:
         """Parse a local PDF via MinerU API v4 (with SHA-256 disk cache)."""
+        def _emit(event: dict[str, object]) -> None:
+            if on_event is not None:
+                on_event(event)
+
         path = Path(pdf_path)
         if not path.is_file():
             raise FileNotFoundError(f"PDF not found: {path}")
@@ -213,6 +223,7 @@ class MinerUClient:
 
         cached_cl, cached_md = self._find_cached_artifacts(cache_dir)
         if cached_cl is not None or cached_md is not None:
+            _emit({"stage": "mineru_cache_hit", "file": path.name})
             return self._build_document_from_artifacts(path, resolved_doc_id, cached_cl, cached_md)
 
         token = self.config.resolve_api_token()
@@ -238,6 +249,7 @@ class MinerUClient:
                 if re.fullmatch(r"[\w-]+", saved):
                     batch_id = saved
             if not batch_id:
+                _emit({"stage": "mineru_upload", "file": path.name, "model_version": self.config.model_version})
                 # Step 1: Request pre-signed batch upload URL
                 batch_req = {
                     "enable_formula": self.config.enable_formula,
@@ -271,7 +283,10 @@ class MinerUClient:
             # Step 3: Poll batch results until done or failed
             deadline = time.monotonic() + self.config.timeout_s
             full_zip_url: Optional[str] = None
+            poll_attempt = 0
+            last_state: Optional[str] = None
             while time.monotonic() <= deadline:
+                poll_attempt += 1
                 poll_resp = client.get(
                     f"{api_base}/extract-results/batch/{batch_id}",
                     headers=headers,
@@ -294,6 +309,17 @@ class MinerUClient:
                 )
                 if target:
                     state = target.get("state")
+                    if state != last_state or poll_attempt % 3 == 0:
+                        _emit(
+                            {
+                                "stage": "mineru_poll",
+                                "file": path.name,
+                                "batch_id": batch_id,
+                                "state": state or "pending",
+                                "attempt": poll_attempt,
+                            }
+                        )
+                        last_state = state
                     if state == "done":
                         full_zip_url = target.get("full_zip_url")
                         break
@@ -308,6 +334,7 @@ class MinerUClient:
                 raise TimeoutError(f"MinerU timed out after {self.config.timeout_s}s for {path.name}")
 
             # Step 4: Download and extract result ZIP into SHA-256 cache directory
+            _emit({"stage": "mineru_download", "file": path.name})
             cache_dir.mkdir(parents=True, exist_ok=True)
             resume.write_text(str(batch_id), encoding="utf-8")
             zip_resp = client.get(full_zip_url)

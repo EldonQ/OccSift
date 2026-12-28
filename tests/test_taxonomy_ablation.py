@@ -1,16 +1,19 @@
-"""Tests for GBIF Backbone taxonomy resolution and YAML-driven ablation benchmarking."""
+"""Tests for GBIF Backbone taxonomy resolution and YAML-driven PointAgent benchmarking."""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import httpx
 from typer.testing import CliRunner
 
-from occsift.evaluation.benchmark import load_benchmark_matrix
 from occsift.cli import app
-from occsift.config import LLMConfig, OccSiftConfig, TaxonomyConfig
-from occsift.pipeline.runner import ExtractionPipeline
+from occsift.config import OccSiftConfig, TaxonomyConfig
+from occsift.evaluation import benchmark
+from occsift.evaluation.benchmark import load_benchmark_matrix
+from occsift.parsers.tabular import extract_tabular_file
+from occsift.postprocess.qc import run_qc
 from occsift.postprocess.taxonomy import GBIFTaxonomyResolver, normalize_taxon_query
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
@@ -63,11 +66,11 @@ def test_gbif_taxonomy_resolver_and_cache(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    pipeline = ExtractionPipeline(
-        config=OccSiftConfig(llm=LLMConfig(provider="mock")),
-        taxonomy_resolver=resolver,
-    )
-    recs = pipeline.extract_file(csv_path)
+    cfg = OccSiftConfig()
+    recs = extract_tabular_file(csv_path, config=cfg)
+    resolver.enrich_records(recs)
+    recs = run_qc(recs, chunk_map={r.chunk_id: (r.verbatim_quote or "") for r in recs}, config=cfg.qc)
+
     assert len(recs) == 3
     assert recs[0].accepted_scientific_name == "Branchiura sowerbyi"
     assert recs[0].gbif_usage_key == 2308245
@@ -82,6 +85,10 @@ def test_gbif_taxonomy_resolver_and_cache(tmp_path: Path) -> None:
     assert recs[2].qc_status == "warning"
     assert len(calls) == 3
 
+    # Pure-Chinese names skip GBIF HTTP lookups entirely
+    assert resolver.resolve("黄腹角雉") is None
+    assert len(calls) == 3
+
     # Re-run using disk cache: zero additional HTTP calls
     resolver_cached = GBIFTaxonomyResolver(
         TaxonomyConfig(enabled=True, cache_path=str(tmp_path / "taxon_cache.json")),
@@ -92,25 +99,30 @@ def test_gbif_taxonomy_resolver_and_cache(tmp_path: Path) -> None:
     assert len(calls) == 3
 
 
-def test_ablation_matrix_yaml_and_cli(tmp_path: Path) -> None:
+def test_ablation_matrix_yaml_and_cli(tmp_path: Path, monkeypatch) -> None:
     matrix_yaml = tmp_path / "ablation.yaml"
     matrix_yaml.write_text(
         "runs:\n"
-        "  - name: mock_whole\n"
+        "  - name: pa_mock_a\n"
         "    provider: mock\n"
-        "    strategy: whole_document\n"
         "    resolve_taxonomy: false\n"
-        "  - name: mock_chunked\n"
+        "  - name: pa_mock_b\n"
         "    provider: mock\n"
-        "    strategy: chunked\n"
         "    resolve_taxonomy: false\n",
         encoding="utf-8",
     )
 
     specs = load_benchmark_matrix(matrix_yaml)
-    assert [s.name for s in specs] == ["mock_whole", "mock_chunked"]
-    assert specs[0].strategy == "whole_document"
-    assert specs[1].strategy == "chunked"
+    assert [s.name for s in specs] == ["pa_mock_a", "pa_mock_b"]
+    assert all(s.engine == "point_agent" for s in specs)
+
+    class _Scripted:
+        last_usage = {"prompt_tokens": 50, "completion_tokens": 10, "total_tokens": 60}
+
+        def complete_json(self, system: str, user: str) -> str:
+            return json.dumps({"d": [[1, "link", ["Ginkgo biloba"], "Xitianmu Mountain"]]})
+
+    monkeypatch.setattr(benchmark, "create_llm_client", lambda cfg: _Scripted())
 
     out_dir = tmp_path / "bench_out"
     runner = CliRunner()
@@ -131,5 +143,5 @@ def test_ablation_matrix_yaml_and_cli(tmp_path: Path) -> None:
     assert (out_dir / "benchmark_summary.csv").is_file()
     assert (out_dir / "benchmark_summary.md").is_file()
     assert (out_dir / "benchmark_results.json").is_file()
-    assert "mock_whole" in res.stdout
-    assert "mock_chunked" in res.stdout
+    assert "pa_mock_a" in res.stdout
+    assert "pa_mock_b" in res.stdout

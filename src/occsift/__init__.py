@@ -12,31 +12,29 @@ from occsift.evaluation import (
     run_benchmark,
 )
 from occsift.geo.geocoder import LocalGazetteerGeocoder
-from occsift.parsers import MinerUClient, extract_tabular_file, parse_document, parse_raw_text
-from occsift.pipeline import ExtractionPipeline, discover_input_files
+from occsift.parsers import (
+    MinerUClient,
+    discover_input_files,
+    extract_tabular_file,
+    parse_document,
+    parse_raw_text,
+)
 from occsift.postprocess import (
     GBIFTaxonomyResolver,
+    consolidate_records,
     export_darwin_core_csv,
     export_geojson,
     export_json,
 )
 from occsift.schemas import (
-    BatchRunSummary,
-    BundleExtractionResult,
-    BundleFile,
-    BundleManifest,
     DocumentBlock,
-    DocumentCoverageReport,
     EvaluationReport,
-    EvidenceEdge,
-    EvidenceGraph,
-    EvidenceNode,
     EvidenceSpan,
     OccurrenceRecord,
     ParsedDocument,
+    RecordMergeReport,
     TableCell,
     TableRow,
-    TextChunk,
 )
 
 __version__ = "0.2.0"
@@ -54,17 +52,9 @@ __all__ = [
     "parse_document",
     "parse_raw_text",
     "extract_tabular_file",
-    "ExtractionPipeline",
     "discover_input_files",
-    "BatchRunSummary",
-    "BundleFile",
-    "BundleExtractionResult",
-    "BundleManifest",
+    "consolidate_records",
     "DocumentBlock",
-    "DocumentCoverageReport",
-    "EvidenceEdge",
-    "EvidenceGraph",
-    "EvidenceNode",
     "EvidenceSpan",
     "BenchmarkRunSpec",
     "BenchmarkRow",
@@ -73,9 +63,9 @@ __all__ = [
     "format_benchmark_markdown",
     "OccurrenceRecord",
     "ParsedDocument",
+    "RecordMergeReport",
     "TableCell",
     "TableRow",
-    "TextChunk",
     "EvaluationReport",
     "export_darwin_core_csv",
     "export_geojson",

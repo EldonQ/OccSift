@@ -26,8 +26,9 @@ from occsift.evaluation.metrics import (
 )
 from occsift.postprocess.export import export_darwin_core_csv, export_geojson, export_json
 from occsift.llm.clients import create_llm_client
+from occsift.parsers.document import discover_input_files
 from occsift.parsers.mineru import MinerUClient
-from occsift.pipeline.runner import ExtractionPipeline, discover_input_files
+from occsift.parsers.tabular import TABULAR_SUFFIXES, extract_tabular_file
 from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
 
 app = typer.Typer(
@@ -43,10 +44,9 @@ def _build_config(
     model: Optional[str],
     base_url: Optional[str],
     api_key: Optional[str],
-    geocode: Optional[bool],
     mineru: Optional[bool] = None,
     mineru_model: Optional[str] = None,
-    strategy: Optional[str] = None,
+    mineru_bypass_proxy: Optional[bool] = None,
     resolve_taxonomy: Optional[bool] = None,
 ) -> OccSiftConfig:
     cfg = OccSiftConfig.from_yaml(config_path) if config_path else OccSiftConfig()
@@ -58,14 +58,12 @@ def _build_config(
         cfg.llm.base_url = base_url
     if api_key:
         cfg.llm.api_key = api_key
-    if geocode is not None:
-        cfg.geocoding.enabled = geocode
     if mineru is not None:
         cfg.mineru.enabled = mineru
     if mineru_model:
         cfg.mineru.model_version = mineru_model  # type: ignore[assignment]
-    if strategy:
-        cfg.chunking.strategy = strategy  # type: ignore[assignment]
+    if mineru_bypass_proxy is not None:
+        cfg.mineru.bypass_proxy = mineru_bypass_proxy
     if resolve_taxonomy is not None:
         cfg.taxonomy.enabled = resolve_taxonomy
     return cfg
@@ -108,10 +106,11 @@ def doctor(
     base_url: Optional[str] = typer.Option(None, "--base-url", help="Override endpoint base URL."),
     api_key: Optional[str] = typer.Option(None, "--api-key", help="Override API key."),
     check_mineru: bool = typer.Option(False, "--check-mineru", help="Also verify MinerU API token and connectivity."),
+    mineru_bypass_proxy: bool = typer.Option(False, "--mineru-bypass-proxy", help="Skip system proxy when checking MinerU connectivity."),
 ) -> None:
     """Test LLM (and optional MinerU) endpoint connectivity and credential resolution."""
     try:
-        cfg = _build_config(config, provider, model, base_url, api_key, None)
+        cfg = _build_config(config, provider, model, base_url, api_key, mineru_bypass_proxy=mineru_bypass_proxy if mineru_bypass_proxy else None)
         client = create_llm_client(cfg.llm)
         ok, msg = client.test_connection()
     except Exception as exc:
@@ -143,6 +142,7 @@ def points(
     base_url: Optional[str] = typer.Option(None, "--base-url", help="Endpoint base URL override."),
     scan_only: bool = typer.Option(False, "--scan-only", help="Skip the LLM. Parsing is local unless --mineru is set."),
     mineru: bool = typer.Option(False, "--mineru", help="Use MinerU cloud OCR and tables. Uploads the PDF on cache miss."),
+    mineru_bypass_proxy: bool = typer.Option(False, "--mineru-bypass-proxy", help="Skip system HTTP(S) proxy when contacting MinerU API and CDN."),
     max_calls: int = typer.Option(4, "--max-calls", min=1, help="Maximum requests per document."),
     max_tokens: int = typer.Option(512, "--max-tokens", min=64, help="Maximum output tokens per request."),
     max_retries: int = typer.Option(0, "--max-retries", min=0, help="HTTP retry limit per request."),
@@ -152,7 +152,7 @@ def points(
     no_read: bool = typer.Option(False, "--no-read", help="Disable extra evidence reads for comparison."),
     refresh: bool = typer.Option(False, "--refresh", help="Rerun even when an identical result exists."),
 ) -> None:
-    """Resolve printed coordinates to species using any configured cloud or local LLM."""
+    """Resolve printed coordinates in literature with PointAgent, or parse survey spreadsheets deterministically."""
     from occsift.parsers.document import parse_document
     from occsift.agents.point_agent import run_point_agent
 
@@ -169,16 +169,17 @@ def points(
         model,
         base_url,
         None,
-        None,
         mineru=mineru if mineru else None,
+        mineru_bypass_proxy=mineru_bypass_proxy if mineru_bypass_proxy else None,
         resolve_taxonomy=resolve_taxonomy,
     )
     cfg.llm.max_tokens = max_tokens
     cfg.llm.max_retries = max_retries
     use_mineru = bool(cfg.mineru.enabled)
+    has_lit_files = any(src.suffix.lower() not in TABULAR_SUFFIXES for src in files)
 
     client = None
-    if not scan_only:
+    if not scan_only and has_lit_files:
         try:
             client = create_llm_client(cfg.llm)
         except ValueError as exc:
@@ -188,6 +189,20 @@ def points(
     failed = 0
     for source in files:
         dest = out_dir / source.stem
+        outputs = [dest / f"occurrences{ext}" for ext in (".json", "_dwc.csv", ".geojson")]
+        if source.suffix.lower() in TABULAR_SUFFIXES:
+            records = extract_tabular_file(source, config=cfg)
+            if resolver is not None and records:
+                resolver.enrich_records(records)
+            dest.mkdir(parents=True, exist_ok=True)
+            export_json(records, outputs[0])
+            export_darwin_core_csv(records, outputs[1])
+            export_geojson(records, outputs[2])
+            n_geo = sum(
+                1 for r in records if r.decimal_latitude is not None and r.decimal_longitude is not None
+            )
+            typer.echo(f"Tabular records={len(records)} georeferenced={n_geo} tokens=0 {outputs[0]}")
+            continue
         if use_mineru:
             if source.suffix.lower() != ".pdf":
                 if len(files) == 1:
@@ -262,133 +277,6 @@ def points(
             typer.echo(f"Stopped after {report['error']}. Inspect the ledger for unprocessed points.")
             failed += 1
     if failed:
-        raise typer.Exit(code=1)
-
-
-@app.command("extract")
-def extract(
-    inputs: list[Path] = typer.Argument(..., help="Files or directories (PDF/TXT/MD/XLSX/XLS/CSV) to process."),
-    config: Optional[Path] = typer.Option(None, "--config", "-c", help="Path to YAML config."),
-    provider: Optional[str] = typer.Option(None, "--provider", "-p", help="LLM provider preset."),
-    model: Optional[str] = typer.Option(None, "--model", "-m", help="Model name override."),
-    base_url: Optional[str] = typer.Option(None, "--base-url", help="Endpoint base URL override."),
-    api_key: Optional[str] = typer.Option(None, "--api-key", help="API key override."),
-    geocode: Optional[bool] = typer.Option(None, "--geocode/--no-geocode", help="Enable geocoding fallback."),
-    mineru: Optional[bool] = typer.Option(None, "--mineru/--no-mineru", help="Use MinerU API v4 for PDF OCR/layout parsing."),
-    mineru_model: Optional[str] = typer.Option(None, "--mineru-model", help="MinerU model_version: vlm or pipeline."),
-    strategy: Optional[str] = typer.Option(None, "--strategy", help="Chunking strategy: auto, whole_document, or chunked."),
-    resolve_taxonomy: Optional[bool] = typer.Option(None, "--resolve-taxonomy/--no-resolve-taxonomy", help="Resolve names against GBIF Backbone."),
-    resume: bool = typer.Option(False, "--resume/--no-resume", help="Reuse per-file checkpoints under <out-dir>/.checkpoints."),
-    out_dir: Path = typer.Option(Path("./output"), "--out-dir", "-o", help="Output directory."),
-) -> None:
-    """Extract species occurrences from documents/directories/spreadsheets and export DwC CSV, GeoJSON, and JSON."""
-    cfg = _build_config(
-        config,
-        provider,
-        model,
-        base_url,
-        api_key,
-        geocode,
-        mineru=mineru,
-        mineru_model=mineru_model,
-        strategy=strategy,
-        resolve_taxonomy=resolve_taxonomy,
-    )
-    pipeline = ExtractionPipeline(config=cfg)
-
-    records, summary = pipeline.extract_batch(
-        list(inputs),
-        checkpoint_dir=out_dir / ".checkpoints",
-        resume=resume,
-    )
-    out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = export_darwin_core_csv(records, out_dir / "occurrences_dwc.csv")
-    geojson_path = export_geojson(records, out_dir / "occurrences.geojson")
-    json_path = export_json(records, out_dir / "occurrences.json")
-    meta_path = out_dir / "run_metadata.json"
-    meta_path.write_text(json.dumps(summary.model_dump(mode="json"), ensure_ascii=False, indent=2), encoding="utf-8")
-
-    n_pass = sum(1 for r in records if r.qc_status == "pass")
-    n_warn = sum(1 for r in records if r.qc_status == "warning")
-    n_fail = sum(1 for r in records if r.qc_status == "fail")
-
-    typer.echo(
-        f"[OK] Processed {summary.succeeded_files}/{summary.total_files} files "
-        f"(cached={summary.cached_files}, failed={len(summary.failed_files)}) in {summary.elapsed_s:.2f}s."
-    )
-    typer.echo(
-        f"     Extracted {summary.total_records} occurrence records ({summary.georeferenced_records} georeferenced); "
-        f"tokens={summary.total_tokens}"
-    )
-    typer.echo(f"     QC summary: pass={n_pass}, warning={n_warn}, fail={n_fail}")
-    typer.echo(f"     DwC CSV : {csv_path}")
-    typer.echo(f"     GeoJSON : {geojson_path}")
-    typer.echo(f"     JSON    : {json_path}")
-    typer.echo(f"     Metadata: {meta_path}")
-    if summary.failed_files:
-        for err in summary.failed_files:
-            typer.echo(f"[WARN] Failed {err.source_file}: {err.error}")
-    for err in summary.partial_files:
-        typer.echo(f"[WARN] Partial {err.source_file}: {err.error}")
-    if summary.failed_files:
-        raise typer.Exit(code=1)
-
-
-@app.command("extract-bundle")
-def extract_bundle(
-    main_file: Path = typer.Argument(..., help="Main document; local supplements are discovered by filename."),
-    config: Optional[Path] = typer.Option(None, "--config", "-c", help="Path to YAML config."),
-    provider: Optional[str] = typer.Option(None, "--provider", "-p", help="LLM provider preset."),
-    model: Optional[str] = typer.Option(None, "--model", "-m", help="Model name override."),
-    base_url: Optional[str] = typer.Option(None, "--base-url", help="Endpoint base URL override."),
-    resume: bool = typer.Option(False, "--resume/--no-resume", help="Reuse per-file checkpoints."),
-    out_dir: Path = typer.Option(Path("./output_bundle"), "--out-dir", "-o", help="Output directory."),
-) -> None:
-    """Extract a main paper and its conservatively matched local supplements."""
-    cfg = _build_config(config, provider, model, base_url, None, None)
-    pipeline = ExtractionPipeline(config=cfg)
-    result = pipeline.extract_bundle_with_details(
-        main_file,
-        checkpoint_dir=out_dir / ".checkpoints",
-        resume=resume,
-    )
-    records = result.records
-    summary = result.summary
-    manifest = result.manifest
-    out_dir.mkdir(parents=True, exist_ok=True)
-    export_darwin_core_csv(records, out_dir / "occurrences_dwc.csv")
-    export_geojson(records, out_dir / "occurrences.geojson")
-    export_json(records, out_dir / "occurrences.json")
-    (out_dir / "bundle_manifest.json").write_text(
-        json.dumps(manifest.model_dump(mode="json"), ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    (out_dir / "bundle_graph.json").write_text(
-        result.evidence_graph.model_dump_json(indent=2),
-        encoding="utf-8",
-    )
-    (out_dir / "coverage_reports.json").write_text(
-        json.dumps(
-            {path: report.model_dump(mode="json") for path, report in result.coverage_reports.items()},
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    (out_dir / "run_metadata.json").write_text(
-        json.dumps(summary.model_dump(mode="json"), ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    typer.echo(
-        f"[OK] Processed {summary.succeeded_files}/{summary.total_files} bundle files; "
-        f"extracted {summary.total_records} records; tokens={summary.total_tokens}"
-    )
-    typer.echo(f"     Manifest: {out_dir / 'bundle_manifest.json'}")
-    for error in summary.failed_files:
-        typer.echo(f"[WARN] Failed {error.source_file}: {error.error}")
-    for error in summary.partial_files:
-        typer.echo(f"[WARN] Partial {error.source_file}: {error.error}")
-    if summary.failed_files:
         raise typer.Exit(code=1)
 
 

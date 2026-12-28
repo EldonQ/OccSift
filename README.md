@@ -66,7 +66,7 @@ occsift points paper.pdf --resolve-taxonomy -o output/points
 occsift points paper.pdf --provider openai --model gpt-4o-mini -o output/points
 
 # 4. Extract from ecological survey spreadsheets (deterministic, 0 LLM tokens)
-occsift extract survey_data.xlsx -o output/tabular
+occsift points survey_data.xlsx -o output/tabular
 
 # 5. Launch the Streamlit HITL extraction & review workbench
 occsift ui
@@ -128,12 +128,11 @@ OccSift/
 │   ├── schemas.py          # Pydantic data models
 │   ├── agents/             # Flagship coordinate-anchored PointAgent
 │   ├── parsers/            # PDF, JATS XML, DOCX, MD/TXT, MinerU & spreadsheets
-│   ├── geo/                # Deterministic coordinate parser & geocoder
+│   ├── geo/                # Deterministic coordinate parser & offline CSV gazetteer
 │   ├── llm/                # Multi-provider cloud & local LLM adapters
-│   ├── postprocess/        # GBIF Backbone resolution, QC & DwC/GeoJSON export
+│   ├── postprocess/        # GBIF Backbone resolution, merging, QC & DwC/GeoJSON export
 │   ├── evaluation/         # Metrics & multi-config benchmarking
-│   ├── pipeline/           # Standard chunked pipeline & provenance graph
-│   └── ui/                 # Optional Streamlit HITL review workbench
+│   └── ui/                 # Optional Streamlit PointAgent & HITL review workbench
 ├── configs/                # Configuration & multi-model matrix templates
 ├── docs/                   # Architecture, configuration & benchmark docs
 ├── benchmarks/

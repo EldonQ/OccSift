@@ -14,6 +14,22 @@ from occsift.config import LLMConfig
 from occsift.llm.base import BaseLLMClient
 
 
+def strip_json_fences(raw: str) -> str:
+    """Remove thinking blocks and markdown code fences, trimming to outermost JSON object."""
+    cleaned = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL | re.IGNORECASE).strip()
+    fence_match = re.search(r"```(?:json)?\s*\n?(.*?)\n?```", cleaned, re.DOTALL | re.IGNORECASE)
+    if fence_match:
+        cleaned = fence_match.group(1).strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
+    return cleaned
+
+
+_strip_json_fences = strip_json_fences
+
+
 def _post_with_retry(
     client: httpx.Client,
     url: str,

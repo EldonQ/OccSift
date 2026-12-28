@@ -26,23 +26,14 @@ mineru:
   language: "en"
   poll_interval_s: 3.0
   timeout_s: 300.0
+  bypass_proxy: false              # true = skip system proxy (useful for MinerU CDN TLS errors)
   cache_dir: ".cache/mineru"
 
-chunking:
-  strategy: "auto"                 # auto | whole_document | chunked
-  whole_doc_max_chars: 24000
-  inherit_context: true
-  max_chars: 3500
-  overlap_chars: 400
-
 geocoding:
-  enabled: false                   # true = geocode locality-only records lacking printed coordinates
-  provider: "nominatim"            # nominatim | amap | auto | gazetteer
+  enabled: false                   # true = offline local CSV gazetteer lookup (no external map APIs)
+  provider: "gazetteer"
   cache_path: ".cache/geocache.json"
   gazetteer_path: null
-  amap_api_key: null               # or set AMAP_API_KEY in .env
-  user_agent: "occsift/0.2"
-  timeout_s: 15.0
 
 taxonomy:
   enabled: false                   # true = resolve scientific names against GBIF Backbone API

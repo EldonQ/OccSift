@@ -230,10 +230,15 @@ _LABELED_DD_PAIR = (
     r"(?:(?:verbatim|decimal)\s*)?lat(?:itude)?\s*[:=]\s*[+\-−]?\d{1,2}\.\d+"
     r"\s*[,，;；/]?\s*(?:(?:verbatim|decimal)\s*)?(?:lon(?:g(?:itude)?)?|lng)\s*[:=]\s*[+\-−]?\d{1,3}\.\d+"
 )
+_ZH_LABELED_PAIR = (
+    rf"(?P<zda>纬度|经度)\s*[:：]?\s*(?P<zx>{_ANGLE})\s*[,，、;；/]?\s*"
+    rf"(?P<zdb>纬度|经度)\s*[:：]?\s*(?P<zy>{_ANGLE})"
+)
 _PRINTED_PAIR = re.compile(
     rf"(?<![\d.+\-−])(?:"
     rf"(?P<a>{_HEMI_ANGLE})\s*(?P<ad>[NSEW]){_SEPARATOR}(?P<b>{_HEMI_ANGLE})\s*(?P<bd>[NSEW])(?![A-Za-z])"
     rf"|(?P<da>{_DIR})\s*(?P<x>{_HEMI_ANGLE}){_SEPARATOR}(?P<db>{_DIR})\s*(?P<y>{_HEMI_ANGLE})(?![\d.])"
+    rf"|{_ZH_LABELED_PAIR}(?![\dNSEW°º])"
     rf"|(?P<ldd>{_LABELED_DD_PAIR})(?![\dNSEW°º])"
     rf"|(?P<dd>{_SIGNED_DD_PAIR}|{_UNSIGNED_DD_PAIR})(?![\dNSEW°º])"
     r")",
@@ -247,7 +252,12 @@ def iter_coordinate_pairs(text: str) -> Iterator[tuple[int, int, ParsedCoordinat
     normalized = text.translate(_UNICODE_MINUS_TRANS)
     for match in _PRINTED_PAIR.finditer(normalized):
         raw = text[match.start() : match.end()]
-        if match["ldd"]:
+        if match["zda"]:
+            if match["zda"] == match["zdb"]:
+                continue
+            zx, zy = match["zx"], match["zy"]
+            canonical = f"{zy}, {zx}" if match["zda"] == "经度" else f"{zx}, {zy}"
+        elif match["ldd"]:
             canonical = match.group().replace("，", ",").replace("、", ",").replace("；", ";")
             canonical = re.sub(
                 r"(?:(?:verbatim|decimal)\s*)?(?:lon(?:g(?:itude)?)?|lng|lat(?:itude)?)\s*[:=]\s*",

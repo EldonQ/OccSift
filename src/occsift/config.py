@@ -251,36 +251,15 @@ class LLMConfig(BaseModel):
         return None
 
 
-class ChunkingConfig(BaseModel):
-    """Document chunking settings supporting adaptive whole-document and fallback chunked modes."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    strategy: Literal["auto", "whole_document", "chunked"] = "auto"
-    whole_doc_max_chars: int = Field(default=24000, ge=1000)
-    inherit_context: bool = True
-    max_chars: int = Field(default=3500, ge=300)
-    overlap_chars: int = Field(default=400, ge=0)
-
-
 class GeocodingConfig(BaseModel):
-    """Optional locality-to-coordinate geocoding settings."""
+    """Optional offline local CSV gazetteer lookup settings (no external map APIs)."""
 
     model_config = ConfigDict(extra="forbid")
 
     enabled: bool = False
-    provider: Literal["nominatim", "amap", "auto", "gazetteer"] = "nominatim"
+    provider: Literal["gazetteer"] = "gazetteer"
     cache_path: str = ".occsift_geocache.json"
     gazetteer_path: Optional[str] = None
-    amap_api_key: Optional[str] = None
-    user_agent: str = "occsift/0.1"
-    timeout_s: float = Field(default=15.0, gt=0.0)
-
-    def resolve_amap_key(self, dotenv_path: str | Path = ".env") -> Optional[str]:
-        if self.amap_api_key:
-            return self.amap_api_key
-        load_dotenv_file(dotenv_path)
-        return os.environ.get("AMAP_API_KEY")
 
 
 class MinerUConfig(BaseModel):
@@ -298,6 +277,7 @@ class MinerUConfig(BaseModel):
     language: str = "ch"
     poll_interval_s: float = Field(default=3.0, gt=0.0)
     timeout_s: float = Field(default=300.0, gt=0.0)
+    bypass_proxy: bool = False
     cache_dir: str = ".occsift_mineru_cache"
 
     def resolve_api_token(self, dotenv_path: str | Path = ".env") -> Optional[str]:
@@ -338,7 +318,6 @@ class OccSiftConfig(BaseModel):
 
     llm: LLMConfig = Field(default_factory=LLMConfig)
     mineru: MinerUConfig = Field(default_factory=MinerUConfig)
-    chunking: ChunkingConfig = Field(default_factory=ChunkingConfig)
     geocoding: GeocodingConfig = Field(default_factory=GeocodingConfig)
     taxonomy: TaxonomyConfig = Field(default_factory=TaxonomyConfig)
     qc: QCConfig = Field(default_factory=QCConfig)

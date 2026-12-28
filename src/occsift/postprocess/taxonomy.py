@@ -68,7 +68,7 @@ class GBIFTaxonomyResolver:
     def resolve(self, scientific_name: str) -> Optional[TaxonMatchResult]:
         """Resolve a single scientific name; returns None if network fails."""
         query = normalize_taxon_query(scientific_name)
-        if not query:
+        if not query or not re.search(r"[A-Za-z]", query):
             return None
 
         cache_key = query.lower()

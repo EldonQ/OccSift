@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from occsift.agents.document_audit import audit_document
-from occsift.pipeline.extractor import _strip_json_fences
+from occsift.llm.clients import _strip_json_fences
 from occsift.geo.coords import ParsedCoordinate, iter_coordinate_pairs, parse_coordinate_pair
 from occsift.parsers.document import _NON_EPITHET_WORDS, _NON_TAXA_GENERA, detect_species_heading
 from occsift.llm.base import BaseLLMClient
@@ -27,6 +27,7 @@ CRITICAL: Your JSON response MUST have exactly one top-level key "d". Never outp
 {"d":[[1,"link",["Genus species"],"short exact locality"],[2,"skip","historical"],[3,"review"]]}
 Rules:
 - Copy canonical scientific names WITHOUT author/year (binomial, trinomial, Genus (Subgenus) species, var./subsp., or Genus sp.) and short exact locality verbatim from that ID's excerpts (keep original OCR spelling; do not prepend unseen country names or fix OCR typos; use "" if unclear). Never output coordinates.
+- Always prefer Latin scientific names when present (even if a Chinese common name also appears alongside the Latin name). If a focal species in a Chinese excerpt has NO Latin scientific name anywhere in its excerpts/headings, copy its exact Chinese species name verbatim (e.g. "黄腹角雉", "蓝丽蟌", "萼花臂尾轮虫") instead of dropping it or returning "review".
 - If the paper studies one focal species (e.g. named in a Title: excerpt) and @ is a sampling site, survey station, or colony of that focal organism (even if local prose uses a common name or omits the Latin name), LINK that focal species rather than skipping as "background".
 - NEVER copy a species-group/complex name from Title: (e.g. "three new species in the X y complex") when the paper treats multiple species — use a read tool or "review" instead.
 - If an excerpt or table abbreviates the genus (e.g. L. luzhouensis, T. citlaltepetl), output the full Genus species if the genus is visible in the excerpts/title, or copy G. species verbatim.
@@ -47,6 +48,13 @@ _ABBREV_NAME = re.compile(
 _FULL_NAME_PARTS = re.compile(
     r"^([A-Z][a-z-]+)(?:\s*\([A-Z][a-z-]+\))?\s+(.+)$"
 )
+_CJK_NAME = re.compile(r"^[\u4e00-\u9fff]{2,16}$")
+_CJK_TOKEN = re.compile(r"[\u4e00-\u9fff]{2,16}")
+_NON_CJK_TAXA = {
+    "自然保护区", "国家公园", "保护区", "研究区", "调查区",
+    "采样点", "采样站", "样地", "标本", "正模", "副模",
+    "新种", "中国", "物种", "群落", "水库", "湖泊",
+}
 _TAX_STATUS_TAIL = re.compile(
     r"(?:,\s*|\s+)(?:sp|comb|stat|var|subsp|ssp)\.\s*(?:nov|resurr|rev)\.?$",
     re.IGNORECASE,
@@ -484,6 +492,12 @@ def _link(
             matched = [(len(p), source_of_loose(p)) for p in parts]
             if all(src is not None for _, src in matched):
                 return doc.blocks[max(matched, key=lambda pair_item: pair_item[0])[1][0]]
+        if re.search(r"[\u4e00-\u9fff]", value):
+            compact_cjk = re.sub(r"\s+", "", _compact(value))
+            if len(compact_cjk) >= 2:
+                for bi, text in point.excerpts:
+                    if compact_cjk in re.sub(r"\s+", "", _compact(text)):
+                        return doc.blocks[bi]
         # OCR-tolerant token-overlap fallback (requires >=2 tokens, >=50% exact, >=80% fuzzy)
         val_tokens = [
             t for t in re.findall(r"[a-z0-9]+", _fold_accents(_compact(value)).lower()) if len(t) >= 2
@@ -527,16 +541,29 @@ def _link(
 
     for n, name in enumerate(dict.fromkeys(cleaned_names), 1):
         resolved_name = name
+        vernacular: Optional[str] = None
+        is_cjk_only = False
         taxon_block_idx: Optional[int] = None
         context_block_idx: Optional[int] = None
         span_text = name
 
-        if _NAME.fullmatch(name):
-            direct = source_of_loose(name)
+        # Support combined CJK + Latin strings (e.g. "黄腹角雉 Tragopan caboti" or "黄腹角雉（Tragopan caboti）")
+        lookup_name = name
+        if _CJK_TOKEN.search(name):
+            embedded_latin = _NAME.search(name)
+            if embedded_latin is not None:
+                lookup_name = _canonical_name(embedded_latin.group(0))
+                resolved_name = lookup_name
+                cjk_only_text = _CJK_TOKEN.search(name.replace(embedded_latin.group(0), " "))
+                if cjk_only_text is not None and cjk_only_text.group(0) not in _NON_CJK_TAXA:
+                    vernacular = cjk_only_text.group(0)
+
+        if _NAME.fullmatch(lookup_name):
+            direct = source_of_loose(lookup_name)
             if direct is not None:
                 taxon_block_idx = direct[0]
             else:
-                parts = _FULL_NAME_PARTS.match(name)
+                parts = _FULL_NAME_PARTS.match(lookup_name)
                 if parts:
                     genus, rest = parts.group(1), parts.group(2)
                     rest_pat = re.sub(r"\\ ", r"\\s+", re.escape(rest))
@@ -550,31 +577,46 @@ def _link(
                         context_block_idx = genus_block[genus]
                         span_text = f"{genus[0]}. {rest}"
             if taxon_block_idx is None:
-                return [], f"taxon_ungrounded:{name}"
-        elif _ABBREV_NAME.fullmatch(name):
-            am = _ABBREV_NAME.fullmatch(name)
+                return [], f"taxon_ungrounded:{lookup_name}"
+        elif _ABBREV_NAME.fullmatch(lookup_name):
+            am = _ABBREV_NAME.fullmatch(lookup_name)
             assert am is not None
             initial, rest = am.group(1), am.group(2)
-            hit = source_of_loose(name)
+            hit = source_of_loose(lookup_name)
             if hit is None:
                 rest_pat = re.sub(r"\\ ", r"\\s+", re.escape(rest))
                 hit = _find_in_excerpts(rf"{re.escape(initial)}\.\s*{rest_pat}", fold=False)
             if hit is None:
-                return [], f"taxon_ungrounded:{name}"
+                return [], f"taxon_ungrounded:{lookup_name}"
             matches = full_by_abbrev.get((initial, rest.lower()), [])
             if len(matches) == 1:
                 resolved_name, context_block_idx = matches[0]
                 taxon_block_idx = hit[0]
-                span_text = name
+                span_text = lookup_name
             else:
                 g_matches = genera_by_initial.get(initial, [])
                 if len(g_matches) == 1:
                     genus, context_block_idx = g_matches[0]
                     resolved_name = f"{genus} {rest}"
                     taxon_block_idx = hit[0]
-                    span_text = name
+                    span_text = lookup_name
                 else:
-                    return [], f"abbrev_ambiguous:{name}"
+                    return [], f"abbrev_ambiguous:{lookup_name}"
+        elif _CJK_NAME.fullmatch(lookup_name) and lookup_name not in _NON_CJK_TAXA:
+            hit = source_of_loose(lookup_name)
+            if hit is not None:
+                taxon_block_idx = hit[0]
+            else:
+                for bi, text in point.excerpts:
+                    if lookup_name in re.sub(r"\s+", "", _compact(text)):
+                        taxon_block_idx = bi
+                        break
+            if taxon_block_idx is None:
+                return [], f"taxon_ungrounded:{lookup_name}"
+            resolved_name = lookup_name
+            vernacular = lookup_name
+            is_cjk_only = True
+            span_text = lookup_name
         else:
             return [], f"invalid_taxon_format:{name}"
 
@@ -585,6 +627,9 @@ def _link(
         if site_source:
             spans.append(span("locality", site_source, site))
         ids = list(dict.fromkeys(s.block_id for s in spans))
+        qc_flags = ["agent_attribution_unverified"]
+        if is_cjk_only:
+            qc_flags.append("chinese_vernacular_only")
         records.append(
             OccurrenceRecord(
                 record_id=f"{doc.doc_id}_p{point.number}_{n}",
@@ -598,6 +643,7 @@ def _link(
                 page_end=block.page_end,
                 section_header=block.section_header,
                 scientific_name=resolved_name,
+                vernacular_name=vernacular,
                 verbatim_locality=site or None,
                 verbatim_coordinates=pair.raw_text,
                 decimal_latitude=pair.latitude,
@@ -607,7 +653,7 @@ def _link(
                 verbatim_quote=point.log["quote"],
                 occurrence_role_basis="Point agent linked source spans. Attribution requires review.",
                 qc_status="warning",
-                qc_flags=["agent_attribution_unverified"],
+                qc_flags=qc_flags,
             )
         )
     return records, ""

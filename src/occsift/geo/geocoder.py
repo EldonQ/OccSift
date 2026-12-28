@@ -1,25 +1,21 @@
-"""Pluggable locality-to-coordinate geocoders with local JSON caching."""
+"""Offline local CSV gazetteer lookup with disk JSON caching (no external map APIs)."""
 
 from __future__ import annotations
 
 import csv
 import json
 import re
-import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-import httpx
-
 from occsift.config import GeocodingConfig
-from occsift.geo.coords import haversine_km
 
 
 @dataclass(frozen=True)
 class GeocodeResult:
-    """Geocoded point with estimated spatial uncertainty radius."""
+    """Matched gazetteer point with estimated spatial uncertainty radius."""
 
     latitude: float
     longitude: float
@@ -68,14 +64,14 @@ class GeoCache:
 
 
 class BaseGeocoder(ABC):
-    """Abstract geocoder with cache lookup."""
+    """Abstract offline locality lookup with cache support."""
 
     def __init__(self, cache: Optional[GeoCache] = None) -> None:
         self.cache = cache
 
     @abstractmethod
     def _query_remote(self, query: str) -> Optional[GeocodeResult]:
-        """Execute network lookup for a single locality query."""
+        """Look up a single normalized locality query."""
 
     def geocode(self, query: str) -> Optional[GeocodeResult]:
         normalized = re.sub(r"\s+", " ", query.strip())
@@ -90,123 +86,6 @@ class BaseGeocoder(ABC):
         if res is not None and self.cache is not None:
             self.cache.put(cache_key, res)
         return res
-
-
-class NominatimGeocoder(BaseGeocoder):
-    """OpenStreetMap Nominatim geocoder (1 req/s rate limit respected)."""
-
-    def __init__(
-        self,
-        user_agent: str = "occsift/0.1",
-        timeout_s: float = 15.0,
-        cache: Optional[GeoCache] = None,
-    ) -> None:
-        super().__init__(cache=cache)
-        self.user_agent = user_agent
-        self.timeout_s = timeout_s
-        self._last_call = 0.0
-
-    def _query_remote(self, query: str) -> Optional[GeocodeResult]:
-        elapsed = time.monotonic() - self._last_call
-        if elapsed < 1.05:
-            time.sleep(1.05 - elapsed)
-        self._last_call = time.monotonic()
-
-        try:
-            with httpx.Client(timeout=self.timeout_s) as client:
-                resp = client.get(
-                    "https://nominatim.openstreetmap.org/search",
-                    params={"q": query, "format": "jsonv2", "limit": 1},
-                    headers={"User-Agent": self.user_agent},
-                )
-                resp.raise_for_status()
-                items = resp.json()
-        except Exception:
-            return None
-
-        if not items:
-            return None
-        top = items[0]
-        lat = float(top["lat"])
-        lon = float(top["lon"])
-        uncertainty_m: Optional[float] = None
-        bbox = top.get("boundingbox")
-        if isinstance(bbox, list) and len(bbox) == 4:
-            s_lat, n_lat, w_lon, e_lon = [float(x) for x in bbox]
-            diag_km = haversine_km(s_lat, w_lon, n_lat, e_lon)
-            uncertainty_m = round((diag_km * 1000.0) / 2.0, 1)
-
-        return GeocodeResult(
-            latitude=round(lat, 6),
-            longitude=round(lon, 6),
-            uncertainty_m=uncertainty_m,
-            provider="nominatim",
-            matched_name=str(top.get("display_name", query)),
-        )
-
-
-class AmapGeocoder(BaseGeocoder):
-    """Amap (Gaode) geocoder for Chinese locality descriptions."""
-
-    def __init__(
-        self,
-        api_key: str,
-        timeout_s: float = 15.0,
-        cache: Optional[GeoCache] = None,
-    ) -> None:
-        super().__init__(cache=cache)
-        self.api_key = api_key
-        self.timeout_s = timeout_s
-
-    def _query_remote(self, query: str) -> Optional[GeocodeResult]:
-        try:
-            with httpx.Client(timeout=self.timeout_s) as client:
-                resp = client.get(
-                    "https://restapi.amap.com/v3/geocode/geo",
-                    params={"address": query, "key": self.api_key},
-                )
-                resp.raise_for_status()
-                data = resp.json()
-        except Exception:
-            return None
-
-        if data.get("status") != "1" or not data.get("geocodes"):
-            return None
-        top = data["geocodes"][0]
-        loc = top.get("location", "")
-        if "," not in loc:
-            return None
-        lon_str, lat_str = loc.split(",", 1)
-        return GeocodeResult(
-            latitude=round(float(lat_str), 6),
-            longitude=round(float(lon_str), 6),
-            uncertainty_m=5000.0,
-            provider="amap",
-            matched_name=str(top.get("formatted_address", query)),
-        )
-
-
-class AutoRoutingGeocoder(BaseGeocoder):
-    """Routes CJK locality strings to Amap (if key present) and falls back to Nominatim."""
-
-    _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
-
-    def __init__(
-        self,
-        nominatim: NominatimGeocoder,
-        amap: Optional[AmapGeocoder] = None,
-        cache: Optional[GeoCache] = None,
-    ) -> None:
-        super().__init__(cache=cache)
-        self.nominatim = nominatim
-        self.amap = amap
-
-    def _query_remote(self, query: str) -> Optional[GeocodeResult]:
-        if self.amap is not None and self._CJK_RE.search(query):
-            res = self.amap.geocode(query)
-            if res is not None:
-                return res
-        return self.nominatim.geocode(query)
 
 
 class LocalGazetteerGeocoder(BaseGeocoder):
@@ -272,25 +151,10 @@ class LocalGazetteerGeocoder(BaseGeocoder):
 
 
 def create_geocoder(config: GeocodingConfig) -> Optional[BaseGeocoder]:
-    """Instantiate configured geocoder or return None if geocoding is disabled."""
+    """Instantiate the offline local CSV gazetteer lookup, or return None if disabled."""
     if not config.enabled:
         return None
     cache = GeoCache(config.cache_path)
-    if config.provider == "gazetteer":
-        if not config.gazetteer_path:
-            raise ValueError("Gazetteer provider selected but `geocoding.gazetteer_path` is missing.")
-        return LocalGazetteerGeocoder(gazetteer_path=config.gazetteer_path, cache=cache)
-    amap_key = config.resolve_amap_key()
-    nominatim = NominatimGeocoder(
-        user_agent=config.user_agent,
-        timeout_s=config.timeout_s,
-        cache=cache,
-    )
-    if config.provider == "amap":
-        if not amap_key:
-            raise ValueError("Amap geocoder selected but `amap_api_key` / AMAP_API_KEY is missing.")
-        return AmapGeocoder(api_key=amap_key, timeout_s=config.timeout_s, cache=cache)
-    if config.provider == "auto":
-        amap = AmapGeocoder(api_key=amap_key, timeout_s=config.timeout_s, cache=cache) if amap_key else None
-        return AutoRoutingGeocoder(nominatim=nominatim, amap=amap, cache=cache)
-    return nominatim
+    if not config.gazetteer_path:
+        raise ValueError("Offline gazetteer enabled but `geocoding.gazetteer_path` is missing.")
+    return LocalGazetteerGeocoder(gazetteer_path=config.gazetteer_path, cache=cache)

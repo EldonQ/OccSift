@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Standardized the entire codebase, CLI, benchmarks, and Streamlit UI on **`PointAgent`** + deterministic tabular ingestion:
+  - Fixed Streamlit runtime bugs (`ParsedDocument.tables` -> table block count, stale `Provider Preset` switching, `build_approved_review_records` with `page=None`, multi-file metadata, auto-populated Tab 2 review queue, Tab 3 `points_ledger.json` export, `2×2` full-width export buttons).
+  - Added MinerU progress `on_event` callbacks and explicit opt-in `mineru.bypass_proxy` (`--mineru-bypass-proxy` / UI checkbox) to skip system HTTP(S) proxies when needed.
+  - Added pure-Chinese species name grounding (`chinese_vernacular_only` QC flag, preferring Latin names when present and skipping GBIF lookups on non-Latin names) and Chinese labeled coordinates (`纬度：...，经度：...` / `经度...，纬度...`), plus CJK whitespace-tolerant locality grounding.
+  - Removed all external map/geocoding API services (`AmapGeocoder`, `NominatimGeocoder`, `AutoRoutingGeocoder`, `AMAP_API_KEY`); kept offline `LocalGazetteerGeocoder` and local `st.map` point visualization.
+  - Removed legacy chunked Standard Pipeline (`src/occsift/pipeline/`, `src/occsift/llm/prompts.py`, `occsift extract`, `occsift extract-bundle`, `ChunkingConfig`, legacy schema classes, and 9 legacy pipeline-only tests); relocated shared helpers (`strip_json_fences`, `consolidate_records`, `discover_input_files`) and unified `occsift points` for both literature and spreadsheets.
+
 - Removed all user-facing offline demo modes and built-in sample text buttons from the Streamlit UI, CLI provider listing, config templates, and docs; defaulted online extraction across CLI, UI, and `LLMConfig` to `air-outer` (`step-canvas-internal`) with `PointAgent`.
 
 - Reorganized the repository to open-source scientific Python conventions:

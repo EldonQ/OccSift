@@ -12,7 +12,13 @@ runner = CliRunner()
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
 
-def test_cli_providers_and_init_config(tmp_path: Path) -> None:
+def test_cli_providers_init_and_no_legacy_commands(tmp_path: Path) -> None:
+    res_help = runner.invoke(app, ["--help"])
+    assert res_help.exit_code == 0
+    assert "points" in res_help.stdout
+    assert "extract-bundle" not in res_help.stdout
+    assert "  extract " not in res_help.stdout
+
     res = runner.invoke(app, ["providers"])
     assert res.exit_code == 0
     assert "air-outer" in res.stdout
@@ -26,35 +32,46 @@ def test_cli_providers_and_init_config(tmp_path: Path) -> None:
     assert cfg_path.is_file()
 
 
-def test_cli_doctor_extract_and_evaluate(tmp_path: Path) -> None:
+def test_cli_doctor_points_tabular_and_evaluate(tmp_path: Path) -> None:
     res_doc = runner.invoke(app, ["doctor", "--provider", "mock"])
     assert res_doc.exit_code == 0
     assert "[OK]" in res_doc.stdout
 
-    out_dir = tmp_path / "out"
-    res_ext = runner.invoke(
+    scan_dir = tmp_path / "scan"
+    res_scan = runner.invoke(
         app,
-        [
-            "extract",
-            str(EXAMPLES_DIR / "sample_paper_en.txt"),
-            "--provider",
-            "mock",
-            "--out-dir",
-            str(out_dir),
-        ],
+        ["points", str(EXAMPLES_DIR / "sample_paper_en.txt"), "--scan-only", "-o", str(scan_dir)],
     )
-    assert res_ext.exit_code == 0
-    assert (out_dir / "occurrences_dwc.csv").is_file()
-    assert (out_dir / "occurrences.geojson").is_file()
-    assert (out_dir / "occurrences.json").is_file()
+    assert res_scan.exit_code == 0
+    assert (scan_dir / "sample_paper_en" / "scan.json").is_file()
 
+    csv_in = tmp_path / "survey.csv"
+    csv_in.write_text(
+        "scientificName,decimalLatitude,decimalLongitude,locality\n"
+        "Ginkgo biloba,30.336667,119.427778,Xitianmu Mountain\n",
+        encoding="utf-8",
+    )
+    tab_out = tmp_path / "tabular_out"
+    res_tab = runner.invoke(app, ["points", str(csv_in), "-o", str(tab_out)])
+    assert res_tab.exit_code == 0
+    assert "Tabular records=1" in res_tab.stdout
+    assert (tab_out / "survey" / "occurrences_dwc.csv").is_file()
+    assert (tab_out / "survey" / "occurrences.geojson").is_file()
+    assert (tab_out / "survey" / "occurrences.json").is_file()
+
+    gt_csv = tmp_path / "gt.csv"
+    gt_csv.write_text(
+        "scientificName,decimalLatitude,decimalLongitude\n"
+        "Ginkgo biloba,30.336667,119.427778\n",
+        encoding="utf-8",
+    )
     report_md = tmp_path / "report.md"
     res_eval = runner.invoke(
         app,
         [
             "evaluate",
-            str(out_dir / "occurrences.json"),
-            str(EXAMPLES_DIR / "sample_ground_truth.csv"),
+            str(tab_out / "survey" / "occurrences.json"),
+            str(gt_csv),
             "--out",
             str(report_md),
         ],

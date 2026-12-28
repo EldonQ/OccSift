@@ -1,4 +1,4 @@
-"""Tests for PDF/TXT/MD ingestion and section-aware chunking."""
+"""Tests for PDF/TXT/MD/JATS document ingestion and structure parsing."""
 
 from __future__ import annotations
 
@@ -8,12 +8,15 @@ from types import SimpleNamespace
 
 import pymupdf
 
-from occsift.pipeline.chunking import chunk_document
-from occsift.config import ChunkingConfig
-from occsift.parsers.document import _link_table_captions, _recover_text_tables, heading_level, parse_document, parse_raw_text
-from occsift.schemas import DocumentBlock, ParsedDocument, PageContent
-from occsift.llm.prompts import build_user_prompt
+from occsift.parsers.document import (
+    _link_table_captions,
+    _recover_text_tables,
+    heading_level,
+    parse_document,
+    parse_raw_text,
+)
 from occsift.parsers.table_xml import expanded_rows
+from occsift.schemas import DocumentBlock, PageContent, ParsedDocument
 
 
 def test_figure_panel_labels_are_not_headings() -> None:
@@ -115,7 +118,7 @@ def test_parse_jats_preserves_treatment_blocks_and_heading_ancestry(tmp_path: Pa
     assert any("Ginkgo biloba" in next(block.text for block in doc.blocks if block.block_id == context_id) for context_id in occurrence.context_block_ids)
 
 
-def test_parse_txt_and_chunk_headers(tmp_path: Path) -> None:
+def test_parse_txt_and_headers(tmp_path: Path) -> None:
     sample = (
         "# Biodiversity Survey\n\n"
         "## 1. Taxonomic Records\n\n"
@@ -129,10 +132,7 @@ def test_parse_txt_and_chunk_headers(tmp_path: Path) -> None:
     doc = parse_document(txt_file)
     assert doc.title == "Biodiversity Survey"
     assert len(doc.pages) == 1
-
-    chunks = chunk_document(doc, ChunkingConfig(strategy="chunked", max_chars=300, overlap_chars=50))
-    assert len(chunks) >= 1
-    assert any("Taxonomic Records" in c.section_header or "Plant Records" in c.section_header for c in chunks)
+    assert any("Taxonomic Records" in b.section_header or "Plant Records" in b.section_header for b in doc.blocks)
 
 
 def test_parse_real_pdf_and_page_spans(tmp_path: Path) -> None:
@@ -151,62 +151,11 @@ def test_parse_real_pdf_and_page_spans(tmp_path: Path) -> None:
     assert "Panthera pardus" in doc.pages[0].text
     assert "Ginkgo biloba" in doc.pages[1].text
 
-    chunks = chunk_document(doc, ChunkingConfig(max_chars=500, overlap_chars=0))
-    assert chunks[0].page_start == 1
-    assert chunks[-1].page_end == 2
-
 
 def test_parse_raw_text() -> None:
     doc = parse_raw_text("First Heading\n\nSome species occurrence text.")
     assert doc.title == "First Heading"
     assert len(doc.pages) == 1
-
-
-def test_oversized_block_is_not_reused_as_overlap() -> None:
-    doc = parse_raw_text("A" * 600 + "\n\n" + "B" * 400 + "\n\n" + "C" * 400)
-    chunks = chunk_document(doc, ChunkingConfig(strategy="chunked", max_chars=500, overlap_chars=50))
-    assert len(chunks) == 3
-    assert chunks[0].text.startswith("A")
-    assert chunks[1].text.startswith("B")
-    assert chunks[2].text.startswith("C")
-
-
-def test_chunking_inherits_document_and_species_context() -> None:
-    doc = parse_raw_text(
-        "# Survey\n\n"
-        "## Study Area\n\n"
-        "Site A is located at 30.000N, 120.000E.\n\n"
-        "## Results\n\n"
-        "Ginkgo biloba\n\n"
-        "Ginkgo biloba was recorded at Site A during the survey.\n\n"
-        "Additional occurrence notes for the same site."
-    )
-    chunks = chunk_document(doc, ChunkingConfig(strategy="chunked", max_chars=300, overlap_chars=0))
-    assert chunks
-    assert any("Site A is located" in chunk.context_header for chunk in chunks)
-    assert any("Species Context: Ginkgo biloba" in chunk.context_header for chunk in chunks)
-    assert "Context Header:" in build_user_prompt(chunks[0])
-
-    without_context = chunk_document(
-        doc,
-        ChunkingConfig(strategy="chunked", max_chars=300, overlap_chars=0, inherit_context=False),
-    )
-    assert all(not chunk.context_header for chunk in without_context)
-
-
-def test_species_heading_is_context_not_prompt_only() -> None:
-    doc = parse_raw_text(
-        "## Results\n\n"
-        "Ginkgo biloba\n\n"
-        "Collected at Site A (30.0N, 120.0E)."
-    )
-    heading = next(block for block in doc.blocks if block.block_type == "heading" and "Ginkgo biloba" in block.text)
-    body = next(block for block in doc.blocks if block.block_type == "text")
-    assert heading.block_id in body.context_block_ids
-    chunk = chunk_document(doc, ChunkingConfig(strategy="chunked", max_chars=300, overlap_chars=0))[0]
-    assert heading.block_id in chunk.context_block_ids
-    assert "Ginkgo biloba" not in chunk.text
-    assert "Species Context: Ginkgo biloba" in chunk.context_header
 
 
 def test_species_heading_accepts_authorship_and_url() -> None:
@@ -274,5 +223,3 @@ def test_parse_jats_preserves_sections_and_tables(tmp_path: Path) -> None:
     assert doc.title == "JATS Survey"
     assert "## Results" in doc.pages[0].text
     assert "| Panthera pardus | Gutianshan |" in doc.pages[0].text
-    chunks = chunk_document(doc, ChunkingConfig(strategy="chunked", max_chars=300, overlap_chars=0))
-    assert any("Panthera pardus" in chunk.text for chunk in chunks)

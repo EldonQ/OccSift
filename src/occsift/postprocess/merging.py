@@ -56,7 +56,7 @@ def _merge_into(canonical: OccurrenceRecord, record: OccurrenceRecord) -> None:
     )
     canonical.source_block_ids = list(dict.fromkeys(canonical.source_block_ids + record.source_block_ids))
     canonical.cell_ids = list(dict.fromkeys(canonical.cell_ids + record.cell_ids))
-    spans = { _span_key(span): span for span in canonical.evidence_spans + record.evidence_spans }
+    spans = {_span_key(span): span for span in canonical.evidence_spans + record.evidence_spans}
     canonical.evidence_spans = list(spans.values())
     for field in (
         "vernacular_name",

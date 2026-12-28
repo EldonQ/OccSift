@@ -152,3 +152,44 @@ def test_point_agent_emits_stage_events() -> None:
     assert rep["calls"] == 1
     stages = [e["stage"] for e in events]
     assert stages == ["scan", "llm_start", "llm_done", "complete"]
+
+
+def test_chinese_locality_with_pdf_spaces_grounding() -> None:
+    doc = document("在 重庆 金佛山 自然保护区（29°05′N、107°10′E）采集到 Tragopan caboti 标本。")
+    decision = [[1, "link", ["Tragopan caboti"], "重庆金佛山自然保护区"]]
+    recs, rep = run_point_agent(doc, Scripted(decision))
+    assert len(recs) == 1
+    assert recs[0].verbatim_locality == "重庆金佛山自然保护区"
+    assert rep["points"][0]["status"] == "linked"
+
+
+def test_pure_chinese_species_grounding_and_rejection() -> None:
+    doc = document("在重庆金佛山自然保护区（29°05′N、107°10′E）记录到黄 腹 角 雉与蓝丽蟌。")
+    decision = [[1, "link", ["黄腹角雉", "蓝丽蟌"], "重庆金佛山自然保护区"]]
+    recs, rep = run_point_agent(doc, Scripted(decision))
+    assert len(recs) == 2
+    assert [r.scientific_name for r in recs] == ["黄腹角雉", "蓝丽蟌"]
+    assert [r.vernacular_name for r in recs] == ["黄腹角雉", "蓝丽蟌"]
+    assert all("chinese_vernacular_only" in r.qc_flags for r in recs)
+    assert rep["points"][0]["status"] == "linked"
+
+    # Reject ungrounded Chinese species and generic non-taxon nouns
+    bad_recs, bad_rep = run_point_agent(doc, Scripted([[1, "link", ["大熊猫"], ""]]))
+    assert not bad_recs
+    assert bad_rep["points"][0]["reason"] == "unsupported_evidence"
+    assert "taxon_ungrounded:大熊猫" in bad_rep["points"][0]["rejected_candidate"]["detail"]
+
+    noun_recs, noun_rep = run_point_agent(doc, Scripted([[1, "link", ["自然保护区"], ""]]))
+    assert not noun_recs
+    assert noun_rep["points"][0]["reason"] == "unsupported_evidence"
+    assert "invalid_taxon_format:自然保护区" in noun_rep["points"][0]["rejected_candidate"]["detail"]
+
+
+def test_combined_chinese_and_latin_taxon_splits_vernacular() -> None:
+    doc = document("在重庆金佛山自然保护区（29°05′N、107°10′E）采集到黄腹角雉 Tragopan caboti 标本。")
+    recs, rep = run_point_agent(doc, Scripted([[1, "link", ["黄腹角雉 Tragopan caboti"], "重庆金佛山自然保护区"]]))
+    assert len(recs) == 1
+    assert recs[0].scientific_name == "Tragopan caboti"
+    assert recs[0].vernacular_name == "黄腹角雉"
+    assert "chinese_vernacular_only" not in recs[0].qc_flags
+    assert rep["points"][0]["status"] == "linked"

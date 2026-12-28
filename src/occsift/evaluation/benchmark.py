@@ -15,13 +15,12 @@ from typing import Literal, Optional
 import yaml
 from pydantic import BaseModel, ConfigDict
 
+from occsift.agents.point_agent import SYSTEM, run_point_agent
 from occsift.config import OccSiftConfig
 from occsift.evaluation.metrics import evaluate_extractions
-from occsift.parsers.document import parse_document
 from occsift.llm.clients import create_llm_client
-from occsift.llm.prompts import SYSTEM_PROMPT
-from occsift.pipeline.runner import ExtractionPipeline, discover_input_files
-from occsift.agents.point_agent import run_point_agent
+from occsift.parsers.document import discover_input_files, parse_document
+from occsift.parsers.tabular import TABULAR_SUFFIXES, extract_tabular_file
 from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
 
 
@@ -34,11 +33,10 @@ class BenchmarkRunSpec(BaseModel):
     provider: str
     model: Optional[str] = None
     base_url: Optional[str] = None
-    engine: Literal["pipeline", "point_agent"] = "pipeline"
+    engine: Literal["point_agent"] = "point_agent"
     max_calls: int = 8
     mineru_enabled: bool = False
     mineru_model: str = "vlm"
-    strategy: Literal["auto", "whole_document", "chunked"] = "auto"
     resolve_taxonomy: bool = False
     timeout_s: Optional[float] = None
     max_retries: Optional[int] = None
@@ -93,7 +91,6 @@ def _config_for_spec(spec: BenchmarkRunSpec, template: OccSiftConfig) -> OccSift
         cfg.llm.base_url = spec.base_url
     cfg.mineru.enabled = spec.mineru_enabled
     cfg.mineru.model_version = spec.mineru_model  # type: ignore[assignment]
-    cfg.chunking.strategy = spec.strategy
     cfg.taxonomy.enabled = spec.resolve_taxonomy
     if spec.timeout_s is not None:
         cfg.llm.timeout_s = spec.timeout_s
@@ -102,10 +99,6 @@ def _config_for_spec(spec: BenchmarkRunSpec, template: OccSiftConfig) -> OccSift
     if spec.max_tokens is not None:
         cfg.llm.max_tokens = spec.max_tokens
     return cfg
-
-
-def _pipeline_for_spec(spec: BenchmarkRunSpec, template: OccSiftConfig) -> ExtractionPipeline:
-    return ExtractionPipeline(config=_config_for_spec(spec, template))
 
 
 def _execute_spec_point_agent(
@@ -126,6 +119,12 @@ def _execute_spec_point_agent(
     errors: list[str] = []
     for path in inputs:
         try:
+            if path.suffix.lower() in TABULAR_SUFFIXES:
+                recs = extract_tabular_file(path, config=cfg)
+                if resolver is not None and recs:
+                    resolver.enrich_records(recs)
+                records.extend(recs)
+                continue
             doc = parse_document(path, mineru_config=cfg.mineru if (cfg.mineru.enabled and path.suffix.lower() == ".pdf") else None)
             recs, report = run_point_agent(
                 doc,
@@ -152,26 +151,15 @@ def run_benchmark(
     distance_threshold_km: float = 50.0,
     out_dir: Optional[str | Path] = None,
 ) -> list[BenchmarkRow]:
-    """Run multiple LLM/parser/strategy configurations over the same inputs and evaluate against ground truth."""
+    """Run multiple LLM/parser configurations over the same inputs using PointAgent and evaluate against ground truth."""
     template = base_config or OccSiftConfig()
     rows: list[BenchmarkRow] = []
     resolved_inputs = discover_input_files(list(inputs))
 
     for spec in specs:
-        if spec.engine == "point_agent":
-            records, model_name, elapsed_s, total_tokens, file_errors = _execute_spec_point_agent(
-                spec, template, resolved_inputs
-            )
-        else:
-            pipeline = _pipeline_for_spec(spec, template)
-            records, summary = pipeline.extract_batch(resolved_inputs)
-            model_name = summary.model
-            elapsed_s = summary.elapsed_s
-            total_tokens = summary.total_tokens
-            file_errors = [
-                *[f"{error.source_file}: {error.error}" for error in summary.failed_files],
-                *[f"{error.source_file}: partial: {error.error}" for error in getattr(summary, "partial_files", [])],
-            ]
+        records, model_name, elapsed_s, total_tokens, file_errors = _execute_spec_point_agent(
+            spec, template, resolved_inputs
+        )
         report = evaluate_extractions(
             records,
             ground_truth_path=ground_truth_path,
@@ -183,7 +171,7 @@ def run_benchmark(
                 provider=spec.provider,
                 model=model_name,
                 mineru_enabled=spec.mineru_enabled,
-                strategy=f"point_agent" if spec.engine == "point_agent" else spec.strategy,
+                strategy="point_agent",
                 resolve_taxonomy=spec.resolve_taxonomy,
                 n_predicted=report.n_predicted,
                 n_ground_truth=report.n_ground_truth,
@@ -292,20 +280,9 @@ def run_corpus_benchmark(
                 input_paths[str(paper["paper_id"])] = jats_path
             else:
                 input_paths[str(paper["paper_id"])] = Path(paper["pdf"])
-        if spec.engine == "point_agent":
-            records, model_name, elapsed_s, total_tokens, file_errors = _execute_spec_point_agent(
-                spec, template, list(input_paths.values())
-            )
-        else:
-            pipeline = _pipeline_for_spec(spec, template)
-            records, summary = pipeline.extract_batch(list(input_paths.values()))
-            model_name = summary.model
-            elapsed_s = summary.elapsed_s
-            total_tokens = summary.total_tokens
-            file_errors = [
-                *[f"{error.source_file}: {error.error}" for error in summary.failed_files],
-                *[f"{error.source_file}: partial: {error.error}" for error in getattr(summary, "partial_files", [])],
-            ]
+        records, model_name, elapsed_s, total_tokens, file_errors = _execute_spec_point_agent(
+            spec, template, list(input_paths.values())
+        )
         prediction_outputs[spec.name] = records
         records_by_pdf: dict[Path, list] = defaultdict(list)
         for record in records:
@@ -381,7 +358,7 @@ def run_corpus_benchmark(
                 provider=spec.provider,
                 model=model_name,
                 mineru_enabled=spec.mineru_enabled,
-                strategy="point_agent" if spec.engine == "point_agent" else spec.strategy,
+                strategy="point_agent",
                 resolve_taxonomy=spec.resolve_taxonomy,
                 n_predicted=n_pred,
                 n_ground_truth=n_truth,
@@ -418,7 +395,7 @@ def run_corpus_benchmark(
             "created_at": datetime.now(timezone.utc).isoformat(),
             "corpus_dir": str(corpus.resolve()),
             "manifest_sha256": hashlib.sha256((corpus / "manifest.csv").read_bytes()).hexdigest(),
-            "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest(),
+            "prompt_sha256": hashlib.sha256(SYSTEM.encode("utf-8")).hexdigest(),
             "split": split,
             "paper_ids": paper_ids,
             "distance_threshold_km": distance_threshold_km,

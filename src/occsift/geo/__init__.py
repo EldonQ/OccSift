@@ -1,13 +1,11 @@
-"""Geospatial coordinate parsing and geocoding utilities."""
+"""Geospatial coordinate parsing and offline gazetteer lookup utilities."""
 
 from occsift.geo.coords import ParsedCoordinate, haversine_km, parse_coordinate_pair
 from occsift.geo.geocoder import (
-    AmapGeocoder,
     BaseGeocoder,
     GeoCache,
     GeocodeResult,
     LocalGazetteerGeocoder,
-    NominatimGeocoder,
     create_geocoder,
 )
 
@@ -19,7 +17,5 @@ __all__ = [
     "GeoCache",
     "BaseGeocoder",
     "LocalGazetteerGeocoder",
-    "NominatimGeocoder",
-    "AmapGeocoder",
     "create_geocoder",
 ]

@@ -12,12 +12,11 @@ from typing import Optional
 import pandas as pd
 
 from occsift.config import OccSiftConfig
-from occsift.pipeline.extractor import _strip_json_fences
 from occsift.geo.coords import parse_coordinate_pair
 from occsift.geo.geocoder import BaseGeocoder
 from occsift.llm.base import BaseLLMClient
-from occsift.llm.clients import MockLLMClient
-from occsift.pipeline.merging import consolidate_records
+from occsift.llm.clients import MockLLMClient, _strip_json_fences
+from occsift.postprocess.merging import consolidate_records
 from occsift.postprocess.qc import run_qc
 from occsift.schemas import CoordinateSource, EvidenceSpan, OccurrenceRecord
 from occsift.parsers.table_ids import cell_id, row_id

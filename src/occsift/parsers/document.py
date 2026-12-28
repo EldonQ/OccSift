@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from pathlib import Path
 from typing import Optional
 
@@ -14,9 +15,36 @@ from occsift.config import MinerUConfig
 from occsift.parsers.docx import docx_tables, docx_text
 from occsift.geo.coords import parse_coordinate_pair
 from occsift.parsers.mineru import MinerUClient
+from occsift.parsers.tabular import TABULAR_SUFFIXES
 from occsift.schemas import DocumentBlock, PageContent, ParsedDocument, TableCell, TableRow
 from occsift.parsers.table_ids import cell_id, column_id, pdf_table_ids, row_id
 from occsift.parsers.table_xml import expanded_rows
+
+SUPPORTED_SUFFIXES = {".pdf", ".txt", ".md", ".markdown", ".docx", ".xml", ".jats"} | TABULAR_SUFFIXES
+
+
+def discover_input_files(inputs: list[str | Path]) -> list[Path]:
+    """Expand directories recursively for supported suffixes and deduplicate file paths."""
+    found: list[Path] = []
+    seen: set[Path] = set()
+
+    for item in inputs:
+        path = Path(item)
+        if path.is_dir():
+            candidates = sorted(
+                p for p in path.rglob("*") if p.is_file() and p.suffix.lower() in SUPPORTED_SUFFIXES
+            )
+            for cand in candidates:
+                resolved = cand.resolve()
+                if resolved not in seen:
+                    seen.add(resolved)
+                    found.append(cand)
+        else:
+            resolved = path.resolve()
+            if resolved not in seen:
+                seen.add(resolved)
+                found.append(path)
+    return found
 
 _NON_TAXA_GENERA = {
     "Study", "Sampling", "Materials", "Material", "Methods", "Results", "Discussion",
@@ -653,6 +681,7 @@ def parse_document(
     mineru_config: Optional[MinerUConfig] = None,
     mineru_client: Optional[MinerUClient] = None,
     doc_id: Optional[str] = None,
+    on_event: Optional[Callable[[dict[str, object]], None]] = None,
 ) -> ParsedDocument:
     """Parse a PDF, TXT, Markdown, DOCX, or JATS file into page-anchored text."""
     file_path = Path(path)
@@ -664,9 +693,18 @@ def parse_document(
 
     if suffix == ".pdf":
         if mineru_client is not None:
-            return ensure_document_blocks(mineru_client.parse_pdf(file_path, doc_id=doc_id))
+            if on_event is not None:
+                parsed = mineru_client.parse_pdf(file_path, doc_id=doc_id, on_event=on_event)
+            else:
+                parsed = mineru_client.parse_pdf(file_path, doc_id=doc_id)
+            return ensure_document_blocks(parsed)
         if mineru_config is not None and mineru_config.enabled:
-            return ensure_document_blocks(MinerUClient(mineru_config).parse_pdf(file_path, doc_id=doc_id))
+            client = MinerUClient(mineru_config)
+            if on_event is not None:
+                parsed = client.parse_pdf(file_path, doc_id=doc_id, on_event=on_event)
+            else:
+                parsed = client.parse_pdf(file_path, doc_id=doc_id)
+            return ensure_document_blocks(parsed)
 
         pages: list[PageContent] = []
         table_blocks: list[DocumentBlock] = []

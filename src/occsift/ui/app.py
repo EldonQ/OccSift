@@ -12,13 +12,12 @@ import pandas as pd
 import streamlit as st
 
 from occsift.agents.point_agent import run_point_agent
-from occsift.config import GeocodingConfig, LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
+from occsift.config import LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
 from occsift.evaluation.metrics import evaluate_extractions, format_evaluation_markdown
 from occsift.llm.clients import create_llm_client
 from occsift.parsers.document import parse_document, parse_raw_text
 from occsift.parsers.mineru import MinerUClient
 from occsift.parsers.tabular import TABULAR_SUFFIXES, extract_tabular_file
-from occsift.pipeline.runner import ExtractionPipeline
 from occsift.postprocess.export import (
     DWC_COLUMNS,
     record_to_dwc_row,
@@ -105,12 +104,14 @@ def build_approved_review_records(
         loc = str(row.get("curated_locality") or "").strip() or None
         pid = row.get("point_id")
         page = row.get("page")
-        page_int = int(page) if page is not None and pd.notna(page) else None
+        page_int = max(1, int(page)) if page is not None and pd.notna(page) else 1
+        row_doc_id = str(row.get("doc_id") or doc_id)
+        row_source = str(row.get("source_file") or source_file)
         records.append(
             OccurrenceRecord(
-                record_id=f"{doc_id}_hitl_p{pid}",
-                doc_id=doc_id,
-                source_file=source_file,
+                record_id=f"{row_doc_id}_hitl_p{pid}",
+                doc_id=row_doc_id,
+                source_file=row_source,
                 block_id=str(row.get("block") or "") or None,
                 page_start=page_int,
                 page_end=page_int,
@@ -132,32 +133,26 @@ def build_approved_review_records(
     return records
 
 
-def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
-    st.sidebar.header("LLM & Pipeline Settings")
-    engine = st.sidebar.selectbox(
-        "Extraction Engine",
-        ["Point Agent (Coordinate-Anchored)", "Standard Pipeline"],
-        index=0,
-    )
+def _build_sidebar_config() -> tuple[OccSiftConfig, int, bool]:
+    st.sidebar.header("Agent & LLM Settings")
+    st.sidebar.caption("Engine: PointAgent (Coordinate-Anchored LLM Agent)")
     max_calls = int(st.sidebar.number_input("Agent Max Calls / Document", min_value=1, max_value=50, value=8))
-    auto_fallback_locality = st.sidebar.checkbox(
-        "Fallback to Standard Pipeline if 0 coords found",
-        value=True,
-        help=(
-            "For papers that report localities without printed lat/lon (common in Chinese taxonomy/survey papers), "
-            "automatically fall back to Standard Pipeline."
-        ),
-    )
 
     providers = [k for k, v in PROVIDER_PRESETS.items() if v.protocol != "mock"]
     default_idx = providers.index("air-outer") if "air-outer" in providers else 0
-    provider = st.sidebar.selectbox("Provider Preset", providers, index=default_idx)
+    provider = st.sidebar.selectbox("Provider Preset", providers, index=default_idx, key="cfg_provider")
     preset = PROVIDER_PRESETS[provider]
-    default_model = LLMConfig(provider=provider).resolve_model()
     env_key_present = bool(LLMConfig(provider=provider).resolve_api_key())
+    effort_options = ["", "low", "medium", "high", "xhigh", "max"]
 
-    model = st.sidebar.text_input("Model", value=default_model)
-    base_url = st.sidebar.text_input("Base URL", value=preset.base_url or "")
+    if st.session_state.get("_prev_provider") != provider:
+        st.session_state["cfg_model"] = LLMConfig(provider=provider).resolve_model()
+        st.session_state["cfg_base_url"] = preset.base_url or ""
+        st.session_state["cfg_reasoning_effort"] = "low" if provider == "air-outer" else ""
+        st.session_state["_prev_provider"] = provider
+
+    model = st.sidebar.text_input("Model", key="cfg_model")
+    base_url = st.sidebar.text_input("Base URL", key="cfg_base_url")
     api_key = st.sidebar.text_input(
         f"API Key ({preset.env_key or 'optional'})",
         value="",
@@ -170,17 +165,11 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
     elif preset.requires_api_key:
         st.sidebar.warning(f"No `{preset.env_key}` found in `.env`. Enter a key above to run extraction.")
     temperature = st.sidebar.slider("Temperature", 0.0, 1.0, 0.0, 0.05)
-    effort_options = ["", "low", "medium", "high", "xhigh", "max"]
-    default_effort_idx = 1 if provider == "air-outer" else 0
     reasoning_effort = st.sidebar.selectbox(
         "Reasoning Effort",
         effort_options,
-        index=default_effort_idx,
+        key="cfg_reasoning_effort",
     )
-
-    st.sidebar.divider()
-    chunk_strategy = st.sidebar.selectbox("Chunking Strategy", ["auto", "whole_document", "chunked"], index=0)
-    inherit_context = st.sidebar.checkbox("Inherit study-area/species context", value=True)
 
     st.sidebar.divider()
     mineru_env_present = bool(MinerUConfig().resolve_api_token())
@@ -190,6 +179,12 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
         help="Automatically switch to MinerU cloud OCR when a PDF has very little embedded text (e.g., scanned CNKI PDFs).",
     )
     mineru_enabled = st.sidebar.checkbox("Always use MinerU PDF OCR API", value=False)
+    mineru_bypass_proxy = st.sidebar.checkbox(
+        "MinerU Direct Connection (Bypass System Proxy)",
+        value=False,
+        key="cfg_mineru_bypass_proxy",
+        help="Skip system HTTP(S) proxy when contacting MinerU API and CDN (useful for SSL EOF errors).",
+    )
     mineru_model = st.sidebar.selectbox("MinerU Model Version", ["vlm", "pipeline"], index=0)
     mineru_token = st.sidebar.text_input(
         "MinerU Token (MINERU_API_KEY)",
@@ -200,10 +195,6 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
         st.sidebar.caption("Loaded `MINERU_API_KEY` from `.env`.")
 
     st.sidebar.divider()
-    geocode_enabled = st.sidebar.checkbox("Enable Geocoding Fallback", value=False)
-    geocode_provider = st.sidebar.selectbox("Geocoder", ["nominatim", "amap", "auto", "gazetteer"], index=0)
-    if GeocodingConfig().resolve_amap_key():
-        st.sidebar.caption("Loaded `AMAP_API_KEY` from `.env`.")
     resolve_taxonomy = st.sidebar.checkbox("Resolve Taxonomy (GBIF Backbone)", value=False)
 
     cfg = OccSiftConfig()
@@ -213,13 +204,10 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
     cfg.llm.api_key = api_key.strip() or None
     cfg.llm.temperature = float(temperature)
     cfg.llm.reasoning_effort = reasoning_effort or None
-    cfg.chunking.strategy = chunk_strategy  # type: ignore[assignment]
-    cfg.chunking.inherit_context = inherit_context
     cfg.mineru.enabled = mineru_enabled
+    cfg.mineru.bypass_proxy = mineru_bypass_proxy
     cfg.mineru.model_version = mineru_model  # type: ignore[assignment]
     cfg.mineru.api_token = mineru_token.strip() or None
-    cfg.geocoding.enabled = geocode_enabled
-    cfg.geocoding.provider = geocode_provider  # type: ignore[assignment]
     cfg.taxonomy.enabled = resolve_taxonomy
 
     if st.sidebar.button("Test LLM Connection"):
@@ -240,7 +228,7 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
         else:
             st.sidebar.error(m_msg)
 
-    return cfg, engine, max_calls, auto_mineru_ocr, auto_fallback_locality
+    return cfg, max_calls, auto_mineru_ocr
 
 
 def _format_event(event: dict[str, object]) -> str:
@@ -278,6 +266,17 @@ def _format_event(event: dict[str, object]) -> str:
             f"Chunk {event.get('chunk_index')}/{event.get('total_chunks')} finished in "
             f"{event.get('elapsed_s')}s (raw_records={event.get('raw_records')})"
         )
+    if stage == "mineru_cache_hit":
+        return f"MinerU cache hit for {event.get('file')}"
+    if stage == "mineru_upload":
+        return f"MinerU uploading {event.get('file')} (model={event.get('model_version')})..."
+    if stage == "mineru_poll":
+        return (
+            f"MinerU parsing {event.get('file')}: state={event.get('state')} "
+            f"(poll #{event.get('attempt')}, batch={event.get('batch_id')})"
+        )
+    if stage == "mineru_download":
+        return f"MinerU downloading OCR result archive for {event.get('file')}..."
     if stage == "error":
         return f"ERROR (call {event.get('call')}): {event.get('error')}"
     if stage == "complete":
@@ -294,13 +293,12 @@ def _format_event(event: dict[str, object]) -> str:
 
 def _run_extraction_ui(
     cfg: OccSiftConfig,
-    engine: str,
     max_calls: int,
     auto_mineru_ocr: bool,
-    auto_fallback_locality: bool,
     uploaded_files: list,
     pasted_text: str,
 ) -> None:
+    engine_label = "PointAgent (Coordinate-Anchored)"
     logs: list[str] = []
     summaries: list[dict[str, object]] = []
     extracted: list[OccurrenceRecord] = []
@@ -345,9 +343,14 @@ def _run_extraction_ui(
         def handle_event(event: dict[str, object]) -> None:
             if event.get("stage") in ("llm_start", "llm_repair", "chunk_start"):
                 reset_stream()
+                stream_box.caption(f"Waiting for response from {cfg.llm.resolve_model()}...")
             elif event.get("stage") in ("llm_done", "chunk_done"):
                 flush_stream()
             log(_format_event(event))
+
+        def _is_mineru_tls_error(exc: Exception) -> bool:
+            msg = f"{type(exc).__name__}: {exc}".lower()
+            return "connecterror" in msg or "ssl" in msg or "eof occurred" in msg
 
         resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled else None
         item_idx = 0
@@ -362,7 +365,7 @@ def _run_extraction_ui(
             pages = len(doc.pages)
             total_chars = sum(len(p.text.strip()) for p in doc.pages)
             chars_per_page = total_chars / max(1, pages)
-            n_tables = len(doc.tables)
+            n_tables = sum(1 for b in doc.blocks if b.block_type == "table")
             log(f"Parsed {pages} page(s), {total_chars:,} chars ({chars_per_page:.0f} chars/page), {n_tables} table(s)")
 
             if (
@@ -381,18 +384,23 @@ def _run_extraction_ui(
                     )
                     try:
                         ocr_cfg = cfg.mineru.model_copy(update={"enabled": True, "api_token": ocr_token})
-                        doc = parse_document(file_path, mineru_config=ocr_cfg)
+                        doc = parse_document(file_path, mineru_config=ocr_cfg, on_event=handle_event)
                         used_ocr = True
                         pages = len(doc.pages)
                         total_chars = sum(len(p.text.strip()) for p in doc.pages)
                         chars_per_page = total_chars / max(1, pages)
-                        n_tables = len(doc.tables)
+                        n_tables = sum(1 for b in doc.blocks if b.block_type == "table")
                         log(
                             f"MinerU OCR complete: {pages} page(s), {total_chars:,} chars ({chars_per_page:.0f} chars/page), {n_tables} table(s)"
                         )
                     except Exception as ocr_exc:
                         has_errors = True
                         log(f"ERROR MinerU OCR failed: {type(ocr_exc).__name__}: {ocr_exc}")
+                        if _is_mineru_tls_error(ocr_exc):
+                            log(
+                                "HINT: MinerU CDN (cdn-mineru.openxlab.org.cn) TLS handshake failed through the current proxy. "
+                                "Try enabling 'MinerU Direct Connection (Bypass System Proxy)' in the sidebar."
+                            )
                 else:
                     log(
                         "TIP: Enable 'Auto-use MinerU OCR' (with MINERU_API_KEY in .env) to extract text from scanned PDFs."
@@ -405,7 +413,7 @@ def _run_extraction_ui(
                 "chars_per_page": round(chars_per_page, 1),
                 "ocr_used": used_ocr,
                 "coords_found": 0,
-                "engine_used": engine,
+                "engine_used": engine_label,
                 "records": 0,
                 "review": 0,
                 "tokens": 0,
@@ -419,66 +427,40 @@ def _run_extraction_ui(
                 log(f"SKIP {display_name}: {row['error']}")
                 return row
 
-            if engine.startswith("Point Agent"):
-                pa_cfg = cfg.model_copy(deep=True)
-                pa_cfg.llm.max_tokens = min(pa_cfg.llm.max_tokens, 1024)
-                pa_cfg.llm.max_retries = max(pa_cfg.llm.max_retries, 1)
-                pa_client = create_llm_client(pa_cfg.llm, on_token=handle_token)
-                recs, rep = run_point_agent(
-                    doc,
-                    pa_client,
-                    max_calls=max_calls,
-                    allow_read=True,
-                    max_reads=2,
-                    taxonomy_resolver=resolver,
-                    on_event=handle_event,
-                )
-                agent_reports.append(rep)
-                n_pts = len(rep.get("points", []))
-                n_rev = sum(1 for p in rep.get("points", []) if p.get("status") == "review")
-                row["coords_found"] = n_pts
-                row["review"] = n_rev
-                row["tokens"] = int(rep.get("total_tokens", 0) or 0)
-                if rep.get("error"):
-                    has_errors = True
-                    row["status"] = "error"
-                    row["error"] = str(rep["error"])
-                elif rep.get("batch_errors"):
-                    has_errors = True
-                    row["status"] = "partial"
-                    row["error"] = f"{len(rep['batch_errors'])} batch parse error(s)"
+            pa_cfg = cfg.model_copy(deep=True)
+            pa_cfg.llm.max_tokens = min(pa_cfg.llm.max_tokens, 2048)
+            pa_cfg.llm.max_retries = max(pa_cfg.llm.max_retries, 1)
+            pa_client = create_llm_client(pa_cfg.llm, on_token=handle_token)
+            recs, rep = run_point_agent(
+                doc,
+                pa_client,
+                max_calls=max_calls,
+                allow_read=True,
+                max_reads=2,
+                taxonomy_resolver=resolver,
+                on_event=handle_event,
+            )
+            rep.setdefault("settings", {})["source"] = display_name
+            agent_reports.append(rep)
+            n_pts = len(rep.get("points", []))
+            n_rev = sum(1 for p in rep.get("points", []) if p.get("status") == "review")
+            row["coords_found"] = n_pts
+            row["review"] = n_rev
+            row["tokens"] = int(rep.get("total_tokens", 0) or 0)
+            if rep.get("error"):
+                has_errors = True
+                row["status"] = "error"
+                row["error"] = str(rep["error"])
+            elif rep.get("batch_errors"):
+                has_errors = True
+                row["status"] = "partial"
+                row["error"] = f"{len(rep['batch_errors'])} batch parse error(s)"
+            elif n_pts == 0:
+                row["status"] = "no_coords"
+                row["error"] = "0 printed coordinate pairs found (PointAgent requires printed coordinates; 0 LLM tokens spent)"
 
-                if n_pts == 0 and total_chars >= SCANNED_CHARS_PER_PAGE_THRESHOLD and auto_fallback_locality:
-                    log(
-                        "0 printed coordinate pairs found -> falling back to Standard Pipeline for locality-only extraction..."
-                    )
-                    pipe_cfg = cfg.model_copy(deep=True)
-                    pipe_client = create_llm_client(pipe_cfg.llm, on_token=handle_token)
-                    pipeline = ExtractionPipeline(config=pipe_cfg, llm_client=pipe_client)
-                    recs = pipeline.extract_document(doc, on_event=handle_event)
-                    row["engine_used"] = "Standard Pipeline (fallback: 0 coords)"
-                    row["tokens"] = int(pipeline._total_tokens)
-                    n_geo = sum(
-                        1 for r in recs if r.decimal_latitude is not None and r.decimal_longitude is not None
-                    )
-                    log(
-                        f"Fallback complete: {len(recs)} record(s) ({n_geo} georeferenced, {len(recs) - n_geo} locality-only)"
-                    )
-                elif n_pts == 0 and not auto_fallback_locality:
-                    row["status"] = "no_coords"
-                    row["error"] = "0 printed coordinate pairs (enable fallback or switch to Standard Pipeline)"
-
-                extracted.extend(recs)
-                row["records"] = len(recs)
-                return row
-
-            pipe_cfg = cfg.model_copy(deep=True)
-            pipe_client = create_llm_client(pipe_cfg.llm, on_token=handle_token)
-            pipeline = ExtractionPipeline(config=pipe_cfg, llm_client=pipe_client)
-            recs = pipeline.extract_document(doc, on_event=handle_event)
             extracted.extend(recs)
             row["records"] = len(recs)
-            row["tokens"] = int(pipeline._total_tokens)
             return row
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -496,14 +478,27 @@ def _run_extraction_ui(
                 tmp_path.write_bytes(uf.getvalue())
                 try:
                     if tmp_path.suffix.lower() in TABULAR_SUFFIXES:
-                        recs = extract_tabular_file(tmp_path, config=cfg)
+                        tab_client = None
+                        try:
+                            tab_client = create_llm_client(cfg.llm, on_token=handle_token)
+                        except ValueError as tab_exc:
+                            log(f"NOTE: LLM unavailable for tabular column inference ({tab_exc}); using deterministic headers.")
+                        recs = extract_tabular_file(
+                            tmp_path,
+                            config=cfg,
+                            llm_client=tab_client,
+                            geocoder=None,
+                        )
                         n_geo = sum(
                             1 for r in recs if r.decimal_latitude is not None and r.decimal_longitude is not None
                         )
                         if resolver is not None and recs:
                             resolver.enrich_records(recs)
                         extracted.extend(recs)
-                        log(f"Tabular extract complete: {len(recs)} record(s), {n_geo} georeferenced (0 LLM tokens)")
+                        tab_tokens = int(
+                            (getattr(tab_client, "last_usage", None) or {}).get("total_tokens", 0) or 0
+                        )
+                        log(f"Tabular extract complete: {len(recs)} record(s), {n_geo} georeferenced ({tab_tokens} LLM tokens)")
                         summaries.append(
                             {
                                 "file": uf.name,
@@ -512,10 +507,10 @@ def _run_extraction_ui(
                                 "chars_per_page": 0.0,
                                 "ocr_used": False,
                                 "coords_found": n_geo,
-                                "engine_used": "Tabular (deterministic)",
+                                "engine_used": "Tabular (hybrid)" if tab_client is not None else "Tabular (deterministic)",
                                 "records": len(recs),
                                 "review": 0,
-                                "tokens": 0,
+                                "tokens": tab_tokens,
                                 "status": "ok",
                                 "error": "",
                             }
@@ -526,10 +521,19 @@ def _run_extraction_ui(
                             log(
                                 f"Parsing PDF via MinerU cloud OCR (model={cfg.mineru.model_version}, lang={cfg.mineru.language})..."
                             )
-                        doc = parse_document(
-                            tmp_path,
-                            mineru_config=cfg.mineru if use_mineru_direct else None,
-                        )
+                        try:
+                            doc = parse_document(
+                                tmp_path,
+                                mineru_config=cfg.mineru if use_mineru_direct else None,
+                                on_event=handle_event,
+                            )
+                        except Exception as parse_exc:
+                            if use_mineru_direct and _is_mineru_tls_error(parse_exc):
+                                log(
+                                    "HINT: MinerU CDN (cdn-mineru.openxlab.org.cn) TLS handshake failed through the current proxy. "
+                                    "Try enabling 'MinerU Direct Connection (Bypass System Proxy)' in the sidebar."
+                                )
+                            raise
                         summaries.append(
                             _process_literature_doc(uf.name, doc, used_ocr=use_mineru_direct, file_path=tmp_path)
                         )
@@ -544,7 +548,7 @@ def _run_extraction_ui(
                             "chars_per_page": 0.0,
                             "ocr_used": False,
                             "coords_found": 0,
-                            "engine_used": engine,
+                            "engine_used": engine_label,
                             "records": 0,
                             "review": 0,
                             "tokens": 0,
@@ -578,7 +582,7 @@ def _run_extraction_ui(
                             "chars_per_page": float(len(pasted_text)),
                             "ocr_used": False,
                             "coords_found": 0,
-                            "engine_used": engine,
+                            "engine_used": engine_label,
                             "records": 0,
                             "review": 0,
                             "tokens": 0,
@@ -600,6 +604,18 @@ def _run_extraction_ui(
     st.session_state["agent_reports"] = agent_reports
     st.session_state["run_logs"] = logs
     st.session_state["file_summaries"] = summaries
+    ledger_rows: list[dict] = []
+    for rep in agent_reports:
+        ledger_rows.extend(load_point_ledger(rep))
+    st.session_state["ledger_rows"] = ledger_rows
+    if agent_reports:
+        first_rep = agent_reports[0]
+        st.session_state["ledger_meta"] = {
+            "doc_id": str(first_rep.get("doc_id") or "point_agent_doc"),
+            "source_file": str((first_rep.get("settings") or {}).get("source") or "point_agent_doc"),
+        }
+    else:
+        st.session_state["ledger_meta"] = {}
 
 
 def main() -> None:
@@ -610,7 +626,7 @@ def main() -> None:
         "non-destructive QC, and Darwin Core / GeoJSON export."
     )
 
-    cfg, engine, max_calls, auto_mineru_ocr, auto_fallback_locality = _build_sidebar_config()
+    cfg, max_calls, auto_mineru_ocr = _build_sidebar_config()
     tab_extract, tab_review, tab_export = st.tabs(
         ["1. Extract", "2. Review & Map (HITL)", "3. Export & Benchmark"]
     )
@@ -628,16 +644,16 @@ def main() -> None:
         )
         st.session_state["text_input"] = pasted_text
 
+        just_ran = False
         if st.button("Run Extraction", type="primary"):
             if not uploaded_files and not st.session_state["text_input"].strip():
                 st.warning("Upload at least one document/spreadsheet or paste literature text first.")
             else:
+                just_ran = True
                 _run_extraction_ui(
                     cfg=cfg,
-                    engine=engine,
                     max_calls=max_calls,
                     auto_mineru_ocr=auto_mineru_ocr,
-                    auto_fallback_locality=auto_fallback_locality,
                     uploaded_files=list(uploaded_files or []),
                     pasted_text=st.session_state["text_input"],
                 )
@@ -668,8 +684,11 @@ def main() -> None:
 
             st.subheader("Per-File Pipeline Diagnostics")
             st.dataframe(pd.DataFrame(summaries), use_container_width=True)
+            for s in summaries:
+                if s.get("error"):
+                    st.error(f"{s['file']}: {s['error']}")
 
-        if logs:
+        if logs and not just_ran:
             with st.expander("Pipeline Execution Log", expanded=(len(records_now) == 0)):
                 st.code("\n".join(logs), language="text")
 
@@ -698,11 +717,11 @@ def main() -> None:
             tot_tokens = sum(r.get("total_tokens", 0) for r in agent_reports)
             all_pts = [p for r in agent_reports for p in r.get("points", [])]
             a1, a2, a3, a4, a5 = st.columns(5)
-            a1.metric("Agent Calls", tot_calls)
-            a2.metric("Agent Tokens", tot_tokens)
-            a3.metric("Linked Mentions", sum(p["status"] == "linked" for p in all_pts))
-            a4.metric("Excluded Mentions", sum(p["status"] == "excluded" for p in all_pts))
-            a5.metric("Review Mentions", sum(p["status"] == "review" for p in all_pts))
+            a1.metric("Calls", tot_calls)
+            a2.metric("Tokens", tot_tokens)
+            a3.metric("Linked", sum(p["status"] == "linked" for p in all_pts))
+            a4.metric("Excluded", sum(p["status"] == "excluded" for p in all_pts))
+            a5.metric("Review", sum(p["status"] == "review" for p in all_pts))
         if not records:
             st.info("No extracted records yet. Run extraction in Tab 1 or load a predictions JSON file.")
         else:
@@ -713,9 +732,9 @@ def main() -> None:
             m1, m2, m3, m4, m5 = st.columns(5)
             m1.metric("Total Records", len(records))
             m2.metric("QC Pass", n_pass)
-            m3.metric("QC Warning", n_warn)
+            m3.metric("QC Warn", n_warn)
             m4.metric("QC Fail", n_fail)
-            m5.metric("Duplicate Rows", n_dup)
+            m5.metric("Duplicates", n_dup)
 
             geo_points = [
                 {"lat": r.decimal_latitude, "lon": r.decimal_longitude}
@@ -724,6 +743,9 @@ def main() -> None:
             ]
             if geo_points:
                 st.subheader("Spatial Preview")
+                st.caption(
+                    f"Plotting {len(geo_points)} georeferenced record(s) (local visualization, no external map API)."
+                )
                 st.map(pd.DataFrame(geo_points))
 
             st.subheader("Human-in-the-Loop Verification Table")
@@ -743,6 +765,7 @@ def main() -> None:
                         "relation_path_status": r.relation_path_status,
                         "evidence_roles": ";".join(span.role for span in r.evidence_spans),
                         "scientific_name": r.scientific_name,
+                        "vernacular_name": r.vernacular_name or "",
                         "decimal_latitude": r.decimal_latitude,
                         "decimal_longitude": r.decimal_longitude,
                         "verbatim_locality": r.verbatim_locality or "",
@@ -758,6 +781,8 @@ def main() -> None:
             for idx, row in edited_df.iterrows():
                 records[idx].approved = bool(row["approved"])
                 records[idx].scientific_name = str(row["scientific_name"])
+                vern = str(row["vernacular_name"]).strip()
+                records[idx].vernacular_name = vern or None
                 lat_val = row["decimal_latitude"]
                 lon_val = row["decimal_longitude"]
                 records[idx].decimal_latitude = float(lat_val) if pd.notna(lat_val) else None
@@ -800,6 +825,7 @@ def main() -> None:
                 display_cols = [
                     "approve",
                     "point_id",
+                    "source_file",
                     "status",
                     "reason",
                     "curated_scientific_name",
@@ -820,10 +846,15 @@ def main() -> None:
                 )
                 if st.button("Merge Approved Review Points into Export Records"):
                     meta = st.session_state.get("ledger_meta", {})
+                    merged_input_rows: list[dict] = []
+                    for base_row, edited_row in zip(filtered_rows, edited_ledger.to_dict(orient="records")):
+                        combined = dict(base_row)
+                        combined.update(edited_row)
+                        merged_input_rows.append(combined)
                     merged = build_approved_review_records(
                         meta.get("doc_id", "point_agent_doc"),
                         meta.get("source_file", "point_agent_doc"),
-                        edited_ledger.to_dict(orient="records"),
+                        merged_input_rows,
                     )
                     if merged:
                         existing_ids = {r.record_id for r in st.session_state["records"]}
@@ -847,25 +878,40 @@ def main() -> None:
                 [r.model_dump(mode="json") for r in records], ensure_ascii=False, indent=2
             ).encode("utf-8")
 
-            c1, c2, c3 = st.columns(3)
-            c1.download_button(
-                "Download Darwin Core CSV",
+            export_reports = st.session_state.get("agent_reports", [])
+            r1c1, r1c2 = st.columns(2)
+            r1c1.download_button(
+                "Download DwC CSV",
                 data=csv_bytes,
                 file_name="occurrences_dwc.csv",
                 mime="text/csv",
+                use_container_width=True,
             )
-            c2.download_button(
+            r1c2.download_button(
                 "Download GeoJSON",
                 data=geojson_bytes,
                 file_name="occurrences.geojson",
                 mime="application/geo+json",
+                use_container_width=True,
             )
-            c3.download_button(
-                "Download Full JSON",
+            r2c1, r2c2 = st.columns(2)
+            r2c1.download_button(
+                "Download JSON",
                 data=json_bytes,
                 file_name="occurrences.json",
                 mime="application/json",
+                use_container_width=True,
             )
+            if export_reports:
+                ledger_payload = export_reports[0] if len(export_reports) == 1 else {"reports": export_reports}
+                ledger_bytes = json.dumps(ledger_payload, ensure_ascii=False, indent=2).encode("utf-8")
+                r2c2.download_button(
+                    "Download Ledger JSON",
+                    data=ledger_bytes,
+                    file_name="points_ledger.json",
+                    mime="application/json",
+                    use_container_width=True,
+                )
 
             st.divider()
             st.subheader("Benchmark Against Ground Truth CSV")

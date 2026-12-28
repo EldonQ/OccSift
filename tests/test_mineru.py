@@ -161,3 +161,63 @@ def test_resume_completed_download_does_not_resubmit(tmp_path):
     assert calls == ["POST", "PUT", "GET", "GET", "GET", "GET"]
     assert not list(tmp_path.rglob(".completed-batch"))
 
+
+def test_mineru_emits_progress_events(tmp_path: Path) -> None:
+    pdf_path = tmp_path / "scan_events.pdf"
+    pdf_path.write_bytes(b"%PDF-1.4 events test")
+    zip_bytes = _make_mock_zip_bytes()
+    poll_count = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal poll_count
+        if request.method == "POST":
+            return httpx.Response(
+                200,
+                json={"code": 0, "data": {"batch_id": "evt-1", "file_urls": ["https://oss.example.com/u"]}},
+            )
+        if request.method == "PUT":
+            return httpx.Response(200)
+        if request.url.host == "cdn.example.com":
+            return httpx.Response(200, content=zip_bytes)
+        poll_count += 1
+        state = "pending" if poll_count == 1 else "done"
+        return httpx.Response(
+            200,
+            json={
+                "code": 0,
+                "data": {"extract_result": [{"file_name": "scan_events.pdf", "state": state, "full_zip_url": "https://cdn.example.com/out.zip"}]},
+            },
+        )
+
+    cfg = MinerUConfig(enabled=True, api_token="tok", poll_interval_s=0.01, cache_dir=str(tmp_path / "cache"))
+    events: list[dict[str, object]] = []
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = MinerUClient(cfg, http_client=http)
+        client.parse_pdf(pdf_path, on_event=events.append)
+    stages = [e["stage"] for e in events]
+    assert "mineru_upload" in stages
+    assert "mineru_poll" in stages
+    assert "mineru_download" in stages
+
+    cached_events: list[dict[str, object]] = []
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        client = MinerUClient(cfg, http_client=http)
+        client.parse_pdf(pdf_path, on_event=cached_events.append)
+    assert [e["stage"] for e in cached_events] == ["mineru_cache_hit"]
+
+
+def test_mineru_bypass_proxy_sets_trust_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured: list[bool] = []
+    real_client = httpx.Client
+
+    def spy_client(*args, **kwargs):
+        captured.append(kwargs.get("trust_env", True))
+        return real_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "Client", spy_client)
+    c_default = MinerUClient(MinerUConfig(bypass_proxy=False))._get_client()
+    c_default.close()
+    c_direct = MinerUClient(MinerUConfig(bypass_proxy=True))._get_client()
+    c_direct.close()
+    assert captured == [True, False]
+

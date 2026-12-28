@@ -5,7 +5,9 @@ from occsift.llm.clients import (
     AnthropicClient,
     MockLLMClient,
     OpenAICompatibleClient,
+    _strip_json_fences,
     create_llm_client,
+    strip_json_fences,
 )
 
 __all__ = [
@@ -14,4 +16,6 @@ __all__ = [
     "AnthropicClient",
     "MockLLMClient",
     "create_llm_client",
+    "strip_json_fences",
+    "_strip_json_fences",
 ]

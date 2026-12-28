@@ -175,3 +175,24 @@ def test_chinese_enumeration_comma_separator() -> None:
     assert len(en) == 1
     assert en[0][2].latitude == pytest.approx(29 + 5 / 60, abs=1e-5)
     assert en[0][2].longitude == pytest.approx(107 + 10 / 60, abs=1e-5)
+
+
+def test_chinese_labeled_coordinates_and_ranges() -> None:
+    m1 = list(iter_coordinate_pairs("样点坐标：纬度：29.0833，经度：107.1667"))
+    assert len(m1) == 1
+    assert m1[0][2].latitude == pytest.approx(29.0833, abs=1e-5)
+    assert m1[0][2].longitude == pytest.approx(107.1667, abs=1e-5)
+    assert m1[0][2].raw_text == "纬度：29.0833，经度：107.1667"
+
+    m2 = list(iter_coordinate_pairs("采集于经度107.17°，纬度29.08°附近"))
+    assert len(m2) == 1
+    assert m2[0][2].latitude == pytest.approx(29.08, abs=1e-5)
+    assert m2[0][2].longitude == pytest.approx(107.17, abs=1e-5)
+
+    m3 = list(iter_coordinate_pairs("经度：107°10′，纬度：29°05′"))
+    assert len(m3) == 1
+    assert m3[0][2].latitude == pytest.approx(29 + 5 / 60, abs=1e-5)
+    assert m3[0][2].longitude == pytest.approx(107 + 10 / 60, abs=1e-5)
+
+    # Coordinate ranges must remain excluded
+    assert list(iter_coordinate_pairs("地理坐标为北纬29°05′～29°20′，东经107°00′～107°20′")) == []

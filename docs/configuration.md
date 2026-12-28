@@ -53,9 +53,8 @@ occsift points paper.xml --config occsift.yaml -o output/points
 Key sections in `configs/occsift.example.yaml`:
 
 - `llm`: provider preset, model name, temperature, `reasoning_effort`, token limit, timeout, and retry count.
-- `mineru`: optional cloud OCR/layout parsing for scanned PDFs (`MINERU_API_KEY`). Local PyMuPDF parsing is the default.
-- `chunking`: strategy (`auto`, `whole_document`, `chunked`) for the standard `extract` pipeline.
-- `geocoding`: optional geocoding fallback for locality-only records (`nominatim`, `amap`, `auto`, or local CSV `gazetteer`).
+- `mineru`: optional cloud OCR/layout parsing for scanned PDFs (`MINERU_API_KEY`). Local PyMuPDF parsing is the default. Set `bypass_proxy: true` to connect directly without system proxy variables (useful if your proxy drops TLS to `cdn-mineru.openxlab.org.cn`).
+- `geocoding`: optional **offline** local CSV gazetteer lookup (`provider: "gazetteer"`). No external map or geocoding APIs are used; the Streamlit UI renders extracted coordinates locally via `st.map`.
 - `taxonomy`: optional live GBIF Backbone matching (cached under `.cache/taxon_cache.json`).
 - `qc`: minimum grounding score, coordinate mismatch tolerance, and spatial outlier MAD threshold.
 
@@ -64,5 +63,5 @@ Key sections in `configs/occsift.example.yaml`:
 Local caches are stored under `.cache/` (gitignored):
 
 - `.cache/taxon_cache.json` — GBIF Backbone lookup cache
-- `.cache/geocache.json` — geocoding response cache
+- `.cache/geocache.json` — offline gazetteer lookup cache
 - `.cache/mineru/` — MinerU parsed PDF cache
