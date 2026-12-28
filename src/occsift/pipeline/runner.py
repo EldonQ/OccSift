@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Optional
 
@@ -266,11 +267,20 @@ class ExtractionPipeline:
         self.last_coverage_report = audit_document_coverage(doc, records, parser_name)
         return records
 
-    def extract_document(self, doc: ParsedDocument) -> list[OccurrenceRecord]:
+    def extract_document(
+        self,
+        doc: ParsedDocument,
+        on_event: Optional[Callable[[dict[str, object]], None]] = None,
+    ) -> list[OccurrenceRecord]:
         """Run chunking, extraction, coordinate resolution, geocoding, and QC on a ParsedDocument."""
+        def _emit(event: dict[str, object]) -> None:
+            if on_event is not None:
+                on_event(event)
+
         chunks = chunk_document(doc, self.config.chunking)
         if not chunks:
             raise ValueError("No extractable text blocks; OCR or a different parser may be required")
+        _emit({"stage": "chunk_plan", "doc_id": doc.doc_id, "total_chunks": len(chunks), "strategy": self.config.chunking.strategy})
         chunk_map = {
             chunk.chunk_id: "\n\n".join(part for part in (chunk.text, chunk.context_header) if part)
             for chunk in chunks
@@ -280,7 +290,17 @@ class ExtractionPipeline:
         counter = 0
         graph_builder = EvidenceGraphBuilder(doc.doc_id)
 
-        for chunk in chunks:
+        for idx, chunk in enumerate(chunks, start=1):
+            _emit(
+                {
+                    "stage": "chunk_start",
+                    "chunk_index": idx,
+                    "total_chunks": len(chunks),
+                    "chars": len(chunk.text),
+                    "section": chunk.section_header or "",
+                }
+            )
+            t_chunk = time.monotonic()
             raw_records = extract_chunk_records(
                 chunk,
                 llm_client=self.llm_client,
@@ -288,6 +308,15 @@ class ExtractionPipeline:
                 graph_builder=graph_builder,
             )
             self._accumulate_usage()
+            _emit(
+                {
+                    "stage": "chunk_done",
+                    "chunk_index": idx,
+                    "total_chunks": len(chunks),
+                    "raw_records": len(raw_records),
+                    "elapsed_s": round(time.monotonic() - t_chunk, 2),
+                }
+            )
             for raw in raw_records:
                 counter += 1
                 rec_id = raw.record_id or f"{doc.doc_id}_r{counter:04d}"
@@ -315,6 +344,7 @@ class ExtractionPipeline:
             config=self.config.qc,
             existing_mismatch_ids=mismatch_ids,
         )
+        _emit({"stage": "complete", "records": len(records)})
         return self._finalize_with_coverage(doc, records, f"llm:{self.config.chunking.strategy}")
 
     def _attach_missing_provenance(self, doc: ParsedDocument, records: list[OccurrenceRecord]) -> None:
@@ -467,7 +497,12 @@ class ExtractionPipeline:
         self.last_coverage_report = coverage
         return records
 
-    def extract_file(self, path: str | Path, doc_id: Optional[str] = None) -> list[OccurrenceRecord]:
+    def extract_file(
+        self,
+        path: str | Path,
+        doc_id: Optional[str] = None,
+        on_event: Optional[Callable[[dict[str, object]], None]] = None,
+    ) -> list[OccurrenceRecord]:
         """Parse and extract occurrences from a PDF, TXT, MD, DOCX, JATS XML, XLSX, XLS, or CSV file."""
         file_path = Path(path)
         if file_path.suffix.lower() == ".csv":
@@ -571,7 +606,7 @@ class ExtractionPipeline:
                     "Deterministic JATS checklist/material-examined extraction",
                     evidence_graph=graph_builder.build(),
                 )
-        return self.extract_document(doc)
+        return self.extract_document(doc, on_event=on_event)
 
     def _batch_artifact(self) -> dict[str, object]:
         return {
@@ -793,4 +828,4 @@ class ExtractionPipeline:
     ) -> list[OccurrenceRecord]:
         """Extract occurrences directly from an in-memory string."""
         doc = parse_raw_text(text=text, doc_id=doc_id, title=title)
-        return self.extract_document(doc)
+        return self.extract_document(doc, on_event=on_event)

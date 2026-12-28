@@ -13,7 +13,10 @@ def test_workbench_defaults_to_online_step_point_agent() -> None:
     selectboxes = {sb.label: sb for sb in app.selectbox}
     assert selectboxes["Extraction Engine"].value == "Point Agent (Coordinate-Anchored)"
     assert selectboxes["Provider Preset"].value == "air-outer"
+    assert selectboxes["Reasoning Effort"].value == "low"
     assert "mock" not in selectboxes["Provider Preset"].options
+    checkboxes = {cb.label: cb for cb in app.checkbox}
+    assert checkboxes["Fallback to Standard Pipeline if 0 coords found"].value is True
     model_input = next(ti for ti in app.text_input if ti.label == "Model")
     assert model_input.value != ""
     assert all(not btn.label.startswith("Load Sample") for btn in app.button)

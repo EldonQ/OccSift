@@ -141,3 +141,14 @@ def test_cli_budget_cache_and_key_isolation(monkeypatch, tmp_path: Path):
     assert point["geometry"]["coordinates"] == [120, 25]
     assert runner.invoke(app, [*args, "--refresh"]).exit_code == 0
     assert len(calls) == 2
+
+
+def test_point_agent_emits_stage_events() -> None:
+    doc = document("Material examined. Apis cerana, River, 25°N, 120°E.")
+    events: list[dict[str, object]] = []
+    decision = [[1, "link", ["Apis cerana"], "River"]]
+    recs, rep = run_point_agent(doc, Scripted(decision), on_event=events.append)
+    assert len(recs) == 1
+    assert rep["calls"] == 1
+    stages = [e["stage"] for e in events]
+    assert stages == ["scan", "llm_start", "llm_done", "complete"]

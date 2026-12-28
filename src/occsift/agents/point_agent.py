@@ -5,7 +5,9 @@ from __future__ import annotations
 import difflib
 import json
 import re
+import time
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -685,8 +687,13 @@ def run_point_agent(
     max_reads: int = 1,
     batch_size: int = 10,
     taxonomy_resolver: Optional[GBIFTaxonomyResolver] = None,
+    on_event: Optional[Callable[[dict[str, object]], None]] = None,
 ) -> tuple[list[OccurrenceRecord], dict]:
     """Batch first observations, then revisit only points that requested a bounded tool read."""
+    def _emit(event: dict[str, object]) -> None:
+        if on_event is not None:
+            on_event(event)
+
     points = _scan(doc)
     report = dict(
         doc_id=doc.doc_id,
@@ -699,9 +706,18 @@ def run_point_agent(
         points=[p.log for p in points],
     )
     report["document_audit"] = audit_document(doc, report["points"])
+    _emit(
+        {
+            "stage": "scan",
+            "doc_id": doc.doc_id,
+            "mentions": len(points),
+            "sample_coords": [p.log["raw"] for p in points[:5]],
+        }
+    )
     if client is None:
         for p in points:
             p.log.update(status="pending", reason="scan_only")
+        _emit({"stage": "complete", "records": 0, "linked": 0, "excluded": 0, "review": 0, "calls": 0, "tokens": 0, "error": None})
         return [], report
 
     linked: dict[tuple[str, Optional[float], Optional[float]], OccurrenceRecord] = {}
@@ -725,10 +741,20 @@ def run_point_agent(
         prompt = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
         report["calls"] += 1
         report["prompt_chars"] += len(system) + len(prompt)
+        _emit(
+            {
+                "stage": "llm_start",
+                "call": report["calls"],
+                "max_calls": max_calls,
+                "batch_size": len(batch),
+                "point_ids": [p.number for p in batch],
+            }
+        )
         decisions = None
         last_exc: Exception | None = None
         parse_failed = False
         split_batch = False
+        t_call = time.monotonic()
         try:
             raw = client.complete_json(system, prompt)
             usage = client.last_usage
@@ -736,6 +762,14 @@ def run_point_agent(
                 report[field_name] += usage.get(field_name, 0)
             if not usage.get("total_tokens"):
                 report["usage_complete"] = False
+            _emit(
+                {
+                    "stage": "llm_done",
+                    "call": report["calls"],
+                    "tokens": usage.get("total_tokens", 0),
+                    "elapsed_s": round(time.monotonic() - t_call, 2),
+                }
+            )
             try:
                 decisions = _parse_decisions(raw)
                 if not isinstance(decisions, list):
@@ -754,12 +788,22 @@ def run_point_agent(
                     )
                     report["calls"] += 1
                     report["prompt_chars"] += len(repair_sys) + len(prompt)
+                    _emit({"stage": "llm_repair", "call": report["calls"], "error": type(parse_exc).__name__})
+                    t_repair = time.monotonic()
                     raw_retry = client.complete_json(repair_sys, prompt)
                     usage = client.last_usage
                     for field_name in ("prompt_tokens", "completion_tokens", "total_tokens"):
                         report[field_name] += usage.get(field_name, 0)
                     if not usage.get("total_tokens"):
                         report["usage_complete"] = False
+                    _emit(
+                        {
+                            "stage": "llm_done",
+                            "call": report["calls"],
+                            "tokens": usage.get("total_tokens", 0),
+                            "elapsed_s": round(time.monotonic() - t_repair, 2),
+                        }
+                    )
                     try:
                         decisions = _parse_decisions(raw_retry)
                         if not isinstance(decisions, list):
@@ -777,6 +821,7 @@ def run_point_agent(
             if getattr(err, "response", None) is not None:
                 report["error"] += f" HTTP {err.response.status_code}"
             report["usage_complete"] = False
+            _emit({"stage": "error", "call": report["calls"], "error": f"{type(err).__name__}: {err}"})
             for p in batch + [q for sb in split_batches for q in sb] + pending:
                 p.log["reason"] = "request_or_response_error"
             break
@@ -785,16 +830,19 @@ def run_point_agent(
             report.setdefault("batch_splits", []).append(
                 {"call": report["calls"], "points": [p.number for p in batch]}
             )
+            _emit({"stage": "batch_split", "call": report["calls"], "points": [p.number for p in batch]})
             split_batches = [batch[:mid], batch[mid:]] + split_batches
             continue
         if parse_failed:
+            err_name = type(last_exc).__name__ if last_exc is not None else "ParseError"
             report.setdefault("batch_errors", []).append(
                 {
                     "call": report["calls"],
-                    "error": type(last_exc).__name__ if last_exc is not None else "ParseError",
+                    "error": err_name,
                     "points": [p.number for p in batch],
                 }
             )
+            _emit({"stage": "parse_error", "call": report["calls"], "error": err_name, "points": [p.number for p in batch]})
             for p in batch:
                 p.log.setdefault("calls", []).append(report["calls"])
                 p.log["reason"] = "parse_error"
@@ -826,9 +874,11 @@ def run_point_agent(
                     p.log["reason"] = "read_limit"
                 elif action == "search" and _search(doc, p, args[0]):
                     p.log["actions"].append(f"search:{args[0][:40]}")
+                    _emit({"stage": "tool_read", "point_id": p.number, "action": f"search:{args[0][:40]}"})
                     pending.append(p)
                 elif action != "search" and _read(doc, p, action):
                     p.log["actions"].append(action)
+                    _emit({"stage": "tool_read", "point_id": p.number, "action": action})
                     pending.append(p)
                 else:
                     p.log["reason"] = "no_new_context"
@@ -875,4 +925,16 @@ def run_point_agent(
     records_out = list(linked.values())
     if taxonomy_resolver is not None and records_out:
         taxonomy_resolver.enrich_records(records_out)
+    _emit(
+        {
+            "stage": "complete",
+            "records": len(records_out),
+            "linked": sum(p.log["status"] == "linked" for p in points),
+            "excluded": sum(p.log["status"] == "excluded" for p in points),
+            "review": sum(p.log["status"] == "review" for p in points),
+            "calls": report["calls"],
+            "tokens": report["total_tokens"],
+            "error": report.get("error"),
+        }
+    )
     return records_out, report

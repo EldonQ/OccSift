@@ -67,3 +67,55 @@ def test_reasoning_effort_is_sent_to_openai_compatible_api(monkeypatch) -> None:
     )
     assert client.complete_json("system", "user") == "{\"records\": []}"
     assert captured["reasoning_effort"] == "low"
+
+
+def test_openai_compatible_sse_streaming_emits_tokens_and_usage(monkeypatch) -> None:
+    class _FakeStreamResp:
+        status_code = 200
+        headers = {"content-type": "text/event-stream; charset=utf-8"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def raise_for_status(self):
+            return None
+
+        def iter_lines(self):
+            return iter(
+                [
+                    'data: {"id":"r1","model":"step-5","choices":[{"delta":{"content":"{\\"d\\": "}}]}',
+                    'data: {"choices":[{"delta":{"content":"[]}"}}]}',
+                    'data: {"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":5,"total_tokens":17}}',
+                    "data: [DONE]",
+                ]
+            )
+
+    class _FakeHttpxClient:
+        def __init__(self, timeout):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def stream(self, method, url, headers, json):
+            assert json["stream"] is True
+            assert json["stream_options"] == {"include_usage": True}
+            return _FakeStreamResp()
+
+    monkeypatch.setattr(clients.httpx, "Client", _FakeHttpxClient)
+    tokens: list[str] = []
+    client = clients.OpenAICompatibleClient(
+        base_url="https://example.com/v1",
+        model="step-5",
+        on_token=tokens.append,
+    )
+    out = client.complete_json("sys", "usr")
+    assert out == '{"d": []}'
+    assert tokens == ['{"d": ', "[]}"]
+    assert client.last_usage == {"prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17}

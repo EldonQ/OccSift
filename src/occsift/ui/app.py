@@ -1,28 +1,33 @@
-"""Optional Streamlit Human-in-the-Loop (HITL) workbench for occsift."""
+"""Optional Streamlit Human-in-the-Loop (HITL) workbench for OccSift."""
 
 from __future__ import annotations
 
 import json
 import tempfile
+import time
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from occsift.config import LLMConfig, OccSiftConfig, PROVIDER_PRESETS
+from occsift.agents.point_agent import run_point_agent
+from occsift.config import GeocodingConfig, LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
 from occsift.evaluation.metrics import evaluate_extractions, format_evaluation_markdown
+from occsift.llm.clients import create_llm_client
+from occsift.parsers.document import parse_document, parse_raw_text
+from occsift.parsers.mineru import MinerUClient
+from occsift.parsers.tabular import TABULAR_SUFFIXES, extract_tabular_file
+from occsift.pipeline.runner import ExtractionPipeline
 from occsift.postprocess.export import (
     DWC_COLUMNS,
     record_to_dwc_row,
     records_to_geojson_dict,
 )
-from occsift.llm.clients import create_llm_client
-from occsift.parsers.mineru import MinerUClient
-from occsift.parsers.document import parse_document, parse_raw_text
-from occsift.pipeline.runner import ExtractionPipeline
-from occsift.agents.point_agent import run_point_agent
-from occsift.schemas import OccurrenceRecord
 from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
+from occsift.schemas import OccurrenceRecord
+
+SCANNED_CHARS_PER_PAGE_THRESHOLD = 80
 
 st.set_page_config(
     page_title="OccSift — Species Occurrence Workbench",
@@ -31,16 +36,18 @@ st.set_page_config(
 
 
 def _init_state() -> None:
-    if "records" not in st.session_state:
-        st.session_state["records"] = []
-    if "text_input" not in st.session_state:
-        st.session_state["text_input"] = ""
-    if "agent_reports" not in st.session_state:
-        st.session_state["agent_reports"] = []
-    if "ledger_rows" not in st.session_state:
-        st.session_state["ledger_rows"] = []
-    if "ledger_meta" not in st.session_state:
-        st.session_state["ledger_meta"] = {}
+    defaults: dict[str, object] = {
+        "records": [],
+        "text_input": "",
+        "agent_reports": [],
+        "ledger_rows": [],
+        "ledger_meta": {},
+        "run_logs": [],
+        "file_summaries": [],
+    }
+    for key, value in defaults.items():
+        if key not in st.session_state:
+            st.session_state[key] = value
 
 
 def load_point_ledger(payload: dict) -> list[dict]:
@@ -125,7 +132,7 @@ def build_approved_review_records(
     return records
 
 
-def _build_sidebar_config() -> tuple[OccSiftConfig, str, int]:
+def _build_sidebar_config() -> tuple[OccSiftConfig, str, int, bool, bool]:
     st.sidebar.header("LLM & Pipeline Settings")
     engine = st.sidebar.selectbox(
         "Extraction Engine",
@@ -133,6 +140,14 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int]:
         index=0,
     )
     max_calls = int(st.sidebar.number_input("Agent Max Calls / Document", min_value=1, max_value=50, value=8))
+    auto_fallback_locality = st.sidebar.checkbox(
+        "Fallback to Standard Pipeline if 0 coords found",
+        value=True,
+        help=(
+            "For papers that report localities without printed lat/lon (common in Chinese taxonomy/survey papers), "
+            "automatically fall back to Standard Pipeline."
+        ),
+    )
 
     providers = [k for k, v in PROVIDER_PRESETS.items() if v.protocol != "mock"]
     default_idx = providers.index("air-outer") if "air-outer" in providers else 0
@@ -155,10 +170,12 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int]:
     elif preset.requires_api_key:
         st.sidebar.warning(f"No `{preset.env_key}` found in `.env`. Enter a key above to run extraction.")
     temperature = st.sidebar.slider("Temperature", 0.0, 1.0, 0.0, 0.05)
+    effort_options = ["", "low", "medium", "high", "xhigh", "max"]
+    default_effort_idx = 1 if provider == "air-outer" else 0
     reasoning_effort = st.sidebar.selectbox(
         "Reasoning Effort",
-        ["", "low", "medium", "high", "xhigh", "max"],
-        index=0,
+        effort_options,
+        index=default_effort_idx,
     )
 
     st.sidebar.divider()
@@ -166,17 +183,27 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int]:
     inherit_context = st.sidebar.checkbox("Inherit study-area/species context", value=True)
 
     st.sidebar.divider()
-    mineru_enabled = st.sidebar.checkbox("Enable MinerU PDF OCR API", value=False)
+    mineru_env_present = bool(MinerUConfig().resolve_api_token())
+    auto_mineru_ocr = st.sidebar.checkbox(
+        "Auto-use MinerU OCR for scanned PDFs (< 80 chars/page)",
+        value=mineru_env_present,
+        help="Automatically switch to MinerU cloud OCR when a PDF has very little embedded text (e.g., scanned CNKI PDFs).",
+    )
+    mineru_enabled = st.sidebar.checkbox("Always use MinerU PDF OCR API", value=False)
     mineru_model = st.sidebar.selectbox("MinerU Model Version", ["vlm", "pipeline"], index=0)
     mineru_token = st.sidebar.text_input(
         "MinerU Token (MINERU_API_KEY)",
         value="",
         type="password",
     )
+    if mineru_env_present and not mineru_token.strip():
+        st.sidebar.caption("Loaded `MINERU_API_KEY` from `.env`.")
 
     st.sidebar.divider()
     geocode_enabled = st.sidebar.checkbox("Enable Geocoding Fallback", value=False)
     geocode_provider = st.sidebar.selectbox("Geocoder", ["nominatim", "amap", "auto", "gazetteer"], index=0)
+    if GeocodingConfig().resolve_amap_key():
+        st.sidebar.caption("Loaded `AMAP_API_KEY` from `.env`.")
     resolve_taxonomy = st.sidebar.checkbox("Resolve Taxonomy (GBIF Backbone)", value=False)
 
     cfg = OccSiftConfig()
@@ -206,25 +233,384 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int]:
         except Exception as exc:
             st.sidebar.error(f"Error: {exc}")
 
-    if mineru_enabled and st.sidebar.button("Test MinerU Connection"):
+    if (mineru_enabled or auto_mineru_ocr) and st.sidebar.button("Test MinerU Connection"):
         m_ok, m_msg = MinerUClient(cfg.mineru).test_connection()
         if m_ok:
             st.sidebar.success(m_msg)
         else:
             st.sidebar.error(m_msg)
 
-    return cfg, engine, max_calls
+    return cfg, engine, max_calls, auto_mineru_ocr, auto_fallback_locality
+
+
+def _format_event(event: dict[str, object]) -> str:
+    stage = str(event.get("stage") or "event")
+    if stage == "scan":
+        samples = ", ".join(str(x) for x in (event.get("sample_coords") or []))
+        extra = f" | sample: {samples}" if samples else ""
+        return f"Scan complete: {event.get('mentions', 0)} printed coordinate pair(s){extra}"
+    if stage == "llm_start":
+        return (
+            f"LLM call {event.get('call')}/{event.get('max_calls')} started "
+            f"(batch={event.get('batch_size')}, points={event.get('point_ids')})"
+        )
+    if stage == "llm_done":
+        return (
+            f"LLM call {event.get('call')} finished in {event.get('elapsed_s')}s "
+            f"(tokens={event.get('tokens', 0)})"
+        )
+    if stage == "llm_repair":
+        return f"JSON repair retry (call {event.get('call')}) after {event.get('error')}"
+    if stage == "batch_split":
+        return f"Splitting batch into smaller calls (points={event.get('points')})"
+    if stage == "parse_error":
+        return f"ERROR parse failure on call {event.get('call')} ({event.get('error')}, points={event.get('points')})"
+    if stage == "tool_read":
+        return f"Read tool executed: point {event.get('point_id')} -> {event.get('action')}"
+    if stage == "chunk_plan":
+        return f"Chunk plan: {event.get('total_chunks')} chunk(s) (strategy={event.get('strategy')})"
+    if stage == "chunk_start":
+        sec = str(event.get("section") or "").strip()
+        sec_label = f" [{sec[:40]}]" if sec else ""
+        return f"Chunk {event.get('chunk_index')}/{event.get('total_chunks')} started ({event.get('chars')} chars){sec_label}"
+    if stage == "chunk_done":
+        return (
+            f"Chunk {event.get('chunk_index')}/{event.get('total_chunks')} finished in "
+            f"{event.get('elapsed_s')}s (raw_records={event.get('raw_records')})"
+        )
+    if stage == "error":
+        return f"ERROR (call {event.get('call')}): {event.get('error')}"
+    if stage == "complete":
+        if "calls" in event:
+            err = f", error={event.get('error')}" if event.get("error") else ""
+            return (
+                f"Done: records={event.get('records')} | linked={event.get('linked')} "
+                f"| excluded={event.get('excluded')} | review={event.get('review')} "
+                f"| calls={event.get('calls')} | tokens={event.get('tokens')}{err}"
+            )
+        return f"Done: records={event.get('records')}"
+    return f"{stage}: {event}"
+
+
+def _run_extraction_ui(
+    cfg: OccSiftConfig,
+    engine: str,
+    max_calls: int,
+    auto_mineru_ocr: bool,
+    auto_fallback_locality: bool,
+    uploaded_files: list,
+    pasted_text: str,
+) -> None:
+    logs: list[str] = []
+    summaries: list[dict[str, object]] = []
+    extracted: list[OccurrenceRecord] = []
+    agent_reports: list[dict] = []
+    stream_buf: list[str] = []
+    stream_state = {"last_flush": 0.0, "tokens": 0}
+    has_errors = False
+
+    total_items = len(uploaded_files or []) + (1 if pasted_text.strip() else 0)
+    status_ui = st.status("Running online extraction pipeline...", expanded=True)
+    with status_ui:
+        progress_bar = st.progress(0.0, text="Initializing...")
+        st.markdown("**Live Execution Log**")
+        log_box = st.empty()
+        st.markdown("**Live LLM Stream**")
+        stream_box = st.empty()
+
+        def log(msg: str) -> None:
+            ts = datetime.now().strftime("%H:%M:%S")
+            logs.append(f"[{ts}] {msg}")
+            tail = "\n".join(logs[-120:])
+            log_box.code(tail, language="text")
+
+        def reset_stream() -> None:
+            stream_buf.clear()
+            stream_state["tokens"] = 0
+            stream_state["last_flush"] = 0.0
+            stream_box.empty()
+
+        def handle_token(piece: str) -> None:
+            stream_buf.append(piece)
+            stream_state["tokens"] += 1
+            now = time.monotonic()
+            if stream_state["tokens"] % 8 == 0 or (now - stream_state["last_flush"]) >= 0.15:
+                stream_state["last_flush"] = now
+                stream_box.code("".join(stream_buf)[-2500:], language="json")
+
+        def flush_stream() -> None:
+            if stream_buf:
+                stream_box.code("".join(stream_buf)[-2500:], language="json")
+
+        def handle_event(event: dict[str, object]) -> None:
+            if event.get("stage") in ("llm_start", "llm_repair", "chunk_start"):
+                reset_stream()
+            elif event.get("stage") in ("llm_done", "chunk_done"):
+                flush_stream()
+            log(_format_event(event))
+
+        resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled else None
+        item_idx = 0
+
+        def _process_literature_doc(
+            display_name: str,
+            doc,
+            used_ocr: bool,
+            file_path: Path | None = None,
+        ) -> dict[str, object]:
+            nonlocal has_errors
+            pages = len(doc.pages)
+            total_chars = sum(len(p.text.strip()) for p in doc.pages)
+            chars_per_page = total_chars / max(1, pages)
+            n_tables = len(doc.tables)
+            log(f"Parsed {pages} page(s), {total_chars:,} chars ({chars_per_page:.0f} chars/page), {n_tables} table(s)")
+
+            if (
+                file_path is not None
+                and file_path.suffix.lower() == ".pdf"
+                and not used_ocr
+                and chars_per_page < SCANNED_CHARS_PER_PAGE_THRESHOLD
+            ):
+                log(
+                    f"WARNING: Low extractable text ({chars_per_page:.0f} chars/page) — likely a scanned/image PDF!"
+                )
+                ocr_token = MinerUConfig(api_token=cfg.mineru.api_token).resolve_api_token()
+                if auto_mineru_ocr and ocr_token:
+                    log(
+                        f"Switching to MinerU cloud OCR (model={cfg.mineru.model_version}, lang={cfg.mineru.language})..."
+                    )
+                    try:
+                        ocr_cfg = cfg.mineru.model_copy(update={"enabled": True, "api_token": ocr_token})
+                        doc = parse_document(file_path, mineru_config=ocr_cfg)
+                        used_ocr = True
+                        pages = len(doc.pages)
+                        total_chars = sum(len(p.text.strip()) for p in doc.pages)
+                        chars_per_page = total_chars / max(1, pages)
+                        n_tables = len(doc.tables)
+                        log(
+                            f"MinerU OCR complete: {pages} page(s), {total_chars:,} chars ({chars_per_page:.0f} chars/page), {n_tables} table(s)"
+                        )
+                    except Exception as ocr_exc:
+                        has_errors = True
+                        log(f"ERROR MinerU OCR failed: {type(ocr_exc).__name__}: {ocr_exc}")
+                else:
+                    log(
+                        "TIP: Enable 'Auto-use MinerU OCR' (with MINERU_API_KEY in .env) to extract text from scanned PDFs."
+                    )
+
+            row: dict[str, object] = {
+                "file": display_name,
+                "pages": pages,
+                "chars": total_chars,
+                "chars_per_page": round(chars_per_page, 1),
+                "ocr_used": used_ocr,
+                "coords_found": 0,
+                "engine_used": engine,
+                "records": 0,
+                "review": 0,
+                "tokens": 0,
+                "status": "ok",
+                "error": "",
+            }
+
+            if total_chars == 0:
+                row["status"] = "no_text"
+                row["error"] = "No extractable text (likely scanned PDF; OCR required)"
+                log(f"SKIP {display_name}: {row['error']}")
+                return row
+
+            if engine.startswith("Point Agent"):
+                pa_cfg = cfg.model_copy(deep=True)
+                pa_cfg.llm.max_tokens = min(pa_cfg.llm.max_tokens, 1024)
+                pa_cfg.llm.max_retries = max(pa_cfg.llm.max_retries, 1)
+                pa_client = create_llm_client(pa_cfg.llm, on_token=handle_token)
+                recs, rep = run_point_agent(
+                    doc,
+                    pa_client,
+                    max_calls=max_calls,
+                    allow_read=True,
+                    max_reads=2,
+                    taxonomy_resolver=resolver,
+                    on_event=handle_event,
+                )
+                agent_reports.append(rep)
+                n_pts = len(rep.get("points", []))
+                n_rev = sum(1 for p in rep.get("points", []) if p.get("status") == "review")
+                row["coords_found"] = n_pts
+                row["review"] = n_rev
+                row["tokens"] = int(rep.get("total_tokens", 0) or 0)
+                if rep.get("error"):
+                    has_errors = True
+                    row["status"] = "error"
+                    row["error"] = str(rep["error"])
+                elif rep.get("batch_errors"):
+                    has_errors = True
+                    row["status"] = "partial"
+                    row["error"] = f"{len(rep['batch_errors'])} batch parse error(s)"
+
+                if n_pts == 0 and total_chars >= SCANNED_CHARS_PER_PAGE_THRESHOLD and auto_fallback_locality:
+                    log(
+                        "0 printed coordinate pairs found -> falling back to Standard Pipeline for locality-only extraction..."
+                    )
+                    pipe_cfg = cfg.model_copy(deep=True)
+                    pipe_client = create_llm_client(pipe_cfg.llm, on_token=handle_token)
+                    pipeline = ExtractionPipeline(config=pipe_cfg, llm_client=pipe_client)
+                    recs = pipeline.extract_document(doc, on_event=handle_event)
+                    row["engine_used"] = "Standard Pipeline (fallback: 0 coords)"
+                    row["tokens"] = int(pipeline._total_tokens)
+                    n_geo = sum(
+                        1 for r in recs if r.decimal_latitude is not None and r.decimal_longitude is not None
+                    )
+                    log(
+                        f"Fallback complete: {len(recs)} record(s) ({n_geo} georeferenced, {len(recs) - n_geo} locality-only)"
+                    )
+                elif n_pts == 0 and not auto_fallback_locality:
+                    row["status"] = "no_coords"
+                    row["error"] = "0 printed coordinate pairs (enable fallback or switch to Standard Pipeline)"
+
+                extracted.extend(recs)
+                row["records"] = len(recs)
+                return row
+
+            pipe_cfg = cfg.model_copy(deep=True)
+            pipe_client = create_llm_client(pipe_cfg.llm, on_token=handle_token)
+            pipeline = ExtractionPipeline(config=pipe_cfg, llm_client=pipe_client)
+            recs = pipeline.extract_document(doc, on_event=handle_event)
+            extracted.extend(recs)
+            row["records"] = len(recs)
+            row["tokens"] = int(pipeline._total_tokens)
+            return row
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for uf in uploaded_files or []:
+                item_idx += 1
+                size_kb = len(uf.getvalue()) / 1024.0
+                progress_bar.progress(
+                    (item_idx - 1) / max(1, total_items),
+                    text=f"[{item_idx}/{total_items}] Processing {uf.name}...",
+                )
+                log(f"=== [{item_idx}/{total_items}] {uf.name} ({size_kb:.1f} KB) ===")
+                tmp_path = Path(tmpdir) / uf.name
+                if tmp_path.exists():
+                    tmp_path = Path(tmpdir) / f"{item_idx}_{uf.name}"
+                tmp_path.write_bytes(uf.getvalue())
+                try:
+                    if tmp_path.suffix.lower() in TABULAR_SUFFIXES:
+                        recs = extract_tabular_file(tmp_path, config=cfg)
+                        n_geo = sum(
+                            1 for r in recs if r.decimal_latitude is not None and r.decimal_longitude is not None
+                        )
+                        if resolver is not None and recs:
+                            resolver.enrich_records(recs)
+                        extracted.extend(recs)
+                        log(f"Tabular extract complete: {len(recs)} record(s), {n_geo} georeferenced (0 LLM tokens)")
+                        summaries.append(
+                            {
+                                "file": uf.name,
+                                "pages": 1,
+                                "chars": 0,
+                                "chars_per_page": 0.0,
+                                "ocr_used": False,
+                                "coords_found": n_geo,
+                                "engine_used": "Tabular (deterministic)",
+                                "records": len(recs),
+                                "review": 0,
+                                "tokens": 0,
+                                "status": "ok",
+                                "error": "",
+                            }
+                        )
+                    else:
+                        use_mineru_direct = cfg.mineru.enabled and tmp_path.suffix.lower() == ".pdf"
+                        if use_mineru_direct:
+                            log(
+                                f"Parsing PDF via MinerU cloud OCR (model={cfg.mineru.model_version}, lang={cfg.mineru.language})..."
+                            )
+                        doc = parse_document(
+                            tmp_path,
+                            mineru_config=cfg.mineru if use_mineru_direct else None,
+                        )
+                        summaries.append(
+                            _process_literature_doc(uf.name, doc, used_ocr=use_mineru_direct, file_path=tmp_path)
+                        )
+                except Exception as exc:
+                    has_errors = True
+                    log(f"ERROR processing {uf.name}: {type(exc).__name__}: {exc}")
+                    summaries.append(
+                        {
+                            "file": uf.name,
+                            "pages": 0,
+                            "chars": 0,
+                            "chars_per_page": 0.0,
+                            "ocr_used": False,
+                            "coords_found": 0,
+                            "engine_used": engine,
+                            "records": 0,
+                            "review": 0,
+                            "tokens": 0,
+                            "status": "error",
+                            "error": f"{type(exc).__name__}: {exc}",
+                        }
+                    )
+                progress_bar.progress(
+                    item_idx / max(1, total_items),
+                    text=f"[{item_idx}/{total_items}] Finished {uf.name}",
+                )
+
+            if pasted_text.strip():
+                item_idx += 1
+                progress_bar.progress(
+                    (item_idx - 1) / max(1, total_items),
+                    text=f"[{item_idx}/{total_items}] Processing pasted text...",
+                )
+                log(f"=== [{item_idx}/{total_items}] Pasted text ({len(pasted_text)} chars) ===")
+                try:
+                    doc = parse_raw_text(pasted_text)
+                    summaries.append(_process_literature_doc("pasted_text", doc, used_ocr=False, file_path=None))
+                except Exception as exc:
+                    has_errors = True
+                    log(f"ERROR processing pasted text: {type(exc).__name__}: {exc}")
+                    summaries.append(
+                        {
+                            "file": "pasted_text",
+                            "pages": 1,
+                            "chars": len(pasted_text),
+                            "chars_per_page": float(len(pasted_text)),
+                            "ocr_used": False,
+                            "coords_found": 0,
+                            "engine_used": engine,
+                            "records": 0,
+                            "review": 0,
+                            "tokens": 0,
+                            "status": "error",
+                            "error": f"{type(exc).__name__}: {exc}",
+                        }
+                    )
+                progress_bar.progress(1.0, text="Completed.")
+
+        final_state = "error" if (has_errors and not extracted) else "complete"
+        final_label = (
+            f"Finished with errors — {len(extracted)} record(s) extracted"
+            if has_errors
+            else f"Completed — {len(extracted)} record(s) extracted"
+        )
+        status_ui.update(label=final_label, state=final_state, expanded=(len(extracted) == 0 or has_errors))
+
+    st.session_state["records"] = extracted
+    st.session_state["agent_reports"] = agent_reports
+    st.session_state["run_logs"] = logs
+    st.session_state["file_summaries"] = summaries
 
 
 def main() -> None:
     _init_state()
-    st.title("occsift — Literature Occurrence Extraction & HITL Review")
+    st.title("OccSift — Literature Occurrence Extraction & HITL Review")
     st.caption(
         "Taxon-agnostic species occurrence extraction, verbatim grounding verification, "
         "non-destructive QC, and Darwin Core / GeoJSON export."
     )
 
-    cfg, engine, max_calls = _build_sidebar_config()
+    cfg, engine, max_calls, auto_mineru_ocr, auto_fallback_locality = _build_sidebar_config()
     tab_extract, tab_review, tab_export = st.tabs(
         ["1. Extract", "2. Review & Map (HITL)", "3. Export & Benchmark"]
     )
@@ -238,7 +624,7 @@ def main() -> None:
         pasted_text = st.text_area(
             "Or Paste Literature Text",
             value=st.session_state["text_input"],
-            height=240,
+            height=220,
         )
         st.session_state["text_input"] = pasted_text
 
@@ -246,77 +632,46 @@ def main() -> None:
             if not uploaded_files and not st.session_state["text_input"].strip():
                 st.warning("Upload at least one document/spreadsheet or paste literature text first.")
             else:
-                extracted: list[OccurrenceRecord] = []
-                agent_reports: list[dict] = []
-                try:
-                    with st.spinner("Extracting and validating occurrence records..."):
-                        if engine.startswith("Point Agent"):
-                            cfg.llm.max_tokens = min(cfg.llm.max_tokens, 1024)
-                            cfg.llm.max_retries = max(cfg.llm.max_retries, 1)
-                            client = create_llm_client(cfg.llm)
-                            resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled else None
-                            if uploaded_files:
-                                with tempfile.TemporaryDirectory() as tmpdir:
-                                    for index, uf in enumerate(uploaded_files, start=1):
-                                        tmp_path = Path(tmpdir) / uf.name
-                                        if tmp_path.exists():
-                                            tmp_path = Path(tmpdir) / f"{index}_{uf.name}"
-                                        tmp_path.write_bytes(uf.getvalue())
-                                        doc = parse_document(
-                                            tmp_path,
-                                            mineru_config=cfg.mineru if (cfg.mineru.enabled and tmp_path.suffix.lower() == ".pdf") else None,
-                                        )
-                                        recs, rep = run_point_agent(
-                                            doc,
-                                            client,
-                                            max_calls=max_calls,
-                                            allow_read=True,
-                                            max_reads=2,
-                                            taxonomy_resolver=resolver,
-                                        )
-                                        extracted.extend(recs)
-                                        agent_reports.append(rep)
-                            if st.session_state["text_input"].strip():
-                                doc = parse_raw_text(st.session_state["text_input"])
-                                recs, rep = run_point_agent(
-                                    doc,
-                                    client,
-                                    max_calls=max_calls,
-                                    allow_read=True,
-                                    max_reads=2,
-                                    taxonomy_resolver=resolver,
-                                )
-                                extracted.extend(recs)
-                                agent_reports.append(rep)
-                        else:
-                            pipeline = ExtractionPipeline(config=cfg)
-                            if uploaded_files:
-                                with tempfile.TemporaryDirectory() as tmpdir:
-                                    saved_paths = []
-                                    for index, uf in enumerate(uploaded_files, start=1):
-                                        tmp_path = Path(tmpdir) / uf.name
-                                        if tmp_path.exists():
-                                            tmp_path = Path(tmpdir) / f"{index}_{uf.name}"
-                                        tmp_path.write_bytes(uf.getvalue())
-                                        saved_paths.append(tmp_path)
-                                    recs, summary = pipeline.extract_batch(saved_paths)
-                                    extracted.extend(recs)
-                                    st.info(
-                                        f"Batch: {summary.succeeded_files}/{summary.total_files} files | "
-                                        f"elapsed={summary.elapsed_s:.2f}s | tokens={summary.total_tokens}"
-                                    )
-                                    for error in summary.failed_files:
-                                        st.warning(f"Failed {error.source_file}: {error.error}")
-                                    for error in summary.partial_files:
-                                        st.warning(f"Partial {error.source_file}: {error.error}")
-                            if st.session_state["text_input"].strip():
-                                extracted.extend(pipeline.extract_text(st.session_state["text_input"]))
+                _run_extraction_ui(
+                    cfg=cfg,
+                    engine=engine,
+                    max_calls=max_calls,
+                    auto_mineru_ocr=auto_mineru_ocr,
+                    auto_fallback_locality=auto_fallback_locality,
+                    uploaded_files=list(uploaded_files or []),
+                    pasted_text=st.session_state["text_input"],
+                )
 
-                    st.session_state["records"] = extracted
-                    st.session_state["agent_reports"] = agent_reports
-                    st.success(f"Extracted {len(extracted)} occurrence records.")
-                except Exception as exc:
-                    st.error(f"Extraction failed: {exc}")
+        summaries: list[dict[str, object]] = st.session_state.get("file_summaries", [])
+        logs: list[str] = st.session_state.get("run_logs", [])
+        records_now: list[OccurrenceRecord] = st.session_state.get("records", [])
+
+        if summaries:
+            n_err = sum(1 for s in summaries if s.get("status") == "error")
+            n_no_text = sum(1 for s in summaries if s.get("status") == "no_text")
+            n_no_coords = sum(1 for s in summaries if s.get("status") == "no_coords")
+            n_rev = sum(int(s.get("review", 0) or 0) for s in summaries)
+            if records_now:
+                st.success(f"Extracted {len(records_now)} occurrence record(s) across {len(summaries)} input(s).")
+            else:
+                reasons = []
+                if n_no_text:
+                    reasons.append(f"{n_no_text} scanned/empty PDF(s)")
+                if n_no_coords:
+                    reasons.append(f"{n_no_coords} file(s) with 0 printed coordinates")
+                if n_rev:
+                    reasons.append(f"{n_rev} mention(s) routed to Review Queue")
+                if n_err:
+                    reasons.append(f"{n_err} error(s)")
+                detail = "; ".join(reasons) or "inspect the per-file diagnostics and execution log below"
+                st.warning(f"Extracted 0 occurrence records ({detail}).")
+
+            st.subheader("Per-File Pipeline Diagnostics")
+            st.dataframe(pd.DataFrame(summaries), use_container_width=True)
+
+        if logs:
+            with st.expander("Pipeline Execution Log", expanded=(len(records_now) == 0)):
+                st.code("\n".join(logs), language="text")
 
     with tab_review:
         uploaded_predictions = st.file_uploader(

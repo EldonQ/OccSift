@@ -220,7 +220,7 @@ _SPACED_DMS = r"(?:(?<![A-Za-z])\d{1,3}[ \t]+[0-5]?\d[ \t]+[0-5]?\d(?:\.\d+)?|(?
 _HEMI_ANGLE = rf"(?:{_SPACED_DMS}|{_ANGLE})"
 _DIR = r"(?:北纬|南纬|东经|西经|[NSWE])"
 _LABELED_SEP = r"(?:\s*[,，;；/]\s*|\s+)(?:(?:verbatim|decimal)\s*)?(?:lon(?:g(?:itude)?)?|lng|lat(?:itude)?)\s*[:=]\s*"
-_SEPARATOR = rf"(?:{_LABELED_SEP}|\s*[,，;；/]\s*|\s+)"
+_SEPARATOR = rf"(?:{_LABELED_SEP}|\s*[,，、;；/]\s*|\s+)"
 _SIGNED_DD_PAIR = (
     r"(?:[+\-]\s*\d{1,2}\.\d{2,}\s*[,，;；]\s*[+\-]?\s*\d{1,3}\.\d{2,}"
     r"|\d{1,2}\.\d{2,}\s*[,，;；]\s*[+\-]\s*\d{1,3}\.\d{2,})"
@@ -248,7 +248,7 @@ def iter_coordinate_pairs(text: str) -> Iterator[tuple[int, int, ParsedCoordinat
     for match in _PRINTED_PAIR.finditer(normalized):
         raw = text[match.start() : match.end()]
         if match["ldd"]:
-            canonical = match.group().replace("，", ",").replace("；", ";")
+            canonical = match.group().replace("，", ",").replace("、", ",").replace("；", ";")
             canonical = re.sub(
                 r"(?:(?:verbatim|decimal)\s*)?(?:lon(?:g(?:itude)?)?|lng|lat(?:itude)?)\s*[:=]\s*",
                 "",
@@ -260,7 +260,7 @@ def iter_coordinate_pairs(text: str) -> Iterator[tuple[int, int, ParsedCoordinat
                 continue
             canonical = f"{parts[0]}, {parts[1]}"
         elif match["dd"]:
-            canonical = match.group().replace("，", ",").replace("；", ";")
+            canonical = match.group().replace("，", ",").replace("、", ",").replace("；", ";")
             canonical = re.sub(r"([+\-])\s+(?=\d)", r"\1", canonical)
         else:
             a, b = match["a"] or match["x"], match["b"] or match["y"]

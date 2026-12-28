@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from occsift.geo.coords import haversine_km, parse_coordinate_pair
+from occsift.geo.coords import haversine_km, iter_coordinate_pairs, parse_coordinate_pair
 
 
 def test_parse_english_dms() -> None:
@@ -163,3 +163,15 @@ def test_parse_and_scan_symbol_free_dms_and_ddm() -> None:
 
     # Non-coordinate numbers must not match
     assert list(iter_coordinate_pairs("Specimen 12 34 56 in table 2024, depth 5 10 20 m.")) == []
+
+
+def test_chinese_enumeration_comma_separator() -> None:
+    zh = list(iter_coordinate_pairs("采集地：重庆金佛山（北纬29°05′、东经107°10′）"))
+    assert len(zh) == 1
+    assert zh[0][2].latitude == pytest.approx(29 + 5 / 60, abs=1e-5)
+    assert zh[0][2].longitude == pytest.approx(107 + 10 / 60, abs=1e-5)
+
+    en = list(iter_coordinate_pairs("Site A (29°05′N、107°10′E)"))
+    assert len(en) == 1
+    assert en[0][2].latitude == pytest.approx(29 + 5 / 60, abs=1e-5)
+    assert en[0][2].longitude == pytest.approx(107 + 10 / 60, abs=1e-5)

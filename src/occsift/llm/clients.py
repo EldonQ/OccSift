@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections.abc import Callable
 from typing import Optional
 
 import httpx
@@ -54,6 +55,7 @@ class OpenAICompatibleClient(BaseLLMClient):
         max_retries: int = 2,
         response_journal_dir: Optional[str] = None,
         response_journal_include_prompts: bool = False,
+        on_token: Optional[Callable[[str], None]] = None,
     ) -> None:
         super().__init__(response_journal_dir, response_journal_include_prompts)
         self.base_url = base_url.rstrip("/")
@@ -64,6 +66,7 @@ class OpenAICompatibleClient(BaseLLMClient):
         self.max_tokens = max_tokens
         self.timeout_s = timeout_s
         self.max_retries = max(0, max_retries)
+        self.on_token = on_token
 
     def _headers(self) -> dict[str, str]:
         return {
@@ -85,6 +88,8 @@ class OpenAICompatibleClient(BaseLLMClient):
         }
         if self.reasoning_effort is not None:
             payload["reasoning_effort"] = self.reasoning_effort
+        if self.on_token is not None:
+            return self._complete_json_streaming(url, payload, system_prompt, user_prompt)
         try:
             with httpx.Client(timeout=self.timeout_s) as client:
                 resp = _post_with_retry(client, url, self._headers(), payload, self.max_retries)
@@ -106,6 +111,124 @@ class OpenAICompatibleClient(BaseLLMClient):
                     "provider": "openai_compatible",
                     "model": data.get("model", self.model),
                     "response_id": data.get("id"),
+                    "status": "ok",
+                    "raw_response": content,
+                    "usage": self.last_usage,
+                    "system_prompt": system_prompt,
+                    "user_prompt": user_prompt,
+                }
+            )
+            return content
+        except Exception as exc:
+            self._journal_response(
+                {
+                    "provider": "openai_compatible",
+                    "model": self.model,
+                    "status": "error",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "system_prompt": system_prompt,
+                    "user_prompt": user_prompt,
+                }
+            )
+            raise
+
+    def _complete_json_streaming(
+        self,
+        url: str,
+        base_payload: dict[str, object],
+        system_prompt: str,
+        user_prompt: str,
+    ) -> str:
+        payload = dict(base_payload)
+        payload["stream"] = True
+        payload["stream_options"] = {"include_usage": True}
+        try:
+            content_parts: list[str] = []
+            response_model = self.model
+            response_id: Optional[str] = None
+            usage: dict[str, object] = {}
+
+            with httpx.Client(timeout=self.timeout_s) as client:
+                dropped_compat = False
+                for attempt in range(self.max_retries + 1):
+                    try:
+                        with client.stream("POST", url, headers=self._headers(), json=payload) as resp:
+                            if resp.status_code == 400 and not dropped_compat:
+                                body_low = resp.read().decode("utf-8", errors="replace").lower()
+                                modified = False
+                                if "stream_options" in body_low and "stream_options" in payload:
+                                    payload.pop("stream_options", None)
+                                    modified = True
+                                if "response_format" in body_low and "response_format" in payload:
+                                    payload.pop("response_format", None)
+                                    modified = True
+                                if modified:
+                                    dropped_compat = True
+                                    continue
+                            if resp.status_code == 429 or resp.status_code >= 500:
+                                if attempt < self.max_retries:
+                                    retry_after = resp.headers.get("retry-after")
+                                    delay = (
+                                        min(30.0, float(retry_after))
+                                        if retry_after and retry_after.isdigit()
+                                        else min(30.0, 2 ** attempt)
+                                    )
+                                    time.sleep(delay)
+                                    continue
+                            resp.raise_for_status()
+                            ctype = (resp.headers.get("content-type") or "").lower()
+                            if "text/event-stream" not in ctype:
+                                data = json.loads(resp.read().decode("utf-8"))
+                                response_model = data.get("model", self.model)
+                                response_id = data.get("id")
+                                usage = data.get("usage") or {}
+                                text = data["choices"][0]["message"]["content"] or ""
+                                if text and self.on_token is not None:
+                                    self.on_token(text)
+                                content_parts.append(text)
+                            else:
+                                for raw_line in resp.iter_lines():
+                                    line = raw_line.strip()
+                                    if not line or not line.startswith("data:"):
+                                        continue
+                                    data_str = line[5:].strip()
+                                    if data_str == "[DONE]":
+                                        break
+                                    try:
+                                        chunk = json.loads(data_str)
+                                    except json.JSONDecodeError:
+                                        continue
+                                    if chunk.get("model"):
+                                        response_model = chunk["model"]
+                                    if chunk.get("id"):
+                                        response_id = chunk["id"]
+                                    if chunk.get("usage"):
+                                        usage = chunk["usage"]
+                                    for choice in chunk.get("choices") or []:
+                                        delta = choice.get("delta") or {}
+                                        piece = delta.get("content")
+                                        if piece:
+                                            content_parts.append(piece)
+                                            if self.on_token is not None:
+                                                self.on_token(piece)
+                            break
+                    except httpx.RequestError:
+                        if attempt >= self.max_retries:
+                            raise
+                        time.sleep(min(30.0, 2 ** attempt))
+                        content_parts.clear()
+
+            content = "".join(content_parts)
+            self.last_usage = {
+                "prompt_tokens": int(usage.get("prompt_tokens", 0) or 0),
+                "completion_tokens": int(usage.get("completion_tokens", 0) or 0),
+                "total_tokens": int(usage.get("total_tokens", 0) or 0),
+            }
+            self._journal_response(
+                {
+                    "provider": "openai_compatible",
+                    "model": response_model,
+                    "response_id": response_id,
                     "status": "ok",
                     "raw_response": content,
                     "usage": self.last_usage,
@@ -454,7 +577,10 @@ class MockLLMClient(BaseLLMClient):
         return True, "MockLLMClient ready (offline deterministic mode)"
 
 
-def create_llm_client(config: LLMConfig) -> BaseLLMClient:
+def create_llm_client(
+    config: LLMConfig,
+    on_token: Optional[Callable[[str], None]] = None,
+) -> BaseLLMClient:
     """Instantiate the appropriate LLM client from unified LLMConfig."""
     protocol = config.resolve_protocol()
     if protocol == "mock":
@@ -507,4 +633,5 @@ def create_llm_client(config: LLMConfig) -> BaseLLMClient:
         max_retries=config.max_retries,
         response_journal_dir=config.response_journal_dir,
         response_journal_include_prompts=config.response_journal_include_prompts,
+        on_token=on_token,
     )
