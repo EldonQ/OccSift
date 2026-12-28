@@ -91,6 +91,8 @@ def list_providers() -> None:
     typer.echo(f"{'Provider':<12} {'Protocol':<18} {'Default Model':<28} {'Env Key':<20} {'Default Base URL'}")
     typer.echo("-" * 115)
     for preset in PROVIDER_PRESETS.values():
+        if preset.protocol == "mock":
+            continue
         env_key = preset.env_key or "(none)"
         base_url = preset.base_url or "(custom/offline)"
         typer.echo(
@@ -422,7 +424,7 @@ def _benchmark_specs(
     if matrix is not None:
         return load_benchmark_matrix(matrix)
     specs: list[BenchmarkRunSpec] = []
-    for raw in (providers or "mock").split(","):
+    for raw in (providers or "air-outer").split(","):
         raw = raw.strip()
         if not raw:
             continue

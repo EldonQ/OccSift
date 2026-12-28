@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from occsift.config import OccSiftConfig, PROVIDER_PRESETS
+from occsift.config import LLMConfig, OccSiftConfig, PROVIDER_PRESETS
 from occsift.evaluation.metrics import evaluate_extractions, format_evaluation_markdown
 from occsift.postprocess.export import (
     DWC_COLUMNS,
@@ -25,24 +25,9 @@ from occsift.schemas import OccurrenceRecord
 from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
 
 st.set_page_config(
-    page_title="occsift — Species Occurrence Workbench",
+    page_title="OccSift — Species Occurrence Workbench",
     layout="wide",
 )
-
-SAMPLE_EN = """# Coastal and Montane Biodiversity Survey (2024)
-## 1. Taxonomic Records: *Panthera pardus*
-Specimens of Panthera pardus were recorded near Mount Tianmu (30°19'30"N, 119°26'45"E) at 1120 m a.s.l. on 2024-05-14.
-Additional camera-trap evidence of P. pardus was documented at Gutianshan Nature Reserve (29.2485°N, 118.1162°E) in 2024-06.
-
-## 2. Taxonomic Records: *Ginkgo biloba*
-Wild populations of Ginkgo biloba were surveyed at Xitianmu Mountain, Zhejiang, China (30°20'12"N, 119°25'40"E) at 980 m elevation.
-"""
-
-SAMPLE_ZH = """# 华东山地生物多样性调查报告（2024）
-## 一、调查记录
-在天目山自然保护区采集到银杏（Ginkgo biloba）标本，坐标北纬30°20'12"，东经119°25'40"，海拔980 m，记录时间2024年5月18日。
-在百山祖国家公园发现黄腹角雉（Tragopan caboti），坐标北纬27.7562°，东经119.1935°，海拔1450米。
-"""
 
 
 def _init_state() -> None:
@@ -145,22 +130,30 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, str, int]:
     engine = st.sidebar.selectbox(
         "Extraction Engine",
         ["Point Agent (Coordinate-Anchored)", "Standard Pipeline"],
-        index=1,
+        index=0,
     )
     max_calls = int(st.sidebar.number_input("Agent Max Calls / Document", min_value=1, max_value=50, value=8))
 
-    providers = list(PROVIDER_PRESETS.keys())
-    default_idx = providers.index("mock") if "mock" in providers else 0
+    providers = [k for k, v in PROVIDER_PRESETS.items() if v.protocol != "mock"]
+    default_idx = providers.index("air-outer") if "air-outer" in providers else 0
     provider = st.sidebar.selectbox("Provider Preset", providers, index=default_idx)
     preset = PROVIDER_PRESETS[provider]
+    default_model = LLMConfig(provider=provider).resolve_model()
+    env_key_present = bool(LLMConfig(provider=provider).resolve_api_key())
 
-    model = st.sidebar.text_input("Model", value=preset.default_model)
+    model = st.sidebar.text_input("Model", value=default_model)
     base_url = st.sidebar.text_input("Base URL", value=preset.base_url or "")
     api_key = st.sidebar.text_input(
         f"API Key ({preset.env_key or 'optional'})",
         value="",
         type="password",
     )
+    if api_key.strip():
+        st.sidebar.caption("Using API key entered above.")
+    elif env_key_present and preset.requires_api_key:
+        st.sidebar.caption(f"Loaded `{preset.env_key}` from `.env` (leave blank to use it).")
+    elif preset.requires_api_key:
+        st.sidebar.warning(f"No `{preset.env_key}` found in `.env`. Enter a key above to run extraction.")
     temperature = st.sidebar.slider("Temperature", 0.0, 1.0, 0.0, 0.05)
     reasoning_effort = st.sidebar.selectbox(
         "Reasoning Effort",
@@ -237,91 +230,93 @@ def main() -> None:
     )
 
     with tab_extract:
-        col1, col2 = st.columns([2, 1])
-        with col1:
-            uploaded_files = st.file_uploader(
-                "Upload Literature or Survey Tables (PDF / DOCX / TXT / MD / XML / JATS / XLSX / XLS / CSV)",
-                type=["pdf", "docx", "txt", "md", "xml", "jats", "xlsx", "xls", "csv"],
-                accept_multiple_files=True,
-            )
-            pasted_text = st.text_area(
-                "Or Paste Literature Text",
-                value=st.session_state["text_input"],
-                height=240,
-            )
-            st.session_state["text_input"] = pasted_text
-        with col2:
-            st.markdown("**Quick Demo Samples**")
-            if st.button("Load Sample (EN)"):
-                st.session_state["text_input"] = SAMPLE_EN
-                st.rerun()
-            if st.button("Load Sample (ZH)"):
-                st.session_state["text_input"] = SAMPLE_ZH
-                st.rerun()
-            st.info(
-                "Tip: Select `mock` in the sidebar to test the entire pipeline offline without an API key, "
-                "or switch to `custom` for StepFun/OpenAI-compatible endpoints, `deepseek`, `openai`, `qwen`, `gemini`, `ollama`, etc."
-            )
+        uploaded_files = st.file_uploader(
+            "Upload Literature or Survey Tables (PDF / DOCX / TXT / MD / XML / JATS / XLSX / XLS / CSV)",
+            type=["pdf", "docx", "txt", "md", "xml", "jats", "xlsx", "xls", "csv"],
+            accept_multiple_files=True,
+        )
+        pasted_text = st.text_area(
+            "Or Paste Literature Text",
+            value=st.session_state["text_input"],
+            height=240,
+        )
+        st.session_state["text_input"] = pasted_text
 
         if st.button("Run Extraction", type="primary"):
-            extracted: list[OccurrenceRecord] = []
-            agent_reports: list[dict] = []
-            with st.spinner("Extracting and validating occurrence records..."):
-                if engine.startswith("Point Agent"):
-                    cfg.llm.max_tokens = min(cfg.llm.max_tokens, 1024)
-                    cfg.llm.max_retries = 0
-                    client = None if cfg.llm.provider == "mock" else create_llm_client(cfg.llm)
-                    resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled else None
-                    if uploaded_files:
-                        with tempfile.TemporaryDirectory() as tmpdir:
-                            for index, uf in enumerate(uploaded_files, start=1):
-                                tmp_path = Path(tmpdir) / uf.name
-                                if tmp_path.exists():
-                                    tmp_path = Path(tmpdir) / f"{index}_{uf.name}"
-                                tmp_path.write_bytes(uf.getvalue())
-                                doc = parse_document(
-                                    tmp_path,
-                                    mineru_config=cfg.mineru if (cfg.mineru.enabled and tmp_path.suffix.lower() == ".pdf") else None,
-                                )
+            if not uploaded_files and not st.session_state["text_input"].strip():
+                st.warning("Upload at least one document/spreadsheet or paste literature text first.")
+            else:
+                extracted: list[OccurrenceRecord] = []
+                agent_reports: list[dict] = []
+                try:
+                    with st.spinner("Extracting and validating occurrence records..."):
+                        if engine.startswith("Point Agent"):
+                            cfg.llm.max_tokens = min(cfg.llm.max_tokens, 1024)
+                            cfg.llm.max_retries = max(cfg.llm.max_retries, 1)
+                            client = create_llm_client(cfg.llm)
+                            resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled else None
+                            if uploaded_files:
+                                with tempfile.TemporaryDirectory() as tmpdir:
+                                    for index, uf in enumerate(uploaded_files, start=1):
+                                        tmp_path = Path(tmpdir) / uf.name
+                                        if tmp_path.exists():
+                                            tmp_path = Path(tmpdir) / f"{index}_{uf.name}"
+                                        tmp_path.write_bytes(uf.getvalue())
+                                        doc = parse_document(
+                                            tmp_path,
+                                            mineru_config=cfg.mineru if (cfg.mineru.enabled and tmp_path.suffix.lower() == ".pdf") else None,
+                                        )
+                                        recs, rep = run_point_agent(
+                                            doc,
+                                            client,
+                                            max_calls=max_calls,
+                                            allow_read=True,
+                                            max_reads=2,
+                                            taxonomy_resolver=resolver,
+                                        )
+                                        extracted.extend(recs)
+                                        agent_reports.append(rep)
+                            if st.session_state["text_input"].strip():
+                                doc = parse_raw_text(st.session_state["text_input"])
                                 recs, rep = run_point_agent(
-                                    doc, client, max_calls=max_calls, allow_read=True, taxonomy_resolver=resolver
+                                    doc,
+                                    client,
+                                    max_calls=max_calls,
+                                    allow_read=True,
+                                    max_reads=2,
+                                    taxonomy_resolver=resolver,
                                 )
                                 extracted.extend(recs)
                                 agent_reports.append(rep)
-                    if st.session_state["text_input"].strip():
-                        doc = parse_raw_text(st.session_state["text_input"])
-                        recs, rep = run_point_agent(
-                            doc, client, max_calls=max_calls, allow_read=True, taxonomy_resolver=resolver
-                        )
-                        extracted.extend(recs)
-                        agent_reports.append(rep)
-                else:
-                    pipeline = ExtractionPipeline(config=cfg)
-                    if uploaded_files:
-                        with tempfile.TemporaryDirectory() as tmpdir:
-                            saved_paths = []
-                            for index, uf in enumerate(uploaded_files, start=1):
-                                tmp_path = Path(tmpdir) / uf.name
-                                if tmp_path.exists():
-                                    tmp_path = Path(tmpdir) / f"{index}_{uf.name}"
-                                tmp_path.write_bytes(uf.getvalue())
-                                saved_paths.append(tmp_path)
-                            recs, summary = pipeline.extract_batch(saved_paths)
-                            extracted.extend(recs)
-                            st.info(
-                                f"Batch: {summary.succeeded_files}/{summary.total_files} files | "
-                                f"elapsed={summary.elapsed_s:.2f}s | tokens={summary.total_tokens}"
-                            )
-                            for error in summary.failed_files:
-                                st.warning(f"Failed {error.source_file}: {error.error}")
-                            for error in summary.partial_files:
-                                st.warning(f"Partial {error.source_file}: {error.error}")
-                    if st.session_state["text_input"].strip():
-                        extracted.extend(pipeline.extract_text(st.session_state["text_input"]))
+                        else:
+                            pipeline = ExtractionPipeline(config=cfg)
+                            if uploaded_files:
+                                with tempfile.TemporaryDirectory() as tmpdir:
+                                    saved_paths = []
+                                    for index, uf in enumerate(uploaded_files, start=1):
+                                        tmp_path = Path(tmpdir) / uf.name
+                                        if tmp_path.exists():
+                                            tmp_path = Path(tmpdir) / f"{index}_{uf.name}"
+                                        tmp_path.write_bytes(uf.getvalue())
+                                        saved_paths.append(tmp_path)
+                                    recs, summary = pipeline.extract_batch(saved_paths)
+                                    extracted.extend(recs)
+                                    st.info(
+                                        f"Batch: {summary.succeeded_files}/{summary.total_files} files | "
+                                        f"elapsed={summary.elapsed_s:.2f}s | tokens={summary.total_tokens}"
+                                    )
+                                    for error in summary.failed_files:
+                                        st.warning(f"Failed {error.source_file}: {error.error}")
+                                    for error in summary.partial_files:
+                                        st.warning(f"Partial {error.source_file}: {error.error}")
+                            if st.session_state["text_input"].strip():
+                                extracted.extend(pipeline.extract_text(st.session_state["text_input"]))
 
-            st.session_state["records"] = extracted
-            st.session_state["agent_reports"] = agent_reports
-            st.success(f"Extracted {len(extracted)} occurrence records.")
+                    st.session_state["records"] = extracted
+                    st.session_state["agent_reports"] = agent_reports
+                    st.success(f"Extracted {len(extracted)} occurrence records.")
+                except Exception as exc:
+                    st.error(f"Extraction failed: {exc}")
 
     with tab_review:
         uploaded_predictions = st.file_uploader(

@@ -22,21 +22,22 @@ occsift providers
 
 | Provider | Protocol | Environment Key | Notes |
 |---|---|---|---|
-| `openai` | OpenAI-compatible | `OPENAI_API_KEY` | Default in `configs/occsift.example.yaml` |
+| `air-outer` | OpenAI-compatible | `AIR_OUTER_API_KEY`, `AIR_OUTER_MODEL` | **Default** Step endpoint (`step-canvas-internal`) |
+| `openai` | OpenAI-compatible | `OPENAI_API_KEY` | OpenAI official API |
 | `deepseek` | OpenAI-compatible | `DEEPSEEK_API_KEY` | DeepSeek API |
 | `anthropic` | Anthropic Messages | `ANTHROPIC_API_KEY` | Claude models |
 | `gemini` | OpenAI-compatible | `GEMINI_API_KEY` | Google Gemini endpoint |
 | `openrouter` | OpenAI-compatible | `OPENROUTER_API_KEY` | Multi-model router |
 | `qwen` | OpenAI-compatible | `DASHSCOPE_API_KEY` | Alibaba DashScope |
 | `qianwenai` / `qianwenai-plan` | OpenAI-compatible | `QIANWENAI_API_KEY` | Qianwen AI platform |
-| `air-outer` | OpenAI-compatible | `AIR_OUTER_API_KEY`, `AIR_OUTER_MODEL` | Default CLI preset for `points` |
 | `ollama` / `vllm` / `lmstudio` | OpenAI-compatible | *(none)* | Local inference servers |
 | `custom` | OpenAI-compatible | `OCCSIFT_API_KEY` | Custom `--base-url` and `--model` |
-| `mock` | Offline | *(none)* | Deterministic offline demo and testing |
 
 Verify connectivity and credentials with:
 
 ```bash
+occsift doctor
+# or check another preset:
 occsift doctor --provider openai
 ```
 

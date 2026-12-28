@@ -25,7 +25,7 @@ flowchart LR
 - **Zero-cost coordinate anchoring** — Deterministically detects and converts DMS, DDM, DD, Unicode-minus, and Chinese coordinate pairs. Papers without printed coordinates stop with **0 LLM calls and 0 tokens**.
 - **Verbatim span grounding** — Links only scientific names and localities verified verbatim in source excerpts; uncertain mentions are routed to a human-in-the-loop (HITL) review queue instead of hallucinated.
 - **Role filtering** — Distinguishes focal study collections from comparative museum material, hosts, distribution ranges, background mentions, and references.
-- **Multi-provider LLM support** — Works with OpenAI, DeepSeek, Anthropic, Gemini, OpenRouter, Qwen, Qianwen AI, air-outer, or local servers (`ollama`, `vllm`, `lmstudio`), plus an offline `mock` mode.
+- **Multi-provider LLM support** — Defaults to Step (`air-outer` / `step-canvas-internal`), and supports OpenAI, DeepSeek, Anthropic, Gemini, OpenRouter, Qwen, Qianwen AI, or local servers (`ollama`, `vllm`, `lmstudio`).
 - **Deterministic survey spreadsheets** — Parses heterogeneous `.xlsx` / `.xls` / `.csv` ecological survey tables in seconds with **0 LLM tokens**.
 - **Standards-compliant exports & HITL UI** — Outputs Darwin Core CSV, GeoJSON, and JSON alongside a `points.json` audit ledger and optional Streamlit review workbench.
 
@@ -45,30 +45,30 @@ pip install -e ".[dev,ui]"         # Development & test suite
 
 ## Quickstart
 
-Configure any cloud or local LLM via `.env` (or skip for `--scan-only` / `mock` / spreadsheet modes):
+Configure your API credentials in `.env` (defaults to `air-outer` / `step-canvas-internal`):
 
 ```bash
-cp .env.example .env               # Add key(s) for your provider (never commit .env)
-occsift providers                  # List built-in LLM presets
-occsift doctor --provider openai   # Verify credentials and endpoint connectivity
+cp .env.example .env               # Add AIR_OUTER_API_KEY (or another provider key); never commit .env
+occsift providers                  # List supported LLM presets
+occsift doctor                     # Verify default Step (air-outer) connectivity
 ```
 
 ### CLI
 
 ```bash
-# 1. Zero-cost local coordinate scan (no API key, no upload)
+# 1. Zero-cost local coordinate scan (no LLM calls)
 occsift points paper.xml --scan-only -o output/scan
 
-# 2. Extract occurrences with PointAgent (flagship workflow)
-occsift points paper.pdf --provider openai --model gpt-4o-mini --resolve-taxonomy -o output/points
+# 2. Extract occurrences online with PointAgent (defaults to air-outer / step-canvas-internal)
+occsift points paper.pdf --resolve-taxonomy -o output/points
 
-# 3. Extract from ecological survey spreadsheets (deterministic, 0 LLM tokens)
+# 3. Extract with an alternative provider
+occsift points paper.pdf --provider openai --model gpt-4o-mini -o output/points
+
+# 4. Extract from ecological survey spreadsheets (deterministic, 0 LLM tokens)
 occsift extract survey_data.xlsx -o output/tabular
 
-# 4. Offline demo using bundled sample files
-occsift extract examples/sample_paper_en.txt examples/sample_paper_zh.txt --provider mock -o output/demo
-
-# 5. Launch the optional Streamlit HITL review workbench
+# 5. Launch the Streamlit HITL extraction & review workbench
 occsift ui
 ```
 

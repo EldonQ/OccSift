@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Removed all user-facing offline demo modes and built-in sample text buttons from the Streamlit UI, CLI provider listing, config templates, and docs; defaulted online extraction across CLI, UI, and `LLMConfig` to `air-outer` (`step-canvas-internal`) with `PointAgent`.
+
 - Reorganized the repository to open-source scientific Python conventions:
   - Structured `src/occsift/` into clean semantic subpackages (`agents/`, `parsers/`, `geo/`, `llm/`, `postprocess/`, `evaluation/`, `pipeline/`, `ui/`) with zero changes to extraction logic.
   - Streamlined repository root: moved templates to `configs/`, added `docs/` (`architecture.md`, `configuration.md`, `benchmarks.md`), and removed Windows-specific/redundant root files (`environment.json`, `requirements.lock`, `THIRD_PARTY_NOTICES.md`).

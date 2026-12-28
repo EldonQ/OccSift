@@ -7,15 +7,16 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_workbench_runs_offline_demo() -> None:
+def test_workbench_defaults_to_online_step_point_agent() -> None:
     app = AppTest.from_file(ROOT / "src" / "occsift" / "ui" / "app.py").run(timeout=15)
     assert not app.exception
-    sample = next(button for button in app.button if button.label == "Load Sample (EN)")
-    sample.click().run(timeout=15)
-    run = next(button for button in app.button if button.label == "Run Extraction")
-    run.click().run(timeout=15)
-    assert not app.exception
-    assert len(app.session_state["records"]) == 3
+    selectboxes = {sb.label: sb for sb in app.selectbox}
+    assert selectboxes["Extraction Engine"].value == "Point Agent (Coordinate-Anchored)"
+    assert selectboxes["Provider Preset"].value == "air-outer"
+    assert "mock" not in selectboxes["Provider Preset"].options
+    model_input = next(ti for ti in app.text_input if ti.label == "Model")
+    assert model_input.value != ""
+    assert all(not btn.label.startswith("Load Sample") for btn in app.button)
 
 
 def test_point_ledger_review_helpers() -> None:

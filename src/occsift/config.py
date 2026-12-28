@@ -30,8 +30,8 @@ PROVIDER_PRESETS: dict[str, ProviderPreset] = {
         protocol="openai_compatible",
         base_url="https://co.air-outer.com/v1",
         env_key="AIR_OUTER_API_KEY",
-        default_model="",
-        description="OpenAI-compatible endpoint with a user-selected AIR_OUTER_MODEL",
+        default_model="step-canvas-internal",
+        description="Step / air-outer OpenAI-compatible endpoint (default)",
     ),
     "openai": ProviderPreset(
         name="openai",
@@ -182,7 +182,7 @@ class LLMConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    provider: str = "openai"
+    provider: str = "air-outer"
     model: Optional[str] = None
     base_url: Optional[str] = None
     api_key: Optional[str] = None
@@ -223,9 +223,7 @@ class LLMConfig(BaseModel):
         if preset.name == "air-outer":
             load_dotenv_file()
             model = os.environ.get("AIR_OUTER_MODEL", "").strip()
-            if not model:
-                raise ValueError("Set AIR_OUTER_MODEL in .env to the model ID supplied by your provider.")
-            return model
+            return model or preset.default_model
         return preset.default_model
 
     def resolve_api_key(self, dotenv_path: str | Path = ".env") -> Optional[str]:

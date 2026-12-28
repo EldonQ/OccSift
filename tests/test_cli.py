@@ -15,8 +15,10 @@ EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 def test_cli_providers_and_init_config(tmp_path: Path) -> None:
     res = runner.invoke(app, ["providers"])
     assert res.exit_code == 0
+    assert "air-outer" in res.stdout
     assert "deepseek" in res.stdout
     assert "ollama" in res.stdout
+    assert "mock" not in res.stdout
 
     cfg_path = tmp_path / "occsift.yaml"
     res_init = runner.invoke(app, ["init-config", "--output", str(cfg_path)])
