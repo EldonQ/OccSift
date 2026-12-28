@@ -10,6 +10,7 @@ Compares:
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -25,7 +26,7 @@ from occsift.geo.coords import parse_coordinate_pair  # noqa: E402
 from occsift.schemas import OccurrenceRecord  # noqa: E402
 
 DIST_KM = 1.0
-OUT_DIR = ROOT / "benchmarks" / "runs" / "model_matched_ablation_v1"
+DEFAULT_OUT_DIR = ROOT / "benchmarks" / "runs" / "model_matched_ablation_v1"
 
 MEE_PAPERS = [
     ("en_insects_megachilidae_nakhchivan_2025", "clean_final_v1", ROOT / "benchmarks/clean_final_v1/ground_truth/en_insects_megachilidae_nakhchivan_2025.csv"),
@@ -237,6 +238,10 @@ def _holzapfelae_reviewed_comparison() -> dict[str, Any]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    args = parser.parse_args()
+    OUT_DIR = args.out_dir.resolve()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     oa_papers = []
     with (OA_DIR / "manifest.csv").open("r", encoding="utf-8-sig", newline="") as fh:

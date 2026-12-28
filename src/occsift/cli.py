@@ -18,7 +18,7 @@ from occsift.benchmark import (
     run_benchmark,
     run_corpus_benchmark,
 )
-from occsift.config import LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
+from occsift.config import OccSiftConfig, PROVIDER_PRESETS
 from occsift.evaluate import (
     evaluate_extractions,
     format_evaluation_markdown,
@@ -129,40 +129,6 @@ def doctor(
         else:
             typer.echo(f"[FAIL] {m_msg}")
             raise typer.Exit(code=1)
-
-
-@app.command("study")
-def study(
-    source: Path = typer.Argument(..., exists=True, dir_okay=False),
-    out_dir: Path = typer.Option(Path("output/studies"), "--out-dir", "-o"),
-    config: Optional[Path] = typer.Option(None, "--config", "-c", help="Path to YAML config."),
-    provider: Optional[str] = typer.Option(None, "--provider", "-p", help="LLM provider preset (defaults to air-outer)."),
-    model: Optional[str] = typer.Option(None, "--model", "-m", help="Model name override."),
-    base_url: Optional[str] = typer.Option(None, "--base-url", help="Endpoint base URL override."),
-    local: bool = typer.Option(False, "--local", help="Use local rules only, no network calls."),
-    allow_mineru: bool = typer.Option(False, "--allow-mineru", help="Allow one PDF table page to be sent to MinerU."),
-) -> None:
-    """Plan and audit collection events from JATS, adjacent XLSX supplements and optional PDF."""
-    from occsift.study_agent import run_study
-
-    if local and allow_mineru:
-        raise typer.BadParameter("--local cannot be combined with --allow-mineru.")
-    dest = out_dir / source.stem
-    if local:
-        dest = dest / "local"
-    try:
-        cfg = _build_config(config, provider or (None if config else "air-outer"), model, base_url, None, None)
-        cfg.llm.max_tokens = min(cfg.llm.max_tokens, 256)
-        cfg.llm.max_retries = 0
-        client = None if local else create_llm_client(cfg.llm)
-        mineru = MinerUClient(MinerUConfig(enabled=True, language="en", timeout_s=100)) if allow_mineru else None
-        report = run_study(source, dest, client, mineru)
-    except (ValueError, FileNotFoundError) as exc:
-        raise typer.BadParameter(str(exc)) from exc
-    typer.echo(json.dumps({k: report[k] for k in ("summary", "usage", "pdf")}, indent=2))
-    for item in report["trace"]:
-        typer.echo(f"{item['stage']} ({item['mode']}): {item.get('fallback', item.get('decision', {}))}")
-    typer.echo(str(dest / "study.json"))
 
 
 @app.command("points")

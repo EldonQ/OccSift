@@ -127,7 +127,7 @@ All systems below ran on the **exact same LLM** (`step-canvas-internal` via `air
 ```text
 occsift/
 ├── src/occsift/                 # Core Python package (flagship PointAgent + tabular + LLM/Geo/QC/Export + optional UI)
-├── tests/                        # 294 offline regression tests
+├── tests/                        # 270 offline regression tests
 ├── tools/                        # Organized CLI scripts (see tools/README.md)
 │   ├── corpus/                   # Corpus builders, hash validation & annotation packets
 │   ├── verify/                   # Deterministic XML verifiers, 3rd-pass audit & human sign-off

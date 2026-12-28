@@ -1,13 +1,13 @@
 """Build adjudicated ground truth, IAA report, and human spot-check Excel packet
-for the strictly untouched final_test_20 blind split: benchmarks/oa_corpus_100/final_test_20/.
+for an oa_corpus_100 split (gold_20, final_test_20, final_blind_20, final_blind_20_b).
 
-Handles genuine A-vs-B disagreements transparently: computes raw A-vs-B IAA BEFORE
-adjudication and applies optional adjudication_overrides.json (adjudicated strictly
-against raw JATS XML, never model predictions).
+NOTE: Do NOT run in-place against splits that already carry 3rd-pass AI audit verdicts
+(`triple_ai_audited_no_human_signoff`). Pass --out-dir to write to a separate directory.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -26,14 +26,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from occsift.evaluate import _norm_species  # noqa: E402
 
 CORPUS_DIR = ROOT / "benchmarks" / "oa_corpus_100"
-FINAL_DIR = CORPUS_DIR / "final_test_20"
-ANN_DIR = FINAL_DIR / "annotation"
-GT_DIR = FINAL_DIR / "ground_truth"
 MANIFEST_PATH = CORPUS_DIR / "manifest.csv"
 SPLITS_PATH = CORPUS_DIR / "splits.json"
-ANN_A_PATH = ANN_DIR / "annotator_a.json"
-ANN_B_PATH = ANN_DIR / "annotator_b.json"
-OVERRIDES_PATH = ANN_DIR / "adjudication_overrides.json"
 
 ANNOTATION_STATUS = "dual_subagent_adjudicated_pending_human_signoff"
 
@@ -48,6 +42,62 @@ CSV_FIELDNAMES = [
     "annotation_status",
     "notes",
 ]
+
+SPLIT_CONFIGS: dict[str, dict[str, Any]] = {
+    "gold_20": {
+        "splits_key": "val_20",
+        "xlsx": "human_spotcheck_packet_20.xlsx",
+        "date": "2026-12-25",
+        "annotators": "Annotator A and Annotator B",
+        "pre_registered_commit": None,
+        "frozen_commit": None,
+        "allow_overrides": False,
+        "leak_note": (
+            "All 20 papers are strictly held out from `clean_final_v1` / `oa_expanded_v1`, "
+            "and **both blind subagents completed annotation BEFORE any `occsift` model prediction was executed**."
+        ),
+    },
+    "final_test_20": {
+        "splits_key": "final_test_20",
+        "xlsx": "human_spotcheck_packet_final_20.xlsx",
+        "date": "2026-12-26",
+        "annotators": "Annotator A and Annotator B",
+        "pre_registered_commit": None,
+        "frozen_commit": "4d0f210",
+        "allow_overrides": True,
+        "leak_note": (
+            "All 20 papers were pre-registered in `splits.json` (`final_test_20`) and strictly untouched "
+            "prior to freezing commit `4d0f210`. Both blind subagents annotated the raw XMLs BEFORE any predictions were scored."
+        ),
+    },
+    "final_blind_20": {
+        "splits_key": "final_blind_20",
+        "xlsx": "human_spotcheck_packet_blind_20.xlsx",
+        "date": "2026-12-27",
+        "annotators": "Annotator C and Annotator D",
+        "pre_registered_commit": "53d7ca5",
+        "frozen_commit": "5bf5736",
+        "allow_overrides": True,
+        "leak_note": (
+            "All 20 papers were pre-registered in `splits.json` (`final_blind_20`, commit `53d7ca5`) "
+            "BEFORE any Phase 2b code edit (`5bf5736`), and NEVER inspected prior to freezing `5bf5736`. "
+            "Both blind subagents annotated the raw XMLs BEFORE any predictions were scored."
+        ),
+    },
+    "final_blind_20_b": {
+        "splits_key": "final_blind_20_b",
+        "xlsx": "human_spotcheck_packet_blind_20_b.xlsx",
+        "date": "2026-12-27",
+        "annotators": "Annotator E and Annotator F",
+        "pre_registered_commit": "1f06ed5",
+        "frozen_commit": "af827cb",
+        "allow_overrides": True,
+        "leak_note": (
+            "Pre-registered in `splits.json` (`final_blind_20_b`, commit `1f06ed5`) "
+            "BEFORE any Phase 2c `src/` edit (`af827cb`), and NEVER inspected prior to freezing `af827cb`."
+        ),
+    },
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -93,24 +143,38 @@ def prf(tp: int, na: int, nb: int) -> dict[str, Any]:
     }
 
 
-def main() -> int:
+def _extract_included(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    return entry.get("included", entry.get("records", []))
+
+
+def build_split(split_name: str, out_dir: Path | None = None) -> int:
+    cfg = SPLIT_CONFIGS[split_name]
+    src_ann_dir = CORPUS_DIR / split_name / "annotation"
+    dest_dir = out_dir.resolve() if out_dir is not None else (CORPUS_DIR / split_name)
+    dest_ann_dir = dest_dir / "annotation"
+    dest_gt_dir = dest_dir / "ground_truth"
+    dest_ann_dir.mkdir(parents=True, exist_ok=True)
+    dest_gt_dir.mkdir(parents=True, exist_ok=True)
+
     with MANIFEST_PATH.open("r", encoding="utf-8-sig", newline="") as fh:
         manifest_map = {r["paper_id"]: r for r in csv.DictReader(fh)}
-    splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
-    expected_ids = sorted(splits["final_test_20"])
 
-    ann_a = json.loads(ANN_A_PATH.read_text(encoding="utf-8"))
-    ann_b = json.loads(ANN_B_PATH.read_text(encoding="utf-8"))
+    splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
+    splits_key = str(cfg["splits_key"])
+    ann_a = json.loads((src_ann_dir / "annotator_a.json").read_text(encoding="utf-8"))
+    ann_b = json.loads((src_ann_dir / "annotator_b.json").read_text(encoding="utf-8"))
     papers_a = ann_a["papers"]
     papers_b = ann_b["papers"]
+
+    expected_ids = sorted(splits[splits_key]) if splits_key in splits else sorted(papers_a.keys())
+    overrides_path = src_ann_dir / "adjudication_overrides.json"
     overrides: dict[str, Any] = {}
-    if OVERRIDES_PATH.is_file():
-        overrides = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8")).get("papers", {})
+    if cfg["allow_overrides"] and overrides_path.is_file():
+        overrides = json.loads(overrides_path.read_text(encoding="utf-8")).get("papers", {})
 
     assert sorted(papers_a.keys()) == expected_ids, f"A keys mismatch: {set(papers_a) ^ set(expected_ids)}"
     assert sorted(papers_b.keys()) == expected_ids, f"B keys mismatch: {set(papers_b) ^ set(expected_ids)}"
 
-    GT_DIR.mkdir(parents=True, exist_ok=True)
     all_keys_a: set[tuple[str, str, float, float]] = set()
     all_keys_b: set[tuple[str, str, float, float]] = set()
     stratum_stats: dict[str, dict[str, int]] = defaultdict(lambda: {"papers": 0, "a": 0, "b": 0, "tp": 0})
@@ -132,10 +196,10 @@ def main() -> int:
         if disk_sha != mrow["sha256"]:
             raise ValueError(f"SHA-256 mismatch for {pid}")
 
-        inc_a = papers_a[pid]["included"]
-        inc_b = papers_b[pid]["included"]
-        exc_a = papers_a[pid]["excluded_coordinates"]
-        exc_b = papers_b[pid]["excluded_coordinates"]
+        inc_a = _extract_included(papers_a[pid])
+        inc_b = _extract_included(papers_b[pid])
+        exc_a = papers_a[pid].get("excluded_coordinates", [])
+        exc_b = papers_b[pid].get("excluded_coordinates", [])
 
         map_a: dict[tuple[str, str, float, float], dict[str, Any]] = {}
         for r in inc_a:
@@ -158,31 +222,28 @@ def main() -> int:
             bucket_map[bucket_key]["tp"] += len(inter)
 
         if a_only or b_only:
-            disagreements.append(
-                {
-                    "paper_id": pid,
-                    "stratum": stratum,
-                    "journal": journal,
-                    "a_only": [map_a[k] for k in a_only],
-                    "b_only": [map_b[k] for k in b_only],
-                    "resolved_by_override": pid in overrides,
-                }
-            )
+            disagreements.append({
+                "paper_id": pid,
+                "stratum": stratum,
+                "journal": journal,
+                "a_only": [map_a[k] for k in a_only],
+                "b_only": [map_b[k] for k in b_only],
+                "resolved_by_override": pid in overrides,
+            })
 
         adj_inc: list[dict[str, Any]] = []
         if pid in overrides:
-            chosen_inc = overrides[pid]["included"]
-            for rec in chosen_inc:
+            for rec in _extract_included(overrides[pid]):
                 row = {
                     "paper_id": pid, "stratum": stratum, "journal": journal,
                     "scientificName": rec["scientificName"].strip(),
-                    "verbatimLocality": rec["verbatimLocality"].strip(),
+                    "verbatimLocality": (rec.get("verbatimLocality") or "").strip(),
                     "verbatimCoordinates": rec["verbatimCoordinates"].strip(),
                     "decimalLatitude": round(float(rec["decimalLatitude"]), 6),
                     "decimalLongitude": round(float(rec["decimalLongitude"]), 6),
-                    "verbatimQuote": rec["verbatimQuote"].strip(),
+                    "verbatimQuote": (rec.get("verbatimQuote") or "").strip(),
                     "annotation_status": ANNOTATION_STATUS,
-                    "notes": rec.get("notes", "").strip(),
+                    "notes": (rec.get("notes") or "").strip(),
                     "ab_agreement": "adjudicated_override",
                     "adjudication_note": overrides[pid].get("note", "Adjudicated strictly against raw JATS XML."),
                 }
@@ -192,11 +253,12 @@ def main() -> int:
             if a_only or b_only:
                 raise RuntimeError(
                     f"Unresolved A/B disagreement in {pid}: A_only={a_only} B_only={b_only}. "
-                    f"Adjudicate strictly against raw XML in {OVERRIDES_PATH} first."
+                    f"Adjudicate strictly against raw XML in {overrides_path} first."
                 )
             for k in sorted(inter):
                 ra, rb = map_a[k], map_b[k]
-                la, lb = ra["verbatimLocality"].strip(), rb["verbatimLocality"].strip()
+                la = (ra.get("verbatimLocality") or "").strip()
+                lb = (rb.get("verbatimLocality") or "").strip()
                 if la != lb:
                     locality_diffs.append({
                         "paper_id": pid, "scientificName": ra["scientificName"],
@@ -212,9 +274,9 @@ def main() -> int:
                     "verbatimCoordinates": ra["verbatimCoordinates"].strip(),
                     "decimalLatitude": round(float(ra["decimalLatitude"]), 6),
                     "decimalLongitude": round(float(ra["decimalLongitude"]), 6),
-                    "verbatimQuote": ra["verbatimQuote"].strip(),
+                    "verbatimQuote": (ra.get("verbatimQuote") or "").strip(),
                     "annotation_status": ANNOTATION_STATUS,
-                    "notes": ra.get("notes", "").strip(),
+                    "notes": (ra.get("notes") or "").strip(),
                     "ab_agreement": "exact_species_coord",
                     "adjudication_note": note,
                 }
@@ -224,16 +286,17 @@ def main() -> int:
         seen_exc: dict[tuple[str, str], dict[str, Any]] = {}
         for side, items in (("a", exc_a), ("b", exc_b)):
             for e in items:
-                k = (norm_coord(e["verbatimCoordinates"]), e["reason"])
-                if k not in seen_exc:
-                    seen_exc[k] = {
+                vc = e.get("verbatimCoordinates", "")
+                rs = e.get("reason", "")
+                dt = e.get("detail", "")
+                ek = (norm_coord(vc), rs)
+                if ek not in seen_exc:
+                    seen_exc[ek] = {
                         "paper_id": pid, "stratum": stratum, "journal": journal,
-                        "verbatimCoordinates": e["verbatimCoordinates"],
-                        "reason_a": "", "reason_b": "",
-                        "adjudicated_reason": e["reason"],
-                        "detail": e["detail"],
+                        "verbatimCoordinates": vc, "reason_a": "", "reason_b": "",
+                        "adjudicated_reason": rs, "detail": dt,
                     }
-                seen_exc[k][f"reason_{side}"] = e["reason"]
+                seen_exc[ek][f"reason_{side}"] = rs
         adj_exc = list(seen_exc.values())
         for er in adj_exc:
             if er["reason_a"] != er["reason_b"]:
@@ -254,7 +317,7 @@ def main() -> int:
             "tables": int(mrow["tables"]), "f1_ab": prf(len(inter), len(ka), len(kb))["f1"],
         })
 
-        with (GT_DIR / f"{pid}.csv").open("w", encoding="utf-8", newline="") as fh:
+        with (dest_gt_dir / f"{pid}.csv").open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=CSV_FIELDNAMES)
             w.writeheader()
             for r in adj_inc:
@@ -264,13 +327,16 @@ def main() -> int:
     per_stratum = {k: prf(v["tp"], v["a"], v["b"]) | {"papers": v["papers"]} for k, v in sorted(stratum_stats.items())}
     per_journal = {k: prf(v["tp"], v["a"], v["b"]) | {"papers": v["papers"]} for k, v in sorted(journal_stats.items())}
 
-    adjudication = {
-        "benchmark": "oa_corpus_100/final_test_20",
-        "date": "2026-12-27",
+    adjudication: dict[str, Any] = {
+        "benchmark": f"oa_corpus_100/{split_name}",
+        "date": cfg["date"],
         "annotation_status": ANNOTATION_STATUS,
-        "strictly_untouched_frozen_model_commit": "4d0f210",
         "annotated_before_viewing_predictions": True,
-        "provenance": {"annotator_a": ann_a["metadata"], "annotator_b": ann_b["metadata"], "human_signoff_completed": False},
+        "provenance": {
+            "annotator_a": ann_a.get("metadata", {}),
+            "annotator_b": ann_b.get("metadata", {}),
+            "human_signoff_completed": False,
+        },
         "iaa": {
             "overall": overall_iaa, "by_stratum": per_stratum, "by_journal": per_journal,
             "disagreements_count": len(disagreements),
@@ -279,15 +345,19 @@ def main() -> int:
         "disagreements": disagreements,
         "papers": adj_papers,
     }
-    (ANN_DIR / "adjudication.json").write_text(json.dumps(adjudication, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if cfg["frozen_commit"]:
+        adjudication["strictly_untouched_frozen_model_commit"] = cfg["frozen_commit"]
+    if cfg["pre_registered_commit"]:
+        adjudication["pre_registered_split_commit"] = cfg["pre_registered_commit"]
+    (dest_ann_dir / "adjudication.json").write_text(json.dumps(adjudication, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        "# Inter-Annotator Agreement (IAA) Report — `oa_corpus_100/final_test_20`",
+        f"# Inter-Annotator Agreement (IAA) Report — `oa_corpus_100/{split_name}`",
         "",
-        f"- **Date:** 2026-12-27 | **Status:** `{ANNOTATION_STATUS}`",
-        "- **Leak-Free Guarantee:** All 20 papers were pre-registered in `splits.json` (`final_test_20`) and NEVER inspected before or during Phase 1 (`4d0f210`). Both blind subagents annotated the raw XMLs BEFORE any model predictions were scored.",
+        f"- **Date:** {cfg['date']} | **Status:** `{ANNOTATION_STATUS}`",
+        f"- **Leak-Free Guarantee:** {cfg['leak_note']}",
         "",
-        "> **MEE Scientific Integrity Caveat:** Annotator A and Annotator B are independent, blind, read-only AI subagents. Agreement confirms protocol clarity and deterministic XML grounding, **but does not replace independent human-expert verification**. Complete spot-check sign-off in `human_spotcheck_packet_final_20.xlsx` and run `tools/verify/apply_human_signoff.py --apply`.",
+        f"> **MEE Scientific Integrity Caveat:** {cfg['annotators']} are independent, blind, read-only AI subagents. Agreement confirms protocol clarity and deterministic XML grounding, **but does not replace independent human-expert verification**.",
         "",
         "## Raw Overall & Per-Stratum IAA (Before Adjudication)",
         "",
@@ -296,7 +366,7 @@ def main() -> int:
     ]
     for st, s in per_stratum.items():
         lines.append(f"| `{st}` | {s['papers']} | {s['n_a']} | {s['n_b']} | {s['tp']} | {s['precision']:.3f} | {s['recall']:.3f} | {s['f1']:.3f} | {s['jaccard']:.3f} |")
-    lines.append(f"| **Overall** | **20** | **{overall_iaa['n_a']}** | **{overall_iaa['n_b']}** | **{overall_iaa['tp']}** | **{overall_iaa['precision']:.3f}** | **{overall_iaa['recall']:.3f}** | **{overall_iaa['f1']:.3f}** | **{overall_iaa['jaccard']:.3f}** |")
+    lines.append(f"| **Overall** | **{len(expected_ids)}** | **{overall_iaa['n_a']}** | **{overall_iaa['n_b']}** | **{overall_iaa['tp']}** | **{overall_iaa['precision']:.3f}** | **{overall_iaa['recall']:.3f}** | **{overall_iaa['f1']:.3f}** | **{overall_iaa['jaccard']:.3f}** |")
 
     lines += ["", "## By Journal / Publisher", "", "| Journal | Papers | A | B | TP | F1 |", "|---|---:|---:|---:|---:|---:|"]
     for j, s in per_journal.items():
@@ -307,7 +377,7 @@ def main() -> int:
         lines.append(f"| `{p['paper_id']}` | `{p['stratum']}` | {p['journal']} | {p['n_a']} | {p['n_b']} | {p['gt']} | {p['excluded']} | {p['scanned_points']} | {p['tables']} | {p['f1_ab']:.3f} |")
 
     lines += ["", f"Substantive disagreements adjudicated via raw XML: `{len(disagreements)}` | minor `verbatimLocality` phrasing diffs: `{len(locality_diffs)}` | `excluded_coordinates` logging diffs: `{len(excl_diffs)}`.", ""]
-    (ANN_DIR / "iaa_report.md").write_text("\n".join(lines), encoding="utf-8")
+    (dest_ann_dir / "iaa_report.md").write_text("\n".join(lines), encoding="utf-8")
 
     wb = openpyxl.Workbook()
     hfont = Font(bold=True, color="FFFFFF")
@@ -348,10 +418,10 @@ def main() -> int:
         ws2.column_dimensions[get_column_letter(i)].width = w
 
     ws3 = wb.create_sheet("Summary_and_Protocol")
-    ws3.append(["oa_corpus_100/final_test_20 Human Spot-Check Packet", ""])
+    ws3.append([f"oa_corpus_100/{split_name} Human Spot-Check Packet", ""])
     ws3.cell(1, 1).font = Font(bold=True, size=14)
     ws3.append(["Annotation Status", ANNOTATION_STATUS])
-    ws3.append(["Total Blind Test Papers", 20])
+    ws3.append(["Total Papers", len(expected_ids)])
     ws3.append(["Total Included GT Rows", len(all_inc_rows)])
     ws3.append(["Total Excluded Audit Rows", len(all_exc_rows)])
     ws3.append(["Raw A/B Exact Match F1", overall_iaa["f1"]])
@@ -366,14 +436,32 @@ def main() -> int:
     for i, w in enumerate([36, 26, 24, 14, 30, 6, 10, 15, 8, 8], 1):
         ws3.column_dimensions[get_column_letter(i)].width = w
 
-    xlsx_path = ANN_DIR / "human_spotcheck_packet_final_20.xlsx"
+    xlsx_path = dest_ann_dir / str(cfg["xlsx"])
     wb.save(xlsx_path)
 
-    print(f"OK: final_test_20 built ({len(all_inc_rows)} included, {len(all_exc_rows)} excluded, 20 CSVs)")
+    print(f"OK: {split_name} built ({len(all_inc_rows)} included, {len(all_exc_rows)} excluded, {len(expected_ids)} CSVs)")
     print(f"    Raw IAA: A={overall_iaa['n_a']} B={overall_iaa['n_b']} TP={overall_iaa['tp']} F1={overall_iaa['f1']:.3f} Jaccard={overall_iaa['jaccard']:.3f}")
     print(f"    disagreements={len(disagreements)}, minor locality diffs={len(locality_diffs)}, excl diffs={len(excl_diffs)}")
     print(f"    wrote: {xlsx_path}")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--split",
+        required=True,
+        choices=list(SPLIT_CONFIGS.keys()),
+        help="Split to build from its annotation/{annotator_a,annotator_b}.json files.",
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="Optional output directory (defaults to benchmarks/oa_corpus_100/<split>).",
+    )
+    args = parser.parse_args()
+    return build_split(args.split, out_dir=args.out_dir)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ coordinate precision, and HITL automation ratio.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -25,10 +26,14 @@ from occsift.taxonomy import GBIFTaxonomyResolver, normalize_scientific_name  # 
 CORPUS_DIR = ROOT / "benchmarks" / "oa_corpus_100"
 RUN_100 = ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v4"
 RUN_MEE = ROOT / "benchmarks" / "runs" / "mee_eval_v5"
-OUT_DIR = ROOT / "benchmarks" / "runs" / "ecological_impact_v1"
+DEFAULT_OUT_DIR = ROOT / "benchmarks" / "runs" / "ecological_impact_v1"
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    args = parser.parse_args()
+    OUT_DIR = args.out_dir.resolve()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with (CORPUS_DIR / "manifest.csv").open("r", encoding="utf-8-sig", newline="") as fh:
         manifest = list(csv.DictReader(fh))

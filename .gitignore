@@ -36,7 +36,6 @@ dist/
 
 # External sources, local review material and prediction journals
 references/
-benchmarks/literature_candidates/
 benchmarks/human_external_v1/
 benchmarks/runs/
 benchmarks/**/raw_responses/

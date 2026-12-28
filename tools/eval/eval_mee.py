@@ -1,5 +1,5 @@
-"""Evaluate unified 20-file MEE benchmark (benchmarks/runs/mee_eval_v2) against
-Acceptance Gates G1-G8, before-vs-after deltas, and head-to-head vs arete 0.2.
+"""Evaluate unified 20-file MEE benchmark (default: benchmarks/runs/mee_eval_v5) against
+Acceptance Gates G3-G7, before-vs-after deltas, and head-to-head vs arete 0.2.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from occsift.evaluate import (  # noqa: E402
 )
 from occsift.geo.coords import haversine_km, parse_coordinate_pair  # noqa: E402
 
-DEFAULT_RUN_DIR = ROOT / "benchmarks" / "runs" / "mee_eval_v2"
+DEFAULT_RUN_DIR = ROOT / "benchmarks" / "runs" / "mee_eval_v5"
 OA_DIR = ROOT / "benchmarks" / "oa_expanded_v1"
 CLEAN_DIR = ROOT / "benchmarks" / "clean_final_v1"
 HUMAN_DIR = ROOT / "benchmarks" / "human_external_v1"
@@ -164,8 +164,12 @@ def agg(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--out-dir", type=Path, default=None, help="Optional output directory (defaults to --run-dir).")
     args = parser.parse_args()
     RUN_DIR = args.run_dir.resolve()
+    OUT_DIR = args.out_dir.resolve() if args.out_dir is not None else RUN_DIR
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    run_label = RUN_DIR.name
     rel_run_dir = str(RUN_DIR.relative_to(ROOT)).replace("\\", "/") if RUN_DIR.is_relative_to(ROOT) else str(RUN_DIR)
     results: list[dict[str, Any]] = []
 
@@ -300,7 +304,7 @@ def main() -> int:
         "fn_causes": dict(sorted(fn_causes.items(), key=lambda kv: (-kv[1], kv[0]))),
         "papers": results,
     }
-    (RUN_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Write README.md
     lines = [
@@ -327,12 +331,12 @@ def main() -> int:
     ]
     for label, s in [
         ("`oa_expanded_v1` (before v1)", prev_oa),
-        ("`oa_expanded_v1` (v2)", oa_agg),
-        ("`clean_final_v1` (v2)", clean_agg),
-        ("`holzapfelae` raw (v2)", h_raw),
-        ("`holzapfelae` reviewed (v2)", h_rev),
-        ("All 6 Negative Controls (v2)", neg_agg),
-        ("**Overall 20 Files (v2)**", all_agg),
+        (f"`oa_expanded_v1` ({run_label})", oa_agg),
+        (f"`clean_final_v1` ({run_label})", clean_agg),
+        (f"`holzapfelae` raw ({run_label})", h_raw),
+        (f"`holzapfelae` reviewed ({run_label})", h_rev),
+        (f"All 6 Negative Controls ({run_label})", neg_agg),
+        (f"**Overall 20 Files ({run_label})**", all_agg),
     ]:
         if not s:
             continue
@@ -389,7 +393,7 @@ def main() -> int:
             for fn in r.get("fns", []):
                 lines.append(f"  - FN `{fn['cause']}`: *{fn['scientificName']}* ({fn['lat']}, {fn['lon']})")
 
-    (RUN_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8")
+    (OUT_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"=== GATES ===")
     for k, v in summary["gates"].items():
         print(f"  {k}: {'PASS' if v else 'FAIL'}")
@@ -399,7 +403,7 @@ def main() -> int:
     print(f"neg_controls (6): FP={neg_agg['fp']} calls={neg_agg['calls']} tokens={neg_agg['tokens']}")
     print(f"token reduction vs arete (3 EN): {tok_reduction_pct}%")
     print(f"FN causes: {dict(fn_causes)}")
-    print(f"wrote: {RUN_DIR / 'README.md'}")
+    print(f"wrote: {OUT_DIR / 'README.md'}")
     return 0
 
 

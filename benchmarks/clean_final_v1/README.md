@@ -25,7 +25,7 @@ The two ZooKeys articles are from the same journal. The Centruroides article's l
 
 The 24 / 21 / 6 / 6 labels were audited from sources, checked by a second AI annotator and adjudicated by AI. No independent human annotation was performed. See [adjudication](annotation/ai_adjudication.md) and [audit notes](source_only_audit_notes.md).
 
-The original manifest and freeze record the collection state in December 2026. The later [split](split.json) assigned Megachilidae to development and the other three papers to a pilot comparison. Section headings were inspected during rule development. Historical predictions are retained locally under gitignored `benchmarks/runs/holdout_eval_v1/`.
+The original manifest and freeze record the collection state in December 2026. The later [split](split.json) assigned Megachilidae to development and the other three papers to a pilot comparison. Section headings were inspected during rule development. Historical pilot baselines were superseded by [model_matched_ablation_v1](../reports/model_matched_ablation_v1/README.md) and [mee_eval_v5](../reports/mee_eval_v5/README.md).
 
 - `documents/` contains the four PDFs. `source_data/` includes the two ZooKeys XML files and acquisition evidence.
 - `ground_truth/` contains one CSV per source. `annotation/` contains review packets, guidelines, locks and decisions.

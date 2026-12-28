@@ -21,10 +21,7 @@ If you have local benchmark corpora installed under `benchmarks/*/documents/`, y
 ```bash
 python tools/corpus/build_oa_corpus_100.py --verify
 python tools/verify/verify_oa_ground_truth.py
-python tools/verify/verify_gold_20.py
-python tools/verify/verify_final_test_20.py
-python tools/verify/verify_final_blind_20.py
-python tools/verify/verify_final_blind_20_b.py
+python tools/verify/verify_oa_splits.py --split all
 ```
 
 ## Repository Hygiene

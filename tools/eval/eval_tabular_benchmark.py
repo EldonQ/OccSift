@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import tempfile
@@ -17,10 +18,14 @@ from occsift.export import export_darwin_core_csv, export_geojson  # noqa: E402
 from occsift.tabular import extract_tabular_file  # noqa: E402
 
 TABLES_DIR = ROOT / "examples" / "sample_raw" / "tables"
-OUT_DIR = ROOT / "benchmarks" / "runs" / "tabular_benchmark_v1"
+DEFAULT_OUT_DIR = ROOT / "benchmarks" / "runs" / "tabular_benchmark_v1"
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    args = parser.parse_args()
+    OUT_DIR = args.out_dir.resolve()
     cfg = OccSiftConfig()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in TABLES_DIR.iterdir() if p.is_file() and p.suffix.lower() in {".xls", ".xlsx", ".csv"})

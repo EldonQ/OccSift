@@ -11,7 +11,6 @@ Total curated corpus across the repository: **120 unique papers** (`100` held-ou
 | [clean_final_v1](clean_final_v1/README.md) | 4 | Multilingual PDF benchmark (EN/ES, 57 explicit coordinate records; AI-assisted source audit). |
 | `human_external_v1` *(local-only, gitignored)* | 1 | External `arete` `holzapfelae` ground-truth sample (12 rows + reviewed copy + raw source text). |
 | [negative_papers_v1](negative_papers_v1/README.md) | 3 | Negative-control PDFs (header-only GT CSVs). |
-| `literature_candidates/supplements` | — | Two lightweight fixture files (`ptychtolaemus_2025.xml`, `ptychtolaemus_2025_s2.xlsx`) required by `tests/test_study_agent.py`. |
 
 ## Curated Benchmark Reports (`benchmarks/reports/`, tracked in Git)
 
@@ -32,7 +31,7 @@ Raw per-paper run directories live locally under `benchmarks/runs/` (gitignored)
 | [oa_corpus_100_step_v2](reports/oa_corpus_100_step_v2/README.md) | Post-Phase-1 100-paper stress test (`100/100` ok, `0` errors, `16.67%` review, 15 neg `0/0/0/0`). |
 | [oa_corpus_100_step_v1](reports/oa_corpus_100_step_v1/README.md) | **Zero-touch pre-fix held-out baseline** (`96/100` ok, `4` `KeyError`, `29.79%` review). |
 | [mee_eval_v3](reports/mee_eval_v3/README.md) | Post-Phase-1 unified 20-file evaluation (`oa_expanded_v1`: `F1=0.960`, `clean_final_v1`: `F1=1.000`, `holzapfelae`: raw `0.818` / rev `0.909`, overall `F1=0.967`). |
-| `mee_eval_v2`, `point_agent_step_v1`, `oa_expanded_step_v1`, `holdout_eval_v1`, `arete_dev_v1` *(local-only)* | Earlier pilot and development runs retained locally under gitignored `benchmarks/runs/`. |
+| `oa_corpus_100_step_v1–v4`, `mee_eval_v3/v5`, `oa_expanded_step_v1`, `ablation_*` *(local-only)* | Active raw prediction directories retained locally under gitignored `benchmarks/runs/`. |
 
 ## Verification Commands
 
@@ -40,16 +39,11 @@ Run from `F:\OccSift` using the project virtualenv Python:
 
 ```powershell
 & ".\.venv\Scripts\python.exe" tools\corpus\build_oa_corpus_100.py --verify
-& ".\.venv\Scripts\python.exe" tools\verify\verify_gold_20.py
-& ".\.venv\Scripts\python.exe" tools\verify\verify_final_test_20.py
-& ".\.venv\Scripts\python.exe" tools\verify\verify_final_blind_20.py
-& ".\.venv\Scripts\python.exe" tools\verify\verify_final_blind_20_b.py
+& ".\.venv\Scripts\python.exe" tools\verify\verify_oa_splits.py --split all
 & ".\.venv\Scripts\python.exe" tools\verify\verify_oa_ground_truth.py
-& ".\.venv\Scripts\python.exe" tools\eval\eval_mee_v2.py --run-dir benchmarks\runs\mee_eval_v5
+& ".\.venv\Scripts\python.exe" tools\eval\eval_mee.py --run-dir benchmarks\runs\mee_eval_v5
 & ".\.venv\Scripts\python.exe" tools\eval\eval_oa_corpus_100.py --run-dir benchmarks\runs\oa_corpus_100_step_v4
-& ".\.venv\Scripts\python.exe" tools\eval\eval_final_test_20.py --v3-dir benchmarks\runs\oa_corpus_100_step_v4
-& ".\.venv\Scripts\python.exe" tools\eval\eval_final_blind_20.py --v4-dir benchmarks\runs\oa_corpus_100_step_v4
-& ".\.venv\Scripts\python.exe" tools\eval\eval_final_blind_20_b.py
+& ".\.venv\Scripts\python.exe" tools\eval\eval_oa_splits.py --split all
 & ".\.venv\Scripts\python.exe" tools\eval\eval_model_matched_ablation.py
 & ".\.venv\Scripts\python.exe" tools\eval\eval_tabular_benchmark.py
 & ".\.venv\Scripts\python.exe" tools\eval\analyze_ecological_impact.py

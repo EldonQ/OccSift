@@ -25,15 +25,18 @@ from occsift.geo.coords import haversine_km  # noqa: E402
 CORPUS_DIR = ROOT / "benchmarks" / "oa_corpus_100"
 MANIFEST_PATH = CORPUS_DIR / "manifest.csv"
 GOLD_GT_DIR = CORPUS_DIR / "gold_20" / "ground_truth"
-DEFAULT_RUN_DIR = ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v1"
+DEFAULT_RUN_DIR = ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v4"
 DIST_KM = 1.0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--out-dir", type=Path, default=None, help="Optional output directory (defaults to --run-dir).")
     args = parser.parse_args()
     RUN_DIR = args.run_dir.resolve()
+    OUT_DIR = args.out_dir.resolve() if args.out_dir is not None else RUN_DIR
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     rel_run_dir = str(RUN_DIR.relative_to(ROOT)).replace("\\", "/") if RUN_DIR.is_relative_to(ROOT) else str(RUN_DIR)
     with MANIFEST_PATH.open("r", encoding="utf-8-sig", newline="") as fh:
         manifest = list(csv.DictReader(fh))
@@ -254,7 +257,7 @@ def main() -> int:
             "papers": gold_results,
         },
     }
-    (RUN_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Write README.md
     lines = [
@@ -337,12 +340,12 @@ def main() -> int:
             for fn in r["fns"]:
                 lines.append(f"  - FN `{fn['cause']}`: *{fn['scientificName']}* ({fn['lat']}, {fn['lon']})")
 
-    (RUN_DIR / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT_DIR / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"STRESS 100: completed={tot_completed}/100 err={tot_errors} mentions={tot_mentions} linked={tot_linked} excl={tot_excluded} review={tot_review} ({summary['stress_test_100']['review_rate_pct']}%) tokens={tot_tokens:,}")
     print(f"NEG 15: mentions={neg_stats['mentions']} records={neg_stats['records']} calls={neg_stats['calls']} tokens={neg_stats['tokens']}")
     print(f"GOLD 20: TP={gold_overall['tp']} FP={gold_overall['fp']} FN={gold_overall['fn']} P={gold_overall['precision']:.3f} R={gold_overall['recall']:.3f} F1={gold_overall['f1']:.3f} err={gold_overall['mean_err_km']} km")
     print(f"FN causes: {dict(fn_causes)}")
-    print(f"wrote: {RUN_DIR / 'README.md'}")
+    print(f"wrote: {OUT_DIR / 'README.md'}")
     return 0
 
 

@@ -1,8 +1,10 @@
-"""Evaluate oa_corpus_100_step_v1..v4 on the strictly untouched blind split
-benchmarks/oa_corpus_100/final_blind_20_b/ (Phase 2c frozen at af827cb)."""
+"""Evaluate oa_corpus_100_step_v1..v4 progression on blind/diagnostic splits:
+final_test_20, final_blind_20, and final_blind_20_b.
+"""
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -24,13 +26,40 @@ from occsift.geo.coords import haversine_km  # noqa: E402
 
 CORPUS_DIR = ROOT / "benchmarks" / "oa_corpus_100"
 MANIFEST_PATH = CORPUS_DIR / "manifest.csv"
-GT_DIR = CORPUS_DIR / "final_blind_20_b" / "ground_truth"
-OUT_DIR = ROOT / "benchmarks" / "runs" / "final_blind_20_b_eval"
+DEFAULT_RUNS_ROOT = ROOT / "benchmarks" / "runs"
 DIST_KM = 1.0
 
+RUN_SPECS: list[tuple[str, str, str]] = [
+    ("v1_pre_fix", "oa_corpus_100_step_v1", "pre-fix"),
+    ("v2_phase1_4d0f210", "oa_corpus_100_step_v2", "Phase 1 `4d0f210`"),
+    ("v3_phase2b_5bf5736", "oa_corpus_100_step_v3", "Phase 2b `5bf5736`"),
+    ("v4_phase2c_af827cb", "oa_corpus_100_step_v4", "Phase 2c `af827cb`"),
+]
 
-def eval_run(run_dir: Path, manifest_map: dict[str, dict[str, str]]) -> dict[str, Any]:
-    gt_csvs = sorted(GT_DIR.glob("*.csv"))
+SPLIT_CONFIGS: dict[str, dict[str, Any]] = {
+    "final_test_20": {
+        "title": "Final Test Evaluation (`final_test_20`: Frozen `4d0f210` Blind → `v4` Diagnostic)",
+        "pre_registered_split_commit": None,
+        "frozen_commit": "4d0f210",
+        "blind_key": "v2_phase1_4d0f210",
+    },
+    "final_blind_20": {
+        "title": "Blind Evaluation (`final_blind_20`: Frozen Phase 2b `5bf5736` → Phase 2c Diagnostic)",
+        "pre_registered_split_commit": "53d7ca5",
+        "frozen_commit": "5bf5736",
+        "blind_key": "v3_phase2b_5bf5736",
+    },
+    "final_blind_20_b": {
+        "title": "Strictly Leak-Free Blind Evaluation (`final_blind_20_b`, Frozen Phase 2c `af827cb`)",
+        "pre_registered_split_commit": "1f06ed5",
+        "frozen_commit": "af827cb",
+        "blind_key": "v4_phase2c_af827cb",
+    },
+}
+
+
+def eval_run(gt_dir: Path, run_dir: Path, manifest_map: dict[str, dict[str, str]]) -> dict[str, Any]:
+    gt_csvs = sorted(gt_dir.glob("*.csv"))
     rows: list[dict[str, Any]] = []
     by_stratum: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_journal: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -132,63 +161,113 @@ def eval_run(run_dir: Path, manifest_map: dict[str, dict[str, str]]) -> dict[str
     }
 
 
-def main() -> int:
-    with MANIFEST_PATH.open("r", encoding="utf-8-sig", newline="") as fh:
-        manifest_map = {r["paper_id"]: r for r in csv.DictReader(fh)}
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    v1 = eval_run(ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v1", manifest_map)
-    v2 = eval_run(ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v2", manifest_map)
-    v3 = eval_run(ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v3", manifest_map)
-    v4 = eval_run(ROOT / "benchmarks" / "runs" / "oa_corpus_100_step_v4", manifest_map)
+def evaluate_split(
+    split_name: str,
+    manifest_map: dict[str, dict[str, str]],
+    runs_root: Path,
+    out_root: Path,
+) -> int:
+    cfg = SPLIT_CONFIGS[split_name]
+    gt_dir = CORPUS_DIR / split_name / "ground_truth"
+    out_dir = out_root / f"{split_name}_eval"
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    summary = {
+    evaluated: list[tuple[str, str, str, dict[str, Any]]] = []
+    summary: dict[str, Any] = {
+        "split": split_name,
         "distance_threshold_km": DIST_KM,
-        "pre_registered_split_commit": "1f06ed5",
-        "frozen_commit": "af827cb",
-        "v1_pre_fix": v1,
-        "v2_phase1_4d0f210": v2,
-        "v3_phase2b_5bf5736": v3,
-        "v4_phase2c_frozen_af827cb": v4,
+        "frozen_commit": cfg["frozen_commit"],
     }
-    (OUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if cfg["pre_registered_split_commit"]:
+        summary["pre_registered_split_commit"] = cfg["pre_registered_split_commit"]
 
-    o1, o2, o3, o4 = v1["overall"], v2["overall"], v3["overall"], v4["overall"]
+    for key, run_name, label in RUN_SPECS:
+        run_dir = runs_root / run_name
+        if not run_dir.is_dir():
+            continue
+        res = eval_run(gt_dir, run_dir, manifest_map)
+        summary[key] = res
+        evaluated.append((key, run_name, label, res))
+
+    if not evaluated:
+        print(f"FAIL: no runs found under {runs_root} for {split_name}")
+        return 1
+
+    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    focus_key, focus_run_name, focus_label, focus = evaluated[-1]
+    prev_res = evaluated[-2][3] if len(evaluated) >= 2 else None
+
     lines = [
-        "# Strictly Leak-Free Blind Evaluation (`final_blind_20_b`, Frozen Phase 2c `af827cb`)",
+        f"# {cfg['title']}",
         "",
-        "- **Pre-registration:** `splits.json` commit `1f06ed5` (before any Phase 2c `src/` edits).",
-        "- **Engine frozen at commit `af827cb`** (zero edits after blind annotation/scoring).",
+    ]
+    if cfg["pre_registered_split_commit"]:
+        lines.append(f"- **Pre-registration:** `splits.json` commit `{cfg['pre_registered_split_commit']}`.")
+    lines += [
+        f"- **Frozen blind commit:** `{cfg['frozen_commit']}`.",
         f"- **Evaluation:** `distance_threshold_km = {DIST_KM}`, `deduplicate_predictions = True`.",
         "",
-        "## Headline Comparison (`v1` → `v2` → `v3` → `v4` Frozen Phase 2c)",
+        "## Headline Comparison",
         "",
         "| Run | Papers | GT | Pred | TP | FP | FN | Precision | Recall | F1 | MeanErr (km) | Grounding | Review | Tokens |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        f"| `oa_corpus_100_step_v1` (pre-fix) | {o1['papers']} | {o1['gt']} | {o1['pred']} | {o1['tp']} | {o1['fp']} | {o1['fn']} | {o1['precision']:.3f} | {o1['recall']:.3f} | {o1['f1']:.3f} | {o1['mean_err_km']} | {o1['grounding']} | {o1['review']} | {o1['tokens']:,} |",
-        f"| `oa_corpus_100_step_v2` (Phase 1 `4d0f210`) | {o2['papers']} | {o2['gt']} | {o2['pred']} | {o2['tp']} | {o2['fp']} | {o2['fn']} | {o2['precision']:.3f} | {o2['recall']:.3f} | {o2['f1']:.3f} | {o2['mean_err_km']} | {o2['grounding']} | {o2['review']} | {o2['tokens']:,} |",
-        f"| `oa_corpus_100_step_v3` (Phase 2b `5bf5736`) | {o3['papers']} | {o3['gt']} | {o3['pred']} | {o3['tp']} | {o3['fp']} | {o3['fn']} | {o3['precision']:.3f} | {o3['recall']:.3f} | {o3['f1']:.3f} | {o3['mean_err_km']} | {o3['grounding']} | {o3['review']} | {o3['tokens']:,} |",
-        f"| **`oa_corpus_100_step_v4` (frozen Phase 2c `af827cb`)** | **{o4['papers']}** | **{o4['gt']}** | **{o4['pred']}** | **{o4['tp']}** | **{o4['fp']}** | **{o4['fn']}** | **{o4['precision']:.3f}** | **{o4['recall']:.3f}** | **{o4['f1']:.3f}** | **{o4['mean_err_km']}** | **{o4['grounding']}** | **{o4['review']}** | **{o4['tokens']:,}** |",
-        "",
-        "## By Stratum (`v1` → `v2` → `v3` → `v4`)",
-        "",
-        "| Stratum | Papers | GT | v1 F1 | v2 F1 | v3 F1 | v4 P | v4 R | v4 F1 | Δ(v4−v3) | v4 Review |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for st in sorted(v4["by_stratum"]):
-        s1, s2, s3, s4 = v1["by_stratum"][st], v2["by_stratum"][st], v3["by_stratum"][st], v4["by_stratum"][st]
-        lines.append(f"| `{st}` | {s4['papers']} | {s4['gt']} | {s1['f1']:.3f} | {s2['f1']:.3f} | {s3['f1']:.3f} | {s4['precision']:.3f} | {s4['recall']:.3f} | {s4['f1']:.3f} | {s4['f1'] - s3['f1']:+.3f} | {s4['review']} |")
+    for key, run_name, label, res in evaluated:
+        o = res["overall"]
+        role = "frozen blind" if key == cfg["blind_key"] else label
+        row = (
+            f"| `{run_name}` ({role}) | {o['papers']} | {o['gt']} | {o['pred']} | {o['tp']} | {o['fp']} | {o['fn']} | "
+            f"{o['precision']:.3f} | {o['recall']:.3f} | {o['f1']:.3f} | {o['mean_err_km']} | {o['grounding']} | "
+            f"{o['review']} | {o['tokens']:,} |"
+        )
+        lines.append(row)
 
-    lines += ["", "## By Journal (`v1` → `v2` → `v3` → `v4`)", "", "| Journal | Papers | GT | v1 F1 | v2 F1 | v3 F1 | v4 P | v4 R | v4 F1 | Δ(v4−v3) |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for jn in sorted(v4["by_journal"]):
-        j1, j2, j3, j4 = v1["by_journal"][jn], v2["by_journal"][jn], v3["by_journal"][jn], v4["by_journal"][jn]
-        lines.append(f"| {jn} | {j4['papers']} | {j4['gt']} | {j1['f1']:.3f} | {j2['f1']:.3f} | {j3['f1']:.3f} | {j4['precision']:.3f} | {j4['recall']:.3f} | {j4['f1']:.3f} | {j4['f1'] - j3['f1']:+.3f} |")
+    f1_cols = " | ".join(f"{res['run_name'].split('_')[-1]} F1" for _, _, _, res in evaluated[:-1])
+    sep_cols = " | ".join("---:" for _ in evaluated[:-1])
+    header_prefix = f"{f1_cols} | " if f1_cols else ""
+    sep_prefix = f"{sep_cols} | " if sep_cols else ""
 
-    lines += ["", "## Per-Paper Breakdown (`v4` Frozen Phase 2c `af827cb`)", "", "| paper_id | stratum | journal | GT | Pred | TP | FP | FN | P | R | F1 | Review | Tokens |", "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for r in v4["papers"]:
+    lines += [
+        "",
+        f"## By Stratum (Focus: `{focus_run_name}`)",
+        "",
+        f"| Stratum | Papers | GT | {header_prefix}P | R | F1 | Δ prev | Review |",
+        f"|---|---:|---:|{sep_prefix}---:|---:|---:|---:|---:|",
+    ]
+    for st in sorted(focus["by_stratum"]):
+        sf = focus["by_stratum"][st]
+        prev_vals = " | ".join(f"{res['by_stratum'][st]['f1']:.3f}" for _, _, _, res in evaluated[:-1])
+        val_prefix = f"{prev_vals} | " if prev_vals else ""
+        delta = f"{sf['f1'] - prev_res['by_stratum'][st]['f1']:+.3f}" if prev_res else "—"
+        lines.append(f"| `{st}` | {sf['papers']} | {sf['gt']} | {val_prefix}{sf['precision']:.3f} | {sf['recall']:.3f} | {sf['f1']:.3f} | {delta} | {sf['review']} |")
+
+    lines += [
+        "",
+        f"## By Journal (Focus: `{focus_run_name}`)",
+        "",
+        f"| Journal | Papers | GT | {header_prefix}P | R | F1 | Δ prev |",
+        f"|---|---:|---:|{sep_prefix}---:|---:|---:|---:|",
+    ]
+    for jn in sorted(focus["by_journal"]):
+        jf = focus["by_journal"][jn]
+        prev_vals = " | ".join(f"{res['by_journal'][jn]['f1']:.3f}" for _, _, _, res in evaluated[:-1])
+        val_prefix = f"{prev_vals} | " if prev_vals else ""
+        delta = f"{jf['f1'] - prev_res['by_journal'][jn]['f1']:+.3f}" if prev_res else "—"
+        lines.append(f"| {jn} | {jf['papers']} | {jf['gt']} | {val_prefix}{jf['precision']:.3f} | {jf['recall']:.3f} | {jf['f1']:.3f} | {delta} |")
+
+    lines += [
+        "",
+        f"## Per-Paper Breakdown (`{focus_run_name}`, {focus_label})",
+        "",
+        "| paper_id | stratum | journal | GT | Pred | TP | FP | FN | P | R | F1 | Review | Tokens |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in focus["papers"]:
         lines.append(f"| `{r['paper_id']}` | `{r['stratum']}` | {r['journal']} | {r['gt']} | {r['pred']} | {r['tp']} | {r['fp']} | {r['fn']} | {r['precision']:.3f} | {r['recall']:.3f} | {r['f1']:.3f} | {r['review']} | {r['tokens']:,} |")
 
-    lines += ["", "## Remaining Error Taxonomy (`v4` Frozen Blind)", "", f"- FN causes: `{v4['fn_causes']}`", ""]
-    for r in v4["papers"]:
+    lines += ["", f"## Remaining Error Taxonomy (`{focus_run_name}`)", "", f"- FN causes: `{focus['fn_causes']}`", ""]
+    for r in focus["papers"]:
         if r["fps"] or r["fns"]:
             lines.append(f"- **`{r['paper_id']}`** ({r['journal']}):")
             for fp in r["fps"]:
@@ -196,14 +275,41 @@ def main() -> int:
             for fn in r["fns"]:
                 lines.append(f"  - FN `{fn['cause']}`: *{fn['scientificName']}* ({fn['lat']}, {fn['lon']})")
 
-    (OUT_DIR / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"FINAL_BLIND_20_B v1: TP={o1['tp']} FP={o1['fp']} FN={o1['fn']} F1={o1['f1']:.3f}")
-    print(f"FINAL_BLIND_20_B v2: TP={o2['tp']} FP={o2['fp']} FN={o2['fn']} F1={o2['f1']:.3f}")
-    print(f"FINAL_BLIND_20_B v3: TP={o3['tp']} FP={o3['fp']} FN={o3['fn']} F1={o3['f1']:.3f}")
-    print(f"FINAL_BLIND_20_B v4: TP={o4['tp']} FP={o4['fp']} FN={o4['fn']} P={o4['precision']:.3f} R={o4['recall']:.3f} F1={o4['f1']:.3f} err={o4['mean_err_km']} km ground={o4['grounding']} rev={o4['review']} tok={o4['tokens']:,}")
-    print(f"v4 FN causes: {v4['fn_causes']}")
-    print(f"wrote: {OUT_DIR / 'README.md'}")
+    (out_dir / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    print(f"=== {split_name} ===")
+    for _, run_name, _, res in evaluated:
+        o = res["overall"]
+        print(
+            f"  {run_name}: TP={o['tp']} FP={o['fp']} FN={o['fn']} "
+            f"P={o['precision']:.3f} R={o['recall']:.3f} F1={o['f1']:.3f} "
+            f"err={o['mean_err_km']} km ground={o['grounding']} rev={o['review']} tok={o['tokens']:,}"
+        )
+    print(f"  {focus_run_name} FN causes: {focus['fn_causes']}")
+    print(f"  wrote: {out_dir / 'README.md'}")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--split",
+        choices=["all", *SPLIT_CONFIGS.keys()],
+        default="all",
+        help="Split to evaluate (default: all).",
+    )
+    parser.add_argument("--runs-root", type=Path, default=DEFAULT_RUNS_ROOT)
+    parser.add_argument("--out-root", type=Path, default=DEFAULT_RUNS_ROOT)
+    args = parser.parse_args()
+
+    with MANIFEST_PATH.open("r", encoding="utf-8-sig", newline="") as fh:
+        manifest_map = {r["paper_id"]: r for r in csv.DictReader(fh)}
+
+    splits = list(SPLIT_CONFIGS.keys()) if args.split == "all" else [args.split]
+    rc = 0
+    for split_name in splits:
+        rc |= evaluate_split(split_name, manifest_map, args.runs_root.resolve(), args.out_root.resolve())
+    return rc
 
 
 if __name__ == "__main__":

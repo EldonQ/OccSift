@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Pruned deprecated pre-`PointAgent` prototypes (`agent.py`, `study_agent.py`, `study_sources.py`, `occsift study` CLI command, obsolete `benchmarks/literature_candidates/` fixture, and 7 legacy `tools/` scripts with their obsolete tests) and consolidated 11 duplicated split scripts into parameterized CLIs (`tools/corpus/build_oa_split.py`, `tools/verify/verify_oa_splits.py`, `tools/eval/eval_oa_splits.py`, and `tools/eval/eval_mee.py`).
 - Renamed project from **OCCMiner** (`occminer`) to **OccSift** (`occsift`) and migrated repository to `https://github.com/EldonQ/OccSift` (preserving version `0.2.0` and full benchmark provenance).
 - Completed **Phase 2c** (single-model `step-canvas-internal` evaluation, `src/` strictly frozen at `af827cb`) and **independent 3rd-pass XML source audits across all 5 spot-check packets (92 papers, 519 kept GT rows)**:
   - **Provenance upgrade (`triple_ai_audited_no_human_signoff`):** Added `tools/write_third_pass_audit.py` and `--reviewer-type ai_third_pass` in `tools/apply_human_signoff.py` (`human_signoff` / `human_comment` left 0% blank and `human_signoff_completed: false` everywhere). Across 525 audited included rows, 519 were accepted and **6 rejected** (`gold_20` 4 island centroids in `pmc13202218`, `final_test_20` 1 contradictory Huludao/Qingdao copy-paste in `pmc13514841`, `final_blind_20_b` 1 historical 1993 holotype `Poa akmanii` in `pmc13782979`); 229/229 excluded rows confirmed. Full record in `benchmarks/THIRD_PASS_AUDIT_SUMMARY.md`.
