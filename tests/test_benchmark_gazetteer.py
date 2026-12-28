@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from occsift.benchmark import BenchmarkRunSpec, run_benchmark
+from occsift.evaluation.benchmark import BenchmarkRunSpec, run_benchmark
 from occsift.cli import app
 from occsift.config import GeocodingConfig, LLMConfig, OccSiftConfig
 from occsift.geo.geocoder import LocalGazetteerGeocoder, create_geocoder
-from occsift.pipeline import ExtractionPipeline
+from occsift.pipeline.runner import ExtractionPipeline
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

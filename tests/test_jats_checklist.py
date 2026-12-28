@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from occsift.evidence_graph import EvidenceGraphBuilder
-from occsift.table_extract import extract_jats_checklist, extract_jats_material_examined, extract_jats_taxon_treatments
+from occsift.pipeline.evidence_graph import EvidenceGraphBuilder
+from occsift.pipeline.table_extract import extract_jats_checklist, extract_jats_material_examined, extract_jats_taxon_treatments
 
 
 def test_jats_species_checklist_extracts_names_and_study_area(tmp_path: Path) -> None:

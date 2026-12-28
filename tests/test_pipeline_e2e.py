@@ -8,10 +8,10 @@ from pathlib import Path
 import pymupdf
 
 from occsift.config import ChunkingConfig, LLMConfig, OccSiftConfig
-from occsift.evaluate import evaluate_extractions, format_evaluation_markdown
-from occsift.export import export_darwin_core_csv, export_geojson, export_json
-from occsift.ingest import parse_raw_text
-from occsift.pipeline import ExtractionPipeline
+from occsift.evaluation.metrics import evaluate_extractions, format_evaluation_markdown
+from occsift.postprocess.export import export_darwin_core_csv, export_geojson, export_json
+from occsift.parsers.document import parse_raw_text
+from occsift.pipeline.runner import ExtractionPipeline
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

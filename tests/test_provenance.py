@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from occsift.coverage import audit_document_coverage
-from occsift.evidence_graph import build_evidence_graph
-from occsift.ingest import parse_raw_text
-from occsift.provenance import attach_provenance, relation_excerpt
+from occsift.pipeline.coverage import audit_document_coverage
+from occsift.pipeline.evidence_graph import build_evidence_graph
+from occsift.parsers.document import parse_raw_text
+from occsift.pipeline.provenance import attach_provenance, relation_excerpt
 from occsift.schemas import DocumentBlock, EvidenceSpan, OccurrenceRecord, PageContent, ParsedDocument, TableCell, TableRow
 
 

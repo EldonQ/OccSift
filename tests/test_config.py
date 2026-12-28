@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from occsift.config import LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
-from occsift.extractor import _strip_json_fences
+from occsift.pipeline.extractor import _strip_json_fences
 from occsift.llm.clients import (
     AnthropicClient,
     MockLLMClient,

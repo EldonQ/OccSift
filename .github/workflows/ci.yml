@@ -2,16 +2,25 @@ name: CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        include:
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
 
     steps:
       - uses: actions/checkout@v4
@@ -19,27 +28,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package and dev dependencies
+      - name: Install package and dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev,ui]"
-      - name: Run pytest suite
-        run: pytest -v
-      - name: Syntax check optional UI
-        run: python -m py_compile src/occsift/ui/app.py
-
-  locked-windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install locked environment
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.lock
-          pip install -e . --no-deps
       - name: Check dependency consistency
         run: python -m pip check
       - name: Run pytest suite

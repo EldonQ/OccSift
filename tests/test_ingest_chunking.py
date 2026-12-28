@@ -8,12 +8,12 @@ from types import SimpleNamespace
 
 import pymupdf
 
-from occsift.chunking import chunk_document
+from occsift.pipeline.chunking import chunk_document
 from occsift.config import ChunkingConfig
-from occsift.ingest import _link_table_captions, _recover_text_tables, heading_level, parse_document, parse_raw_text
+from occsift.parsers.document import _link_table_captions, _recover_text_tables, heading_level, parse_document, parse_raw_text
 from occsift.schemas import DocumentBlock, ParsedDocument, PageContent
 from occsift.llm.prompts import build_user_prompt
-from occsift.table_xml import expanded_rows
+from occsift.parsers.table_xml import expanded_rows
 
 
 def test_figure_panel_labels_are_not_headings() -> None:

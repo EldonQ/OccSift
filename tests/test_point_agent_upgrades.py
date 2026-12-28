@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from occsift.benchmark import BenchmarkRunSpec, run_benchmark
+from occsift.evaluation.benchmark import BenchmarkRunSpec, run_benchmark
 from occsift.cli import app
 from occsift.config import OccSiftConfig
-from occsift.point_agent import run_point_agent
+from occsift.agents.point_agent import run_point_agent
 from occsift.schemas import DocumentBlock, ParsedDocument, TableCell, TableRow
 
 
@@ -151,7 +151,7 @@ def test_benchmark_supports_point_agent_engine(tmp_path: Path) -> None:
 
 
 def test_parse_decisions_envelopes_and_rejects_echo() -> None:
-    from occsift.point_agent import _parse_decisions
+    from occsift.agents.point_agent import _parse_decisions
 
     assert _parse_decisions('{"d": [[1, "review"]]}') == [[1, "review"]]
     assert _parse_decisions('{"decisions": [[2, "skip", "host"]]}') == [[2, "skip", "host"]]
@@ -164,7 +164,7 @@ def test_parse_decisions_envelopes_and_rejects_echo() -> None:
 
 
 def test_ingest_ignores_uuids_synonymy_and_prose_sentences_as_headings() -> None:
-    from occsift.ingest import heading_level
+    from occsift.parsers.document import heading_level
 
     assert heading_level("F03D4367-A7ED-55CC-8607-6F47205CA237") is None
     assert heading_level("MZB.OPHI.6466") is None
@@ -200,7 +200,7 @@ def test_coords_scans_signed_lon_two_decimal_pair() -> None:
 
 
 def test_point_agent_attaches_full_heading_breadcrumb_and_binds_species_span() -> None:
-    from occsift.ingest import ensure_document_blocks
+    from occsift.parsers.document import ensure_document_blocks
 
     doc = ParsedDocument(
         doc_id="bc",
@@ -227,7 +227,7 @@ def test_point_agent_attaches_full_heading_breadcrumb_and_binds_species_span() -
 
 
 def test_point_agent_previous_crosses_attached_subheading() -> None:
-    from occsift.ingest import ensure_document_blocks
+    from occsift.parsers.document import ensure_document_blocks
 
     doc = ParsedDocument(
         doc_id="prev",
@@ -288,7 +288,7 @@ def test_point_agent_single_retry_repairs_bad_json_envelope() -> None:
 
 
 def test_point_agent_parse_decisions_accepts_dict_items() -> None:
-    from occsift.point_agent import _parse_decisions
+    from occsift.agents.point_agent import _parse_decisions
 
     out = _parse_decisions(
         '{"d": [{"id": 1, "action": "link", "species": ["Ginkgo biloba"], "locality": "Mt. Tianmu"}]}'
@@ -325,7 +325,7 @@ def test_point_agent_skips_range_alias() -> None:
 
 
 def test_ingest_recognizes_trinomial_nobiliary_author_and_sp_resurr() -> None:
-    from occsift.ingest import heading_level
+    from occsift.parsers.document import heading_level
 
     assert heading_level("Osmia (Helicosmia) clypearis acuta Warncke, 1988") == 3
     assert heading_level("Osmia (Tergosmia) rhodoensis (van der Zanden, 1983)") == 3
@@ -366,7 +366,7 @@ def test_point_agent_locality_punctuation_equivalence_same_excerpt() -> None:
 
 
 def test_detect_species_heading_sp_nov_without_period_and_rejects_labels() -> None:
-    from occsift.ingest import detect_species_heading, heading_level
+    from occsift.parsers.document import detect_species_heading, heading_level
 
     assert detect_species_heading("Pristimantis cantrix sp. nov") == "Pristimantis cantrix"
     assert heading_level("Pristimantis cantrix sp. nov") == 3
@@ -379,7 +379,7 @@ def test_detect_species_heading_sp_nov_without_period_and_rejects_labels() -> No
 
 
 def test_point_agent_injects_title_only_when_no_species_ancestor() -> None:
-    from occsift.ingest import ensure_document_blocks
+    from occsift.parsers.document import ensure_document_blocks
 
     doc_generic = ParsedDocument(
         doc_id="t_gen",
@@ -544,7 +544,7 @@ def test_point_agent_accent_folded_locality_and_rejected_candidate_log() -> None
 
 
 def test_parse_decisions_extra_envelopes_and_non_aborting_batch_error() -> None:
-    from occsift.point_agent import _parse_decisions
+    from occsift.agents.point_agent import _parse_decisions
 
     assert _parse_decisions('{"results": [[1, "review"]]}') == [[1, "review"]]
     assert _parse_decisions('{"points": [[2, "skip", "host"]]}') == [[2, "skip", "host"]]
@@ -615,7 +615,7 @@ def test_point_agent_ocr_tolerant_locality_and_cross_point_guard() -> None:
 
 
 def test_point_agent_splits_truncated_batch_and_accepts_single_decision_dict() -> None:
-    from occsift.point_agent import _parse_decisions
+    from occsift.agents.point_agent import _parse_decisions
 
     assert _parse_decisions('{"id": 11, "action": "review"}') == [[11, "review"]]
     assert _parse_decisions('{"point_id": 12, "action": "skip", "reason": "host"}') == [[12, "skip", "host"]]
@@ -639,7 +639,7 @@ def test_point_agent_splits_truncated_batch_and_accepts_single_decision_dict() -
 
 
 def test_ingest_multi_author_figure_species_heading_and_subsection_nesting() -> None:
-    from occsift.ingest import detect_species_heading, ensure_document_blocks
+    from occsift.parsers.document import detect_species_heading, ensure_document_blocks
 
     assert detect_species_heading(
         "Montagnula minispora M.M. Wang, W.Y. Mo and W. Li sp. nov., Figure 4."
@@ -670,7 +670,7 @@ def test_ingest_multi_author_figure_species_heading_and_subsection_nesting() -> 
 
 
 def test_parse_jats_promotes_boxed_single_column_species_heading(tmp_path: Path) -> None:
-    from occsift.ingest import parse_jats
+    from occsift.parsers.document import parse_jats
 
     xml_path = tmp_path / "boxed.xml"
     xml_path.write_text(
@@ -744,7 +744,7 @@ def test_point_agent_same_sentence_lead_sharing_and_cross_species_guard() -> Non
 
 
 def test_point_agent_read_wrapper_empty_link_and_invalid_row_log() -> None:
-    from occsift.point_agent import _parse_decisions
+    from occsift.agents.point_agent import _parse_decisions
 
     assert _parse_decisions('{"d": [[1, "read", "previous"]]}') == [[1, "previous"]]
     assert _parse_decisions('{"d": [{"id": 2, "action": "read", "tool": "search", "query": "S1"}]}') == [[2, "search", "S1"]]
@@ -764,7 +764,7 @@ def test_point_agent_read_wrapper_empty_link_and_invalid_row_log() -> None:
 
 
 def test_detect_species_heading_protologues_and_stopwords() -> None:
-    from occsift.ingest import detect_species_heading
+    from occsift.parsers.document import detect_species_heading
 
     # Protologue & trailing figure-paren headings must be recognized
     assert detect_species_heading(

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from occsift.coverage import audit_document_coverage
-from occsift.ingest import parse_raw_text
-from occsift.pipeline import ExtractionPipeline
+from occsift.pipeline.coverage import audit_document_coverage
+from occsift.parsers.document import parse_raw_text
+from occsift.pipeline.runner import ExtractionPipeline
 from occsift.schemas import OccurrenceRecord, RawExtractedRecord
 
 

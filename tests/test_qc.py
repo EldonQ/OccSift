@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from occsift.config import QCConfig
-from occsift.qc import apply_relation_qc, compute_grounding_score, run_qc
+from occsift.postprocess.qc import apply_relation_qc, compute_grounding_score, run_qc
 from occsift.schemas import OccurrenceRecord
 
 

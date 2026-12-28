@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from occsift.evidence_graph import _event_scope_compatible, _field_supported, _has_conflicting_species, _is_asserting_relation, _same_source_unit, _species_names, _taxon_name_in_text, build_evidence_graph, canonicalize_graph
-from occsift.ingest import parse_raw_text
+from occsift.pipeline.evidence_graph import _event_scope_compatible, _field_supported, _has_conflicting_species, _is_asserting_relation, _same_source_unit, _species_names, _taxon_name_in_text, build_evidence_graph, canonicalize_graph
+from occsift.parsers.document import parse_raw_text
 from occsift.schemas import DocumentBlock, EvidenceEdge, EvidenceGraph, EvidenceNode, EvidenceSpan, OccurrenceRecord, PageContent, ParsedDocument
 
 

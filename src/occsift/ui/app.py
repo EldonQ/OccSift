@@ -10,19 +10,19 @@ import pandas as pd
 import streamlit as st
 
 from occsift.config import OccSiftConfig, PROVIDER_PRESETS
-from occsift.evaluate import evaluate_extractions, format_evaluation_markdown
-from occsift.export import (
+from occsift.evaluation.metrics import evaluate_extractions, format_evaluation_markdown
+from occsift.postprocess.export import (
     DWC_COLUMNS,
     record_to_dwc_row,
     records_to_geojson_dict,
 )
 from occsift.llm.clients import create_llm_client
-from occsift.mineru import MinerUClient
-from occsift.ingest import parse_document, parse_raw_text
-from occsift.pipeline import ExtractionPipeline
-from occsift.point_agent import run_point_agent
+from occsift.parsers.mineru import MinerUClient
+from occsift.parsers.document import parse_document, parse_raw_text
+from occsift.pipeline.runner import ExtractionPipeline
+from occsift.agents.point_agent import run_point_agent
 from occsift.schemas import OccurrenceRecord
-from occsift.taxonomy import GBIFTaxonomyResolver
+from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
 
 st.set_page_config(
     page_title="occsift — Species Occurrence Workbench",

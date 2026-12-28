@@ -1,0 +1,57 @@
+# OccSift configuration template
+# Copy to occsift.yaml (or pass via --config) to customize defaults.
+# Supported providers:
+#   Cloud : openai | deepseek | anthropic | gemini | openrouter | qwen | qianwenai | qianwenai-plan | air-outer
+#   Local : ollama | vllm | lmstudio | custom
+#   Offline demo/test: mock
+
+llm:
+  provider: "openai"         # override via --provider or switch to deepseek / ollama / air-outer / mock
+  model: "gpt-4o-mini"       # override via --model
+  base_url: null             # null = use preset default endpoint
+  api_key: null              # null = read from environment / .env
+  temperature: 0.0
+  reasoning_effort: null     # optional: "low" | "medium" | "high" (for reasoning models)
+  max_tokens: 4096
+  timeout_s: 120.0
+  max_retries: 2
+
+mineru:
+  enabled: false             # true = parse PDFs via MinerU cloud OCR/layout API
+  api_base: "https://mineru.net/api/v4"
+  api_token: null            # null = read MINERU_API_KEY from .env
+  model_version: "vlm"       # vlm | pipeline
+  is_ocr: true
+  enable_formula: true
+  enable_table: true
+  language: "en"
+  poll_interval_s: 3.0
+  timeout_s: 300.0
+  cache_dir: ".cache/mineru"
+
+chunking:
+  strategy: "auto"           # auto | whole_document | chunked
+  whole_doc_max_chars: 24000
+  inherit_context: true
+  max_chars: 3500
+  overlap_chars: 400
+
+geocoding:
+  enabled: false             # true = geocode locality-only records lacking printed coordinates
+  provider: "nominatim"      # nominatim | amap | auto | gazetteer
+  cache_path: ".cache/geocache.json"
+  gazetteer_path: null
+  amap_api_key: null         # or set AMAP_API_KEY in .env
+  user_agent: "occsift/0.2"
+  timeout_s: 15.0
+
+taxonomy:
+  enabled: false             # true = resolve scientific names against GBIF Backbone API
+  cache_path: ".cache/taxon_cache.json"
+  timeout_s: 10.0
+
+qc:
+  min_grounding_score: 0.70
+  coord_mismatch_deg: 0.05
+  outlier_mad_threshold: 3.5
+  min_records_for_outlier: 5

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from occsift.extractor import extract_chunk_records
+from occsift.pipeline.extractor import extract_chunk_records
 from occsift.schemas import TextChunk
 
 

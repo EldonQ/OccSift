@@ -1,4 +1,4 @@
-"""Offline tests for tools/verify/apply_human_signoff.py and multi_model_mee.yaml."""
+"""Offline tests for scripts/apply_human_signoff.py and configs/benchmark_matrix.yaml."""
 
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ from pathlib import Path
 
 import openpyxl
 
-from occsift.benchmark import load_benchmark_matrix
+from occsift.evaluation.benchmark import load_benchmark_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_signoff_module():
-    spec = importlib.util.spec_from_file_location("apply_human_signoff", ROOT / "tools" / "verify" / "apply_human_signoff.py")
+    spec = importlib.util.spec_from_file_location("apply_human_signoff", ROOT / "scripts" / "apply_human_signoff.py")
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -75,7 +75,7 @@ def test_apply_human_signoff_computes_iaa_and_upgrades_status(tmp_path: Path) ->
 
 
 def test_multi_model_matrix_yaml_loads_cleanly() -> None:
-    specs = load_benchmark_matrix(ROOT / "benchmarks" / "matrices" / "multi_model_mee.yaml")
+    specs = load_benchmark_matrix(ROOT / "configs" / "benchmark_matrix.yaml")
     assert len(specs) == 6
     assert all(s.engine == "point_agent" for s in specs)
 

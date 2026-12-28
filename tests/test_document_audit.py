@@ -3,9 +3,9 @@ import json
 from typer.testing import CliRunner
 
 from occsift.cli import app
-from occsift.ingest import parse_document
-from occsift.mineru import MinerUClient
-from occsift.point_agent import run_point_agent
+from occsift.parsers.document import parse_document
+from occsift.parsers.mineru import MinerUClient
+from occsift.agents.point_agent import run_point_agent
 from occsift.schemas import DocumentBlock, ParsedDocument
 
 

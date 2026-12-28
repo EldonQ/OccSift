@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("compare_arete", ROOT / "tools" / "baselines" / "compare_arete.py")
+SPEC = importlib.util.spec_from_file_location("compare_arete", ROOT / "scripts" / "baselines" / "compare_arete.py")
 assert SPEC is not None and SPEC.loader is not None
 COMPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(COMPARE)

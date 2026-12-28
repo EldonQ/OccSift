@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pymupdf
 
-from occsift.ingest import parse_document
-from occsift.evidence_graph import EvidenceGraphBuilder
+from occsift.parsers.document import parse_document
+from occsift.pipeline.evidence_graph import EvidenceGraphBuilder
 from occsift.schemas import RawExtractedRecord
-from occsift.table_extract import _HOLOTYPE_COORDINATE_RE, _species_heading, extract_checklist_pdf, extract_gbif_csv, extract_holotype_localities_pdf, extract_material_examined_pdf, extract_pdf_occurrence_tables, extract_presence_absence_pdf, merge_holotype_localities
+from occsift.pipeline.table_extract import _HOLOTYPE_COORDINATE_RE, _species_heading, extract_checklist_pdf, extract_gbif_csv, extract_holotype_localities_pdf, extract_material_examined_pdf, extract_pdf_occurrence_tables, extract_presence_absence_pdf, merge_holotype_localities
 
 
 def _pdf(path: Path) -> None:
@@ -682,7 +682,7 @@ def test_pipeline_keeps_unique_coordinate_less_holotype_for_known_species(tmp_pa
         doc.save(pdf)
 
     from occsift.config import LLMConfig, OccSiftConfig
-    from occsift.pipeline import ExtractionPipeline
+    from occsift.pipeline.runner import ExtractionPipeline
 
     config = OccSiftConfig(llm=LLMConfig(provider="mock"))
     config.qc.census_fallback = False
@@ -712,7 +712,7 @@ def test_pdf_material_parser_preserves_trawl_range_without_endpoint(tmp_path: Pa
     assert "Station Ma 16-95" in records[0].verbatim_locality
 
     from occsift.config import LLMConfig, OccSiftConfig
-    from occsift.pipeline import ExtractionPipeline
+    from occsift.pipeline.runner import ExtractionPipeline
 
     config = OccSiftConfig(llm=LLMConfig(provider="mock"))
     config.qc.census_fallback = False
@@ -758,7 +758,7 @@ def test_pipeline_keeps_holotype_species_missing_from_material_section(tmp_path:
         doc.save(pdf)
 
     from occsift.config import LLMConfig, OccSiftConfig
-    from occsift.pipeline import ExtractionPipeline
+    from occsift.pipeline.runner import ExtractionPipeline
 
     config = OccSiftConfig(llm=LLMConfig(provider="mock"))
     config.qc.census_fallback = False

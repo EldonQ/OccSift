@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
-from occsift.table_xml import expanded_rows
+from occsift.parsers.table_xml import expanded_rows
 
 
 def test_table_rows_expand_rowspan_and_preserve_inline_tails() -> None:

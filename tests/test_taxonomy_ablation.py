@@ -7,11 +7,11 @@ from pathlib import Path
 import httpx
 from typer.testing import CliRunner
 
-from occsift.benchmark import load_benchmark_matrix
+from occsift.evaluation.benchmark import load_benchmark_matrix
 from occsift.cli import app
 from occsift.config import LLMConfig, OccSiftConfig, TaxonomyConfig
-from occsift.pipeline import ExtractionPipeline
-from occsift.taxonomy import GBIFTaxonomyResolver, normalize_taxon_query
+from occsift.pipeline.runner import ExtractionPipeline
+from occsift.postprocess.taxonomy import GBIFTaxonomyResolver, normalize_taxon_query
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 

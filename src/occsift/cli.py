@@ -11,7 +11,7 @@ from typing import Optional
 
 import typer
 
-from occsift.benchmark import (
+from occsift.evaluation.benchmark import (
     BenchmarkRunSpec,
     format_benchmark_markdown,
     load_benchmark_matrix,
@@ -19,16 +19,16 @@ from occsift.benchmark import (
     run_corpus_benchmark,
 )
 from occsift.config import OccSiftConfig, PROVIDER_PRESETS
-from occsift.evaluate import (
+from occsift.evaluation.metrics import (
     evaluate_extractions,
     format_evaluation_markdown,
     load_predicted_records,
 )
-from occsift.export import export_darwin_core_csv, export_geojson, export_json
+from occsift.postprocess.export import export_darwin_core_csv, export_geojson, export_json
 from occsift.llm.clients import create_llm_client
-from occsift.mineru import MinerUClient
-from occsift.pipeline import ExtractionPipeline, discover_input_files
-from occsift.taxonomy import GBIFTaxonomyResolver
+from occsift.parsers.mineru import MinerUClient
+from occsift.pipeline.runner import ExtractionPipeline, discover_input_files
+from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
 
 app = typer.Typer(
     name="occsift",
@@ -151,8 +151,8 @@ def points(
     refresh: bool = typer.Option(False, "--refresh", help="Rerun even when an identical result exists."),
 ) -> None:
     """Resolve printed coordinates to species using any configured cloud or local LLM."""
-    from occsift.ingest import parse_document
-    from occsift.point_agent import run_point_agent
+    from occsift.parsers.document import parse_document
+    from occsift.agents.point_agent import run_point_agent
 
     files = discover_input_files(list(sources))
     if not files:

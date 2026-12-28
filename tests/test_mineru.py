@@ -11,8 +11,8 @@ import httpx
 import pytest
 
 from occsift.config import MinerUConfig
-from occsift.ingest import parse_document
-from occsift.mineru import MinerUClient
+from occsift.parsers.document import parse_document
+from occsift.parsers.mineru import MinerUClient
 
 
 def _make_mock_zip_bytes() -> bytes:

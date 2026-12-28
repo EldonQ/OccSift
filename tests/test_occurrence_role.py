@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from occsift.qc import classify_occurrence_roles
+from occsift.postprocess.qc import classify_occurrence_roles
 from occsift.schemas import OccurrenceRecord
 
 

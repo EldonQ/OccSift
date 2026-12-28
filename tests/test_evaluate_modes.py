@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from occsift.evaluate import compute_convex_hull_eoo_km2, evaluate_extractions
+from occsift.evaluation.metrics import compute_convex_hull_eoo_km2, evaluate_extractions
 from occsift.schemas import OccurrenceRecord
-from occsift.taxonomy import normalize_scientific_name
+from occsift.postprocess.taxonomy import normalize_scientific_name
 
 
 @pytest.mark.parametrize("payload", ['[{"scientific_name": "Apis mellifera"}]', "id,name\n1,Apis mellifera\n", ""])

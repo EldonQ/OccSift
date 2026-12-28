@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from occsift.merging import consolidate_records
+from occsift.pipeline.merging import consolidate_records
 from occsift.schemas import EvidenceSpan, OccurrenceRecord
 
 

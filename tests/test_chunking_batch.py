@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from occsift.chunking import chunk_document
+from occsift.pipeline.chunking import chunk_document
 from occsift.config import ChunkingConfig, LLMConfig, OccSiftConfig
 from occsift.llm.clients import MockLLMClient
-from occsift.pipeline import ExtractionPipeline, discover_input_files
+from occsift.pipeline.runner import ExtractionPipeline, discover_input_files
 from occsift.schemas import PageContent, ParsedDocument
 
 

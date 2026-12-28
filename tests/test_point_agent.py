@@ -9,7 +9,7 @@ from occsift.cli import app
 from occsift.config import LLMConfig
 from occsift.geo.coords import iter_coordinate_pairs
 from occsift.llm import clients
-from occsift.point_agent import run_point_agent
+from occsift.agents.point_agent import run_point_agent
 from occsift.schemas import DocumentBlock, ParsedDocument
 
 

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from occsift import benchmark
+from occsift.evaluation import benchmark
 from occsift.schemas import OccurrenceRecord
 
 

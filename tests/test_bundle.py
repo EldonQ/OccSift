@@ -3,9 +3,9 @@ from __future__ import annotations
 import zipfile
 from pathlib import Path
 
-from occsift.bundle import discover_bundle
+from occsift.pipeline.bundle import discover_bundle
 from occsift.config import LLMConfig, OccSiftConfig
-from occsift.pipeline import ExtractionPipeline
+from occsift.pipeline.runner import ExtractionPipeline
 
 
 def _write_docx(path: Path) -> None:

@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 
 from occsift.config import LLMConfig, OccSiftConfig
-from occsift.docx import docx_text
-from occsift.evidence_graph import EvidenceGraphBuilder
-from occsift.pipeline import ExtractionPipeline
-from occsift.table_extract import extract_docx_material_examined, extract_docx_occurrence_tables
+from occsift.parsers.docx import docx_text
+from occsift.pipeline.evidence_graph import EvidenceGraphBuilder
+from occsift.pipeline.runner import ExtractionPipeline
+from occsift.pipeline.table_extract import extract_docx_material_examined, extract_docx_occurrence_tables
 
 
 def _write_docx(path: Path) -> None:

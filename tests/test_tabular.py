@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from occsift.config import LLMConfig, OccSiftConfig
-from occsift.pipeline import ExtractionPipeline
+from occsift.pipeline.runner import ExtractionPipeline
 
 SAMPLE_TABLES_DIR = Path(__file__).resolve().parent.parent / "examples" / "sample_raw" / "tables"
 
