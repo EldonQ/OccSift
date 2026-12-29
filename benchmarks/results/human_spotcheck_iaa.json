@@ -1,0 +1,157 @@
+{
+  "scored_at_utc": "2026-12-29T11:17:06.545769+00:00",
+  "xlsx_path": "F:\\OccSift\\benchmarks\\human_spotcheck\\expert_spotcheck_104.xlsx",
+  "reviewer_name": "Lead Author (Biodiversity Domain Reviewer)",
+  "reviewer_affiliation": "",
+  "human_signoff_completed": true,
+  "total_rows": 104,
+  "completed_rows": 104,
+  "pending_rows": 0,
+  "sheet_counts": {
+    "priority_disputed": {
+      "accept": 19,
+      "reject": 1
+    },
+    "stratified_included": {
+      "accept": 60
+    },
+    "stratified_excluded": {
+      "accept": 24
+    }
+  },
+  "overall_binary_iaa_vs_3rd_pass_ai": {
+    "agreement_wilson_ci": {
+      "k": 99,
+      "n": 104,
+      "rate": 0.9519,
+      "ci_low": 0.8924,
+      "ci_high": 0.9793
+    },
+    "cohens_kappa": {
+      "n": 104,
+      "tp": 70,
+      "fp": 0,
+      "fn": 5,
+      "tn": 29,
+      "observed_agreement": 0.9519,
+      "expected_agreement": 0.5766,
+      "kappa": 0.8865,
+      "ci_low": 0.7802,
+      "ci_high": 0.9753
+    },
+    "strict_included_prf": {
+      "exact_tp": 70,
+      "edits": 0,
+      "ai_included": 70,
+      "human_included": 75,
+      "precision": 1.0,
+      "recall": 0.9333,
+      "f1": 0.9655
+    }
+  },
+  "stratified_random_84_iaa": {
+    "agreement_wilson_ci": {
+      "k": 84,
+      "n": 84,
+      "rate": 1.0,
+      "ci_low": 0.9563,
+      "ci_high": 1.0
+    },
+    "cohens_kappa": {
+      "n": 84,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "tn": 24,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5918,
+      "kappa": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    }
+  },
+  "ai_3rd_pass_rejects_confirmed": {
+    "confirmed": 1,
+    "total": 6
+  },
+  "by_suite": {
+    "blind_a_20": {
+      "k": 22,
+      "n": 22,
+      "rate": 1.0,
+      "ci_low": 0.8513,
+      "ci_high": 1.0
+    },
+    "blind_b_20": {
+      "k": 44,
+      "n": 44,
+      "rate": 1.0,
+      "ci_low": 0.9197,
+      "ci_high": 1.0
+    },
+    "oa_expanded": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci_low": 0.6756,
+      "ci_high": 1.0
+    },
+    "test_20": {
+      "k": 14,
+      "n": 15,
+      "rate": 0.9333,
+      "ci_low": 0.7018,
+      "ci_high": 0.9881
+    },
+    "val_20": {
+      "k": 11,
+      "n": 15,
+      "rate": 0.7333,
+      "ci_low": 0.4805,
+      "ci_high": 0.891
+    }
+  },
+  "edits": [],
+  "disagreements": [
+    {
+      "sample_id": "P01",
+      "suite": "val_20",
+      "paper_id": "05_marine_ecological_surveys_pmc13202218_2026",
+      "type": "ai_exc_human_inc",
+      "sign": "accept",
+      "comment": ""
+    },
+    {
+      "sample_id": "P02",
+      "suite": "val_20",
+      "paper_id": "05_marine_ecological_surveys_pmc13202218_2026",
+      "type": "ai_exc_human_inc",
+      "sign": "accept",
+      "comment": ""
+    },
+    {
+      "sample_id": "P03",
+      "suite": "val_20",
+      "paper_id": "05_marine_ecological_surveys_pmc13202218_2026",
+      "type": "ai_exc_human_inc",
+      "sign": "accept",
+      "comment": ""
+    },
+    {
+      "sample_id": "P04",
+      "suite": "val_20",
+      "paper_id": "05_marine_ecological_surveys_pmc13202218_2026",
+      "type": "ai_exc_human_inc",
+      "sign": "accept",
+      "comment": ""
+    },
+    {
+      "sample_id": "P05",
+      "suite": "test_20",
+      "paper_id": "02_fungi_lichens_pmc13514841_2026",
+      "type": "ai_exc_human_inc",
+      "sign": "accept",
+      "comment": "如果地点差别不大，属于近似位置，那可以保留"
+    }
+  ]
+}

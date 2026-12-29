@@ -1,0 +1,60 @@
+{
+  "seed": 2026,
+  "total_benchmark_rows": 754,
+  "benchmark_included_total": 525,
+  "benchmark_excluded_total": 229,
+  "spotcheck_total": 104,
+  "coverage_pct": 13.79,
+  "breakdown": {
+    "priority_disputed": 20,
+    "stratified_included": 60,
+    "stratified_excluded": 24
+  },
+  "by_suite": {
+    "val_20": {
+      "priority": 4,
+      "stratified_included": 8,
+      "stratified_excluded": 3
+    },
+    "test_20": {
+      "priority": 2,
+      "stratified_included": 12,
+      "stratified_excluded": 1
+    },
+    "blind_a_20": {
+      "priority": 3,
+      "stratified_included": 15,
+      "stratified_excluded": 4
+    },
+    "blind_b_20": {
+      "priority": 10,
+      "stratified_included": 21,
+      "stratified_excluded": 13
+    },
+    "oa_expanded": {
+      "priority": 1,
+      "stratified_included": 4,
+      "stratified_excluded": 3
+    }
+  },
+  "by_stratum_included": {
+    "01_plants": 9,
+    "02_fungi_lichens": 18,
+    "03_invertebrates": 11,
+    "04_vertebrates": 16,
+    "fungi": 2,
+    "plants": 1,
+    "vertebrates_marine": 1,
+    "05_marine_ecological_surveys": 2
+  },
+  "by_role_excluded": {
+    "reference": 2,
+    "other": 6,
+    "range": 1,
+    "background": 9,
+    "duplicate": 1,
+    "host_association": 1,
+    "distribution_only": 3,
+    "no_focal_taxon": 1
+  }
+}

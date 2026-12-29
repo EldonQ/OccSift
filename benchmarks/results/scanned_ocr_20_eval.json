@@ -1,0 +1,404 @@
+{
+  "cohort_size": 20,
+  "dpi": 200,
+  "total_pages": 370,
+  "verified_zero_selectable_chars": true,
+  "distance_threshold_km": 1.0,
+  "cohort_papers": [
+    {
+      "paper_id": "03_invertebrates_pmc13421426_2026",
+      "journal": "Biodiversity Data Journal",
+      "split": "val_20",
+      "pages": 16
+    },
+    {
+      "paper_id": "05_marine_ecological_surveys_pmc13482321_2026",
+      "journal": "Biodiversity Data Journal",
+      "split": "test_20",
+      "pages": 13
+    },
+    {
+      "paper_id": "01_plants_pmc13531027_2026",
+      "journal": "Biodiversity Data Journal",
+      "split": "blind_a_20",
+      "pages": 14
+    },
+    {
+      "paper_id": "01_plants_pmc13871199_2026",
+      "journal": "PhytoKeys",
+      "split": "val_20",
+      "pages": 10
+    },
+    {
+      "paper_id": "01_plants_pmc13768863_2026",
+      "journal": "PhytoKeys",
+      "split": "test_20",
+      "pages": 14
+    },
+    {
+      "paper_id": "01_plants_pmc13768834_2026",
+      "journal": "PhytoKeys",
+      "split": "blind_a_20",
+      "pages": 13
+    },
+    {
+      "paper_id": "02_fungi_lichens_pmc13839321_2026",
+      "journal": "MycoKeys",
+      "split": "val_20",
+      "pages": 20
+    },
+    {
+      "paper_id": "02_fungi_lichens_pmc13815777_2026",
+      "journal": "MycoKeys",
+      "split": "test_20",
+      "pages": 19
+    },
+    {
+      "paper_id": "02_fungi_lichens_pmc13797744_2026",
+      "journal": "MycoKeys",
+      "split": "blind_b_20",
+      "pages": 16
+    },
+    {
+      "paper_id": "03_invertebrates_pmc13740958_2026",
+      "journal": "ZooKeys",
+      "split": "val_20",
+      "pages": 15
+    },
+    {
+      "paper_id": "04_vertebrates_pmc13601919_2026",
+      "journal": "ZooKeys",
+      "split": "blind_a_20",
+      "pages": 18
+    },
+    {
+      "paper_id": "03_invertebrates_pmc13778582_2026",
+      "journal": "ZooKeys",
+      "split": "blind_b_20",
+      "pages": 17
+    },
+    {
+      "paper_id": "03_invertebrates_pmc13812795_2026",
+      "journal": "ZooKeys",
+      "split": "blind_b_20",
+      "pages": 24
+    },
+    {
+      "paper_id": "en_insects_megachilidae_nakhchivan_2025",
+      "journal": "multilingual_pdf",
+      "split": "multilingual_pdf",
+      "pages": 20
+    },
+    {
+      "paper_id": "en_isopods_brazil_caves_2024",
+      "journal": "multilingual_pdf",
+      "split": "multilingual_pdf",
+      "pages": 20
+    },
+    {
+      "paper_id": "es_scorpions_centruroides_2025",
+      "journal": "multilingual_pdf",
+      "split": "multilingual_pdf",
+      "pages": 60
+    },
+    {
+      "paper_id": "06_negative_controls_pmc13880822_2026",
+      "journal": "PLOS One",
+      "split": "blind_a_20",
+      "pages": 16
+    },
+    {
+      "paper_id": "06_negative_controls_pmc13847360_2026",
+      "journal": "PLOS One",
+      "split": "test_20",
+      "pages": 17
+    },
+    {
+      "paper_id": "en_gut_microbiome_2024",
+      "journal": "negative_controls",
+      "split": "negative_controls",
+      "pages": 16
+    },
+    {
+      "paper_id": "03_invertebrates_pmc13421427_2026",
+      "journal": "Biodiversity Data Journal",
+      "split": "blind_b_20",
+      "pages": 12
+    }
+  ],
+  "modes": {
+    "local_scanned": {
+      "completed": 20,
+      "errors": 0,
+      "pos_papers": 16,
+      "neg_papers": 4,
+      "neg_fp": 0,
+      "neg_tokens": 0,
+      "gt": 149,
+      "pred": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 149,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "macro_f1_ci": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_err_km": null,
+      "grounding": null,
+      "extracted_chars": 0,
+      "mentions": 0,
+      "review": 0,
+      "tokens": 0,
+      "parse_s": 0.6,
+      "agent_s": 0.0
+    },
+    "mineru_scanned_ocr": {
+      "completed": 20,
+      "errors": 0,
+      "pos_papers": 16,
+      "neg_papers": 4,
+      "neg_fp": 0,
+      "neg_tokens": 2548,
+      "gt": 149,
+      "pred": 124,
+      "tp": 120,
+      "fp": 4,
+      "fn": 29,
+      "micro_precision": 0.9677,
+      "micro_recall": 0.8054,
+      "micro_f1": 0.8791,
+      "macro_f1_ci": {
+        "mean": 0.9041,
+        "sd": 0.2231,
+        "median": 1.0,
+        "ci_low": 0.7826,
+        "ci_high": 0.9891
+      },
+      "mean_err_km": 0.0,
+      "grounding": 1.0,
+      "extracted_chars": 843291,
+      "mentions": 153,
+      "review": 7,
+      "tokens": 55605,
+      "parse_s": 883.3,
+      "agent_s": 83.68
+    },
+    "mineru_digital_paired": {
+      "completed": 20,
+      "errors": 0,
+      "pos_papers": 16,
+      "neg_papers": 4,
+      "neg_fp": 0,
+      "neg_tokens": 4054,
+      "gt": 149,
+      "pred": 126,
+      "tp": 125,
+      "fp": 1,
+      "fn": 24,
+      "micro_precision": 0.9921,
+      "micro_recall": 0.8389,
+      "micro_f1": 0.9091,
+      "macro_f1_ci": {
+        "mean": 0.9288,
+        "sd": 0.2081,
+        "median": 1.0,
+        "ci_low": 0.8121,
+        "ci_high": 1.0
+      },
+      "mean_err_km": 0.0,
+      "grounding": 1.0,
+      "extracted_chars": 0,
+      "mentions": 153,
+      "review": 4,
+      "tokens": 51528,
+      "parse_s": 0.78,
+      "agent_s": 72.68
+    }
+  },
+  "paired_tests": {
+    "mineru_scanned_vs_local_scanned": {
+      "n_pairs": 16,
+      "mean_a": 0.9041,
+      "mean_b": 0.0,
+      "mean_diff": 0.9041,
+      "diff_ci": {
+        "mean": 0.9041,
+        "sd": 0.2231,
+        "median": 1.0,
+        "ci_low": 0.7865,
+        "ci_high": 0.9886
+      },
+      "a_better": 16,
+      "b_better": 0,
+      "ties": 0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.000259
+    },
+    "mineru_scanned_vs_mineru_digital": {
+      "n_pairs": 16,
+      "mean_a": 0.9041,
+      "mean_b": 0.9288,
+      "mean_diff": -0.0246,
+      "diff_ci": {
+        "mean": -0.0246,
+        "sd": 0.0612,
+        "median": 0.0,
+        "ci_low": -0.0571,
+        "ci_high": 0.0
+      },
+      "a_better": 0,
+      "b_better": 3,
+      "ties": 13,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 0.108809
+    }
+  },
+  "per_paper": {
+    "01_plants_pmc13531027_2026": {
+      "journal": "Biodiversity Data Journal",
+      "gt": 20,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.1818,
+      "mineru_digital_f1": 0.1818
+    },
+    "01_plants_pmc13768834_2026": {
+      "journal": "PhytoKeys",
+      "gt": 12,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "01_plants_pmc13768863_2026": {
+      "journal": "PhytoKeys",
+      "gt": 12,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "01_plants_pmc13871199_2026": {
+      "journal": "PhytoKeys",
+      "gt": 7,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "02_fungi_lichens_pmc13797744_2026": {
+      "journal": "MycoKeys",
+      "gt": 5,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "02_fungi_lichens_pmc13815777_2026": {
+      "journal": "MycoKeys",
+      "gt": 4,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.8571,
+      "mineru_digital_f1": 1.0
+    },
+    "02_fungi_lichens_pmc13839321_2026": {
+      "journal": "MycoKeys",
+      "gt": 3,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "03_invertebrates_pmc13421426_2026": {
+      "journal": "Biodiversity Data Journal",
+      "gt": 3,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "03_invertebrates_pmc13421427_2026": {
+      "journal": "Biodiversity Data Journal",
+      "gt": 0,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.0,
+      "mineru_digital_f1": 0.0
+    },
+    "03_invertebrates_pmc13740958_2026": {
+      "journal": "ZooKeys",
+      "gt": 4,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "03_invertebrates_pmc13778582_2026": {
+      "journal": "ZooKeys",
+      "gt": 15,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.56,
+      "mineru_digital_f1": 0.7693
+    },
+    "03_invertebrates_pmc13812795_2026": {
+      "journal": "ZooKeys",
+      "gt": 12,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "04_vertebrates_pmc13601919_2026": {
+      "journal": "ZooKeys",
+      "gt": 11,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "05_marine_ecological_surveys_pmc13482321_2026": {
+      "journal": "Biodiversity Data Journal",
+      "gt": 5,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "06_negative_controls_pmc13847360_2026": {
+      "journal": "PLOS One",
+      "gt": 0,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.0,
+      "mineru_digital_f1": 0.0
+    },
+    "06_negative_controls_pmc13880822_2026": {
+      "journal": "PLOS One",
+      "gt": 0,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.0,
+      "mineru_digital_f1": 0.0
+    },
+    "en_gut_microbiome_2024": {
+      "journal": "negative_controls",
+      "gt": 0,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.0,
+      "mineru_digital_f1": 0.0
+    },
+    "en_insects_megachilidae_nakhchivan_2025": {
+      "journal": "multilingual_pdf",
+      "gt": 24,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.9583,
+      "mineru_digital_f1": 1.0
+    },
+    "en_isopods_brazil_caves_2024": {
+      "journal": "multilingual_pdf",
+      "gt": 6,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 1.0,
+      "mineru_digital_f1": 1.0
+    },
+    "es_scorpions_centruroides_2025": {
+      "journal": "multilingual_pdf",
+      "gt": 6,
+      "local_scanned_f1": 0.0,
+      "mineru_scanned_f1": 0.9091,
+      "mineru_digital_f1": 0.9091
+    }
+  }
+}

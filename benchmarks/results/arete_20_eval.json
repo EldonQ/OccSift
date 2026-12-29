@@ -1,0 +1,331 @@
+{
+  "cohort_size": 20,
+  "pos_papers": 16,
+  "neg_papers": 4,
+  "gt_records": 149,
+  "distance_threshold_km": 1.0,
+  "model": "step-canvas-internal",
+  "arete_max_tokens": 16000,
+  "arete_reasoning_effort": "low",
+  "occsift_mineru": {
+    "completed": 20,
+    "errors": 0,
+    "gt": 149,
+    "pred": 126,
+    "tp": 125,
+    "fp": 1,
+    "fn": 24,
+    "micro_precision": 0.9921,
+    "micro_recall": 0.8389,
+    "micro_f1": 0.9091,
+    "macro_f1_ci": {
+      "mean": 0.9288,
+      "sd": 0.2081,
+      "median": 1.0,
+      "ci_low": 0.8121,
+      "ci_high": 1.0
+    },
+    "mean_err_km": 0.0,
+    "grounding": 1.0,
+    "tokens": 51528,
+    "calls": 29,
+    "agent_s": 72.68,
+    "neg_fp": 0,
+    "neg_tokens": 4054
+  },
+  "arete_0_2": {
+    "status_counts": {
+      "ok": 19,
+      "null_result": 1,
+      "error": 0
+    },
+    "gt": 149,
+    "raw_rows": 179,
+    "pred_georeferenced": 90,
+    "tp": 86,
+    "fp": 4,
+    "fn": 63,
+    "micro_precision": 0.9556,
+    "micro_recall": 0.5772,
+    "micro_f1": 0.7197,
+    "macro_f1_ci": {
+      "mean": 0.7354,
+      "sd": 0.4192,
+      "median": 1.0,
+      "ci_low": 0.5227,
+      "ci_high": 0.9229
+    },
+    "ok_subset_pos_papers": 15,
+    "ok_subset_micro_f1": 0.7382,
+    "mean_err_km": 0.0,
+    "grounding": 0.0,
+    "tokens": 341686,
+    "calls": 40,
+    "elapsed_s": 2601.28,
+    "neg_fp_georef": 0,
+    "neg_raw_noise_rows": 3,
+    "neg_tokens": 62841
+  },
+  "comparison": {
+    "token_saving_all_20_pct": 84.92,
+    "token_saving_pos_16_pct": 82.97,
+    "paired_wilcoxon_all_pos": {
+      "n_pairs": 16,
+      "mean_a": 0.9288,
+      "mean_b": 0.7354,
+      "mean_diff": 0.1934,
+      "diff_ci": {
+        "mean": 0.1934,
+        "sd": 0.3902,
+        "median": 0.0,
+        "ci_low": 0.0374,
+        "ci_high": 0.3894
+      },
+      "a_better": 4,
+      "b_better": 1,
+      "ties": 11,
+      "wilcoxon_stat": 1.0,
+      "wilcoxon_p": 0.078248
+    },
+    "paired_wilcoxon_arete_ok_only": {
+      "n_pairs": 15,
+      "mean_a": 0.9301,
+      "mean_b": 0.7844,
+      "mean_diff": 0.1457,
+      "diff_ci": {
+        "mean": 0.1457,
+        "sd": 0.3522,
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.3427
+      },
+      "a_better": 3,
+      "b_better": 1,
+      "ties": 11,
+      "wilcoxon_stat": 1.0,
+      "wilcoxon_p": 0.140773
+    }
+  },
+  "per_paper": {
+    "03_invertebrates_pmc13421426_2026": {
+      "journal": "Biodiversity Data Journal",
+      "split": "val_20",
+      "gt": 3,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 1417,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 15,
+      "arete_tokens": 15332
+    },
+    "05_marine_ecological_surveys_pmc13482321_2026": {
+      "journal": "Biodiversity Data Journal",
+      "split": "test_20",
+      "gt": 5,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 1750,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 7,
+      "arete_tokens": 13397
+    },
+    "01_plants_pmc13531027_2026": {
+      "journal": "Biodiversity Data Journal",
+      "split": "blind_a_20",
+      "gt": 20,
+      "occsift_f1": 0.1818,
+      "occsift_tokens": 1094,
+      "arete_status": "ok",
+      "arete_f1": 0.1818,
+      "arete_raw_rows": 4,
+      "arete_tokens": 12417
+    },
+    "01_plants_pmc13871199_2026": {
+      "journal": "PhytoKeys",
+      "split": "val_20",
+      "gt": 7,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 2206,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 12,
+      "arete_tokens": 9491
+    },
+    "01_plants_pmc13768863_2026": {
+      "journal": "PhytoKeys",
+      "split": "test_20",
+      "gt": 12,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 3794,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 18,
+      "arete_tokens": 15806
+    },
+    "01_plants_pmc13768834_2026": {
+      "journal": "PhytoKeys",
+      "split": "blind_a_20",
+      "gt": 12,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 3711,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 24,
+      "arete_tokens": 15034
+    },
+    "02_fungi_lichens_pmc13839321_2026": {
+      "journal": "MycoKeys",
+      "split": "val_20",
+      "gt": 3,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 1767,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 6,
+      "arete_tokens": 22421
+    },
+    "02_fungi_lichens_pmc13815777_2026": {
+      "journal": "MycoKeys",
+      "split": "test_20",
+      "gt": 4,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 1406,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 9,
+      "arete_tokens": 27461
+    },
+    "02_fungi_lichens_pmc13797744_2026": {
+      "journal": "MycoKeys",
+      "split": "blind_b_20",
+      "gt": 5,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 1760,
+      "arete_status": "ok",
+      "arete_f1": 0.7692,
+      "arete_raw_rows": 11,
+      "arete_tokens": 21803
+    },
+    "03_invertebrates_pmc13740958_2026": {
+      "journal": "ZooKeys",
+      "split": "val_20",
+      "gt": 4,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 5397,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 23,
+      "arete_tokens": 14935
+    },
+    "04_vertebrates_pmc13601919_2026": {
+      "journal": "ZooKeys",
+      "split": "blind_a_20",
+      "gt": 11,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 4567,
+      "arete_status": "ok",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 0,
+      "arete_tokens": 21163
+    },
+    "03_invertebrates_pmc13778582_2026": {
+      "journal": "ZooKeys",
+      "split": "blind_b_20",
+      "gt": 15,
+      "occsift_f1": 0.7693,
+      "occsift_tokens": 3501,
+      "arete_status": "ok",
+      "arete_f1": 0.8148,
+      "arete_raw_rows": 17,
+      "arete_tokens": 16936
+    },
+    "03_invertebrates_pmc13812795_2026": {
+      "journal": "ZooKeys",
+      "split": "blind_b_20",
+      "gt": 12,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 3911,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 22,
+      "arete_tokens": 26089
+    },
+    "en_insects_megachilidae_nakhchivan_2025": {
+      "journal": "multilingual_pdf",
+      "split": "multilingual_pdf",
+      "gt": 24,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 6466,
+      "arete_status": "ok",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 0,
+      "arete_tokens": 26982
+    },
+    "en_isopods_brazil_caves_2024": {
+      "journal": "multilingual_pdf",
+      "split": "multilingual_pdf",
+      "gt": 6,
+      "occsift_f1": 1.0,
+      "occsift_tokens": 1677,
+      "arete_status": "ok",
+      "arete_f1": 1.0,
+      "arete_raw_rows": 8,
+      "arete_tokens": 19578
+    },
+    "es_scorpions_centruroides_2025": {
+      "journal": "multilingual_pdf",
+      "split": "multilingual_pdf",
+      "gt": 6,
+      "occsift_f1": 0.9091,
+      "occsift_tokens": 3050,
+      "arete_status": "null_result",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 0,
+      "arete_tokens": 0
+    },
+    "06_negative_controls_pmc13880822_2026": {
+      "journal": "PLOS One",
+      "split": "blind_a_20",
+      "gt": 0,
+      "occsift_f1": 0.0,
+      "occsift_tokens": 0,
+      "arete_status": "ok",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 0,
+      "arete_tokens": 12755
+    },
+    "06_negative_controls_pmc13847360_2026": {
+      "journal": "PLOS One",
+      "split": "test_20",
+      "gt": 0,
+      "occsift_f1": 0.0,
+      "occsift_tokens": 0,
+      "arete_status": "ok",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 0,
+      "arete_tokens": 18903
+    },
+    "en_gut_microbiome_2024": {
+      "journal": "negative_controls",
+      "split": "negative_controls",
+      "gt": 0,
+      "occsift_f1": 0.0,
+      "occsift_tokens": 0,
+      "arete_status": "ok",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 0,
+      "arete_tokens": 21805
+    },
+    "03_invertebrates_pmc13421427_2026": {
+      "journal": "Biodiversity Data Journal",
+      "split": "blind_b_20",
+      "gt": 0,
+      "occsift_f1": 0.0,
+      "occsift_tokens": 4054,
+      "arete_status": "ok",
+      "arete_f1": 0.0,
+      "arete_raw_rows": 3,
+      "arete_tokens": 9378
+    }
+  }
+}
