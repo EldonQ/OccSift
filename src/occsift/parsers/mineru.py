@@ -21,8 +21,36 @@ from occsift.schemas import DocumentBlock, PageContent, ParsedDocument, TableCel
 from occsift.parsers.table_ids import cell_id, column_id, row_id
 
 
+_INLINE_LATEX_DEG_RE = re.compile(r"\$([^$\n]{1,90}\\circ[^$\n]{0,60})\$")
+
+
+def _normalize_inline_latex_degrees(text: str) -> str:
+    """Convert inline MinerU LaTeX degree/DMS spans (e.g. $40^{\\circ}41'$ N) into Unicode °/'/\"."""
+    if "\\circ" not in text:
+        return text
+
+    def _repl(match: re.Match[str]) -> str:
+        inner = match.group(1)
+        if re.search(r"\\(?:frac|sum|int|sqrt|alpha|beta|gamma|sigma|times|neq)\b|=", inner):
+            return match.group(0)
+        s = re.sub(r"\^\s*\{\s*\\circ\s*\}|\\circ\b", "°", inner)
+        s = re.sub(r"\^\s*\{\s*\\prime\s*\\prime\s*\}|\\prime\s*\\prime\b", '"', s)
+        s = re.sub(r"\^\s*\{\s*\\prime\s*\}|\\prime\b", "'", s)
+        s = re.sub(r"\\(?:mathrm|text|operatorname)\s*\{([^{}]+)\}", r"\1", s)
+        s = re.sub(r"\\(?:leqslant|leq)\b", "≤", s)
+        s = re.sub(r"\\(?:geqslant|geq)\b", "≥", s)
+        s = re.sub(r"\\(?:sim|approx)\b", "~", s)
+        s = re.sub(r"\s*°\s*", "°", s)
+        s = re.sub(r"\s*'\s*", "'", s)
+        s = re.sub(r'\s*"\s*', '"', s)
+        s = re.sub(r"\s*-\s*", "-", s)
+        return s.strip()
+
+    return _INLINE_LATEX_DEG_RE.sub(_repl, text)
+
+
 def _clean_mineru_text(text: str) -> str:
-    """Normalize MinerU VLM markdown escapes and unwrap centered text-only LaTeX array headings."""
+    """Normalize MinerU VLM markdown escapes, inline LaTeX degrees, and text-only LaTeX array headings."""
     cleaned = text.strip()
     if cleaned.startswith("$$") and cleaned.endswith("$$") and "\\text" in cleaned:
         inner = cleaned[2:-2]
@@ -32,6 +60,7 @@ def _clean_mineru_text(text: str) -> str:
                 cleaned = "\n".join(text_parts)
                 cleaned = re.sub(r"\s*-\s*", "-", cleaned)
                 cleaned = re.sub(r"\s+,", ",", cleaned)
+    cleaned = _normalize_inline_latex_degrees(cleaned)
     cleaned = re.sub(r"\\([_&~%-])", r"\1", cleaned)
     return cleaned.strip()
 
@@ -41,45 +70,72 @@ _SKIP_MINERU_BLOCK_TYPES = frozenset(
 )
 
 
+def _html_table_expand_grid(table_html: str) -> list[list[str]]:
+    """Expand HTML table rows into a 2D text grid with full rowspan/colspan alignment."""
+    spans: dict[tuple[int, int], str] = {}
+    grid: list[list[str]] = []
+    for tr_match in re.finditer(r"<tr[^>]*>(.*?)</tr>", table_html, re.DOTALL | re.IGNORECASE):
+        width = max((col for rem, col in spans if rem > 0), default=-1) + 1
+        row: list[str | None] = [None] * max(width, 20)
+        for (rem, col), val in spans.items():
+            if rem > 0:
+                row[col] = val
+        col = 0
+        next_spans = {(rem - 1, c): val for (rem, c), val in spans.items() if rem > 1}
+        has_cell = False
+        for cell_match in re.finditer(
+            r"<t([dh])([^>]*)>(.*?)</t\1>", tr_match.group(1), re.DOTALL | re.IGNORECASE
+        ):
+            has_cell = True
+            while col < len(row) and row[col] is not None:
+                col += 1
+            attrs = cell_match.group(2)
+            rowspan_match = re.search(r"rowspan\s*=\s*['\"]?(\d+)", attrs, re.IGNORECASE)
+            colspan_match = re.search(r"colspan\s*=\s*['\"]?(\d+)", attrs, re.IGNORECASE)
+            rowspan = max(1, min(int(rowspan_match.group(1)), 200)) if rowspan_match else 1
+            colspan = max(1, min(int(colspan_match.group(1)), 50)) if colspan_match else 1
+            text = _normalize_inline_latex_degrees(
+                re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cell_match.group(3)))).strip()
+            )
+            if col + colspan > len(row):
+                row.extend([None] * (col + colspan - len(row)))
+            for offset in range(colspan):
+                row[col + offset] = text
+                if rowspan > 1:
+                    next_spans[(rowspan - 1, col + offset)] = text
+            col += colspan
+        if not has_cell:
+            continue
+        while row and row[-1] is None:
+            row.pop()
+        expanded = [cell if cell is not None else "" for cell in row]
+        if any(expanded):
+            grid.append(expanded)
+        spans = {key: val for key, val in next_spans.items() if key[0] > 0}
+    return grid
+
+
 def _html_table_to_text(table_html: str) -> str:
     """Convert HTML table markup from MinerU content_list into readable pipe-delimited rows."""
-    rows: list[str] = []
-    for tr_match in re.finditer(r"<tr[^>]*>(.*?)</tr>", table_html, re.DOTALL | re.IGNORECASE):
-        cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr_match.group(1), re.DOTALL | re.IGNORECASE)
-        cleaned_cells = [
-            re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
-            for c in cells
-        ]
-        if any(cleaned_cells):
-            rows.append(" | ".join(cleaned_cells))
-    if rows:
-        return "\n".join(rows)
+    grid = _html_table_expand_grid(table_html)
+    if grid:
+        return "\n".join(" | ".join(row) for row in grid)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", table_html))).strip()
 
 
 def _html_table_to_rows(table_html: str, table_id: str) -> list[TableRow]:
     rows: list[TableRow] = []
-    for row_index, tr_match in enumerate(re.finditer(r"<tr[^>]*>(.*?)</tr>", table_html, re.DOTALL | re.IGNORECASE), start=1):
+    for row_index, expanded in enumerate(_html_table_expand_grid(table_html), start=1):
         rid = row_id(table_id, row_index)
-        cells: list[TableCell] = []
-        for column_index, cell_match in enumerate(
-            re.finditer(r"<t([dh])([^>]*)>(.*?)</t\1>", tr_match.group(1), re.DOTALL | re.IGNORECASE),
-            start=1,
-        ):
-            attrs = cell_match.group(2)
-            rowspan_match = re.search(r"rowspan\s*=\s*['\"]?(\d+)", attrs, re.IGNORECASE)
-            colspan_match = re.search(r"colspan\s*=\s*['\"]?(\d+)", attrs, re.IGNORECASE)
-            text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cell_match.group(3)))).strip()
-            cells.append(
-                TableCell(
-                    cell_id=cell_id(table_id, row_index, column_index),
-                    row_id=rid,
-                    column_id=column_id(table_id, column_index),
-                    text=text,
-                    rowspan=int(rowspan_match.group(1)) if rowspan_match else 1,
-                    colspan=int(colspan_match.group(1)) if colspan_match else 1,
-                )
+        cells = [
+            TableCell(
+                cell_id=cell_id(table_id, row_index, column_index),
+                row_id=rid,
+                column_id=column_id(table_id, column_index),
+                text=text,
             )
+            for column_index, text in enumerate(expanded, start=1)
+        ]
         if cells:
             rows.append(TableRow(row_id=rid, cells=cells))
     return rows

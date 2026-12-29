@@ -283,3 +283,52 @@ def test_mineru_skips_running_headers_and_footers(tmp_path: Path) -> None:
     ]
 
 
+def test_mineru_unwraps_inline_latex_degree_coordinates() -> None:
+    from occsift.geo.coords import parse_coordinate_pair
+    from occsift.parsers.mineru import _clean_mineru_text, _html_table_to_text
+
+    # Inline Chinese/English MinerU LaTeX DMS and decimal degree coordinates
+    dms_raw = r"Nei Mongol | $40^{\circ}41'$ N, $109^{\circ}40'$ E | C_AA473840.1"
+    dms_clean = _clean_mineru_text(dms_raw)
+    assert "40°41' N, 109°40' E" in dms_clean
+    parsed = parse_coordinate_pair(dms_clean)
+    assert parsed is not None
+    assert round(parsed.latitude, 3) == 40.683
+    assert round(parsed.longitude, 3) == 109.667
+
+    dd_raw = r"采集点 $(108.44^{\circ}\mathrm{E})$, $(30.64^{\circ}\mathrm{N})$"
+    dd_clean = _clean_mineru_text(dd_raw)
+    assert "(108.44°E)" in dd_clean and "(30.64°N)" in dd_clean
+
+    # Table HTML cells also normalize inline LaTeX degrees
+    tbl_html = r"<table><tr><td>Site A</td><td>$40^{\circ}44^{\prime}12^{\prime\prime}\mathrm{N}$, $109^{\circ}46^{\prime}30^{\prime\prime}\mathrm{E}$</td></tr></table>"
+    tbl_text = _html_table_to_text(tbl_html)
+    assert '40°44\'12"N, 109°46\'30"E' in tbl_text
+
+    # Real equations with \frac remain untouched
+    eq = r"$\theta = \frac{180^{\circ}}{n}$"
+    assert _clean_mineru_text(eq) == eq
+
+
+def test_mineru_expands_html_rowspan_and_colspan_for_table_alignment() -> None:
+    from occsift.parsers.mineru import _html_table_to_rows, _html_table_to_text
+
+    table_html = (
+        "<table>"
+        "<tr><td>区域Region</td><td>种群Population</td><td>经度Longitude</td><td>纬度Latitude</td><td>个体数N</td></tr>"
+        "<tr><td rowspan='3'>北部 NEA</td><td>仙人洞 XRD</td><td>122.95</td><td>39.99</td><td>18</td></tr>"
+        "<tr><td>昆嵛山 KYS</td><td>121.44</td><td>37.16</td><td>10</td></tr>"
+        "<tr><td>云台山 YTS</td><td>119.27</td><td>34.43</td><td>6</td></tr>"
+        "</table>"
+    )
+    rows = _html_table_to_rows(table_html, "t1")
+    assert len(rows) == 4
+    # Row 2 & Row 3 retain the spanned Region in col 0 so Lon (col 2) & Lat (col 3) never shift left
+    assert [c.text for c in rows[2].cells] == ["北部 NEA", "昆嵛山 KYS", "121.44", "37.16", "10"]
+    assert [c.text for c in rows[3].cells] == ["北部 NEA", "云台山 YTS", "119.27", "34.43", "6"]
+    rendered = _html_table_to_text(table_html)
+    assert "北部 NEA | 昆嵛山 KYS | 121.44 | 37.16 | 10" in rendered
+
+
+
+
