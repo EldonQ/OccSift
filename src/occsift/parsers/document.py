@@ -110,10 +110,11 @@ _TAXONOMIC_SUBSECTION_RE = re.compile(
     r"^(?:etymology|diagnosis|differential\s+diagnosis|description|redescription|"
     r"remarks?|notes?|comments?|distribution|habitat|biology|ecology|phenology|hosts?|"
     r"conservation(?:\s+status)?|measurements?|comparisons?|"
+    r"sexual\s+dimorphism|colou?r(?:ation)?(?:\s+in\s+life)?|variation|affinities|"
     r"type\s+(?:locality|material|specimens?|series|data)|holotype|paratypes?|"
     r"material(?:s)?\s+examined|(?:additional|other)\s+(?:material|specimens?)(?:\s+examined)?|"
     r"specimens?\s+examined|examined\s+material|collection\s+data|"
-    r"(?:genetic|molecular|sequence)\s+data|natural\s+history|bionomics|zoobank)\.?$",
+    r"(?:genetic|molecular|sequence)\s+data|natural\s+history|bionomics|zoobank)\b",
     re.IGNORECASE,
 )
 
@@ -132,7 +133,16 @@ _UUID_RE = re.compile(
 def detect_species_heading(line: str) -> str | None:
     candidate = line.strip().lstrip("#").strip()
     candidate = re.sub(r"^\d+(?:\.\d+){0,3}\s+", "", candidate)
-    candidate = re.sub(r"\s+https?://\S+$", "", candidate)
+    if re.match(r"^(?:urn:lsid:|https?://)", candidate, re.IGNORECASE):
+        return None
+    # Strip embedded ZooBank LSIDs, URLs, and fungal registry IDs (MinerU often joins them on heading lines)
+    candidate = re.sub(r"\s+(?:urn:lsid:\S+|https?://\S+)", "", candidate, flags=re.IGNORECASE)
+    candidate = re.sub(
+        r"\s+(?:MycoBank|Index\s+Fungorum|Fungal\s+Names)(?:\s+No\.?)?\s*:?\s*[A-Za-z0-9_-]+",
+        "",
+        candidate,
+        flags=re.IGNORECASE,
+    ).strip()
     if len(candidate) > 220 or len(candidate.split()) > 28:
         return None
     if re.search(r"urn:lsid:|https?://|\b(?:1[789]\d\d|20\d\d)\s*:\s*\d+", candidate, re.I):
@@ -200,9 +210,19 @@ def heading_level(line: str) -> int | None:
     markdown = re.match(r"^(#{1,6})\s+", stripped)
     if markdown:
         return len(markdown.group(1))
-    numbered = re.match(r"^(\d+(?:\.\d+){0,3})\s+\S", stripped)
-    if numbered:
-        return len(numbered.group(1).split(".")) + 1
+    numbered = re.match(r"^(\d+(?:\.\d+){0,3})\s+(\S.*)", stripped)
+    if numbered and len(stripped) <= 120:
+        first_num = int(numbered.group(1).split(".")[0])
+        rest = numbered.group(2)
+        if (
+            1 <= first_num <= 30
+            and not re.match(
+                r"^(?:m\b|km\b|mm\b|cm\b|kg\b|g\b|mg\b|ml\b|µl\b|ul\b|a\.s\.l\.|alt\.|°|%|specimens?\b|individuals?\b|males?\b|females?\b|♂|♀)",
+                rest,
+                re.IGNORECASE,
+            )
+        ):
+            return len(numbered.group(1).split(".")) + 1
     if re.match(r"^[一二三四五六七八九十]+[、.]\s*\S", stripped):
         return 2
     if re.match(r"^[-+]?\d", stripped):
@@ -270,7 +290,14 @@ def ensure_document_blocks(doc: ParsedDocument) -> ParsedDocument:
         if level is not None and block.block_type != "table":
             clean_title = first_line.lstrip("#").strip()
             is_species = detect_species_heading(clean_title) is not None
-            if not is_species and _TAXONOMIC_SUBSECTION_RE.match(clean_title):
+            if is_species:
+                active_species = [lvl for lvl, _, sp in heading_stack if sp]
+                if active_species:
+                    level = active_species[-1]
+                elif heading_stack and level <= heading_stack[-1][0]:
+                    # Keep species treatments nested beneath an enclosing section heading (e.g., # Title / ## Taxonomy)
+                    level = heading_stack[-1][0] + 1
+            elif _TAXONOMIC_SUBSECTION_RE.match(clean_title):
                 active_species = [lvl for lvl, _, sp in heading_stack if sp]
                 if active_species and active_species[-1] >= level:
                     level = active_species[-1] + 1

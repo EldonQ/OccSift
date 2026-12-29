@@ -221,3 +221,65 @@ def test_mineru_bypass_proxy_sets_trust_env(monkeypatch: pytest.MonkeyPatch) -> 
     c_direct.close()
     assert captured == [True, False]
 
+
+def test_mineru_taxonomic_hierarchy_normalization() -> None:
+    from occsift.parsers.document import detect_species_heading, ensure_document_blocks, heading_level
+    from occsift.parsers.mineru import _clean_mineru_text
+    from occsift.schemas import DocumentBlock, PageContent, ParsedDocument
+
+    # 1. Centered text-only LaTeX array heading unwrap + markdown unescape
+    latex_heading = r"$$\begin{array}{c} \text {Ctenorillo ferrarai Campos - Filho, Araujo \& Taiti , 2014} \\ \end{array}$$"
+    cleaned = _clean_mineru_text(latex_heading)
+    assert cleaned == "Ctenorillo ferrarai Campos-Filho, Araujo & Taiti, 2014"
+    assert detect_species_heading(cleaned) == "Ctenorillo ferrarai"
+    assert _clean_mineru_text(r"SB\_0049; alt. \~ 1100 m") == "SB_0049; alt. ~ 1100 m"
+    # Real math formula remains intact
+    assert _clean_mineru_text(r"$$y = \frac{a}{b}$$") == r"$$y = \frac{a}{b}$$"
+
+    # 2. Embedded ZooBank LSID and MycoBank registry tags on species headings
+    lsid_line = "Circoniscus mendesi López-Orozco, Campos-Filho & Bichuette sp. nov. urn:lsid:zoobank.org:act:5AEA1F23 Figs 1–4, 8A–B"
+    assert detect_species_heading(lsid_line) == "Circoniscus mendesi"
+    mb_line = "Papiliomyces catenoglobosus X. Zou, Q.C. Luo & G.X. Fei, sp. nov. MycoBank No: 864736 Fig. 4"
+    assert detect_species_heading(mb_line) == "Papiliomyces catenoglobosus"
+    assert _clean_mineru_text(r"\- two males (MZMU 2265)") == "- two males (MZMU 2265)"
+
+    # 3. Specimen altitude line must NOT be treated as a numbered heading
+    assert heading_level("120 m a.s.l.). ASIZB 242091–242097, • 7 specimens, 72.8–93.7 mm SL") is None
+
+    # 4. Mixed-level species headings replace each other at sibling rank without popping enclosing ## Taxonomy
+    doc = ParsedDocument(
+        doc_id="mixed_sp",
+        source_path="mixed.pdf",
+        title="Three new species",
+        pages=[PageContent(page_number=1, text="dummy")],
+        blocks=[
+            DocumentBlock(block_id="b1", page_start=1, page_end=1, block_type="heading", text="# Three new species"),
+            DocumentBlock(block_id="b1b", page_start=1, page_end=1, block_type="heading", text="## Taxonomy"),
+            DocumentBlock(block_id="b2", page_start=1, page_end=1, block_type="heading", text="## Rhytidophyllum petionii Simon Joly, sp. nov."),
+            DocumentBlock(block_id="b3", page_start=1, page_end=1, block_type="heading", text="# Rhytidophyllum rubrum Simon Joly, sp. nov."),
+            DocumentBlock(block_id="b4", page_start=1, page_end=1, block_type="heading", text="## Material examined"),
+            DocumentBlock(block_id="b5", page_start=1, page_end=1, block_type="text", text="HAITI, 18°16'N, 73°22'W."),
+        ],
+    )
+    ensure_document_blocks(doc)
+    assert doc.blocks[-1].context_block_ids == ["b1", "b1b", "b3", "b4"]
+
+
+def test_mineru_skips_running_headers_and_footers(tmp_path: Path) -> None:
+    cl = [
+        {"type": "header", "page_idx": 0, "text": "Author et al.: Running title with Synonymus oldname"},
+        {"type": "text", "page_idx": 0, "text": "Specimen A at 23.5°N, 92.7°E."},
+        {"type": "footer", "page_idx": 0, "text": "ZooKeys 1297: 1-20 (2026)"},
+        {"type": "page_number", "page_idx": 0, "text": "1"},
+        {"type": "text", "page_idx": 1, "text": "Specimen B at 23.6°N, 92.8°E."},
+    ]
+    cl_path = tmp_path / "demo_content_list.json"
+    cl_path.write_text(json.dumps(cl), encoding="utf-8")
+    client = MinerUClient(MinerUConfig(enabled=True))
+    doc = client._build_document_from_artifacts(tmp_path / "demo.pdf", "demo", cl_path, None)
+    assert [b.text for b in doc.blocks] == [
+        "Specimen A at 23.5°N, 92.7°E.",
+        "Specimen B at 23.6°N, 92.8°E.",
+    ]
+
+

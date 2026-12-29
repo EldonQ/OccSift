@@ -173,12 +173,11 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, int, bool]:
 
     st.sidebar.divider()
     mineru_env_present = bool(MinerUConfig().resolve_api_token())
-    auto_mineru_ocr = st.sidebar.checkbox(
-        "Auto-use MinerU OCR for scanned PDFs (< 80 chars/page)",
-        value=mineru_env_present,
-        help="Automatically switch to MinerU cloud OCR when a PDF has very little embedded text (e.g., scanned CNKI PDFs).",
+    mineru_enabled = st.sidebar.checkbox(
+        "Use MinerU PDF Parser (Recommended / Required for PDFs)",
+        value=True,
+        help="Parse PDFs via MinerU cloud layout, table, formula, and OCR API (requires MINERU_API_KEY).",
     )
-    mineru_enabled = st.sidebar.checkbox("Always use MinerU PDF OCR API", value=False)
     mineru_bypass_proxy = st.sidebar.checkbox(
         "MinerU Direct Connection (Bypass System Proxy)",
         value=False,
@@ -221,14 +220,14 @@ def _build_sidebar_config() -> tuple[OccSiftConfig, int, bool]:
         except Exception as exc:
             st.sidebar.error(f"Error: {exc}")
 
-    if (mineru_enabled or auto_mineru_ocr) and st.sidebar.button("Test MinerU Connection"):
+    if mineru_enabled and st.sidebar.button("Test MinerU Connection"):
         m_ok, m_msg = MinerUClient(cfg.mineru).test_connection()
         if m_ok:
             st.sidebar.success(m_msg)
         else:
             st.sidebar.error(m_msg)
 
-    return cfg, max_calls, auto_mineru_ocr
+    return cfg, max_calls
 
 
 def _format_event(event: dict[str, object]) -> str:
@@ -294,7 +293,6 @@ def _format_event(event: dict[str, object]) -> str:
 def _run_extraction_ui(
     cfg: OccSiftConfig,
     max_calls: int,
-    auto_mineru_ocr: bool,
     uploaded_files: list,
     pasted_text: str,
 ) -> None:
@@ -375,36 +373,9 @@ def _run_extraction_ui(
                 and chars_per_page < SCANNED_CHARS_PER_PAGE_THRESHOLD
             ):
                 log(
-                    f"WARNING: Low extractable text ({chars_per_page:.0f} chars/page) — likely a scanned/image PDF!"
+                    f"WARNING: Low extractable text ({chars_per_page:.0f} chars/page). "
+                    "Enable 'Use MinerU PDF Parser' (with MINERU_API_KEY in .env) to parse scanned PDFs."
                 )
-                ocr_token = MinerUConfig(api_token=cfg.mineru.api_token).resolve_api_token()
-                if auto_mineru_ocr and ocr_token:
-                    log(
-                        f"Switching to MinerU cloud OCR (model={cfg.mineru.model_version}, lang={cfg.mineru.language})..."
-                    )
-                    try:
-                        ocr_cfg = cfg.mineru.model_copy(update={"enabled": True, "api_token": ocr_token})
-                        doc = parse_document(file_path, mineru_config=ocr_cfg, on_event=handle_event)
-                        used_ocr = True
-                        pages = len(doc.pages)
-                        total_chars = sum(len(p.text.strip()) for p in doc.pages)
-                        chars_per_page = total_chars / max(1, pages)
-                        n_tables = sum(1 for b in doc.blocks if b.block_type == "table")
-                        log(
-                            f"MinerU OCR complete: {pages} page(s), {total_chars:,} chars ({chars_per_page:.0f} chars/page), {n_tables} table(s)"
-                        )
-                    except Exception as ocr_exc:
-                        has_errors = True
-                        log(f"ERROR MinerU OCR failed: {type(ocr_exc).__name__}: {ocr_exc}")
-                        if _is_mineru_tls_error(ocr_exc):
-                            log(
-                                "HINT: MinerU CDN (cdn-mineru.openxlab.org.cn) TLS handshake failed through the current proxy. "
-                                "Try enabling 'MinerU Direct Connection (Bypass System Proxy)' in the sidebar."
-                            )
-                else:
-                    log(
-                        "TIP: Enable 'Auto-use MinerU OCR' (with MINERU_API_KEY in .env) to extract text from scanned PDFs."
-                    )
 
             row: dict[str, object] = {
                 "file": display_name,
@@ -626,7 +597,7 @@ def main() -> None:
         "non-destructive QC, and Darwin Core / GeoJSON export."
     )
 
-    cfg, max_calls, auto_mineru_ocr = _build_sidebar_config()
+    cfg, max_calls = _build_sidebar_config()
     tab_extract, tab_review, tab_export = st.tabs(
         ["1. Extract", "2. Review & Map (HITL)", "3. Export & Benchmark"]
     )
@@ -653,7 +624,6 @@ def main() -> None:
                 _run_extraction_ui(
                     cfg=cfg,
                     max_calls=max_calls,
-                    auto_mineru_ocr=auto_mineru_ocr,
                     uploaded_files=list(uploaded_files or []),
                     pasted_text=st.session_state["text_input"],
                 )

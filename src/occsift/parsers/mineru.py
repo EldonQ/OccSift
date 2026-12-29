@@ -21,6 +21,26 @@ from occsift.schemas import DocumentBlock, PageContent, ParsedDocument, TableCel
 from occsift.parsers.table_ids import cell_id, column_id, row_id
 
 
+def _clean_mineru_text(text: str) -> str:
+    """Normalize MinerU VLM markdown escapes and unwrap centered text-only LaTeX array headings."""
+    cleaned = text.strip()
+    if cleaned.startswith("$$") and cleaned.endswith("$$") and "\\text" in cleaned:
+        inner = cleaned[2:-2]
+        if not re.search(r"\\(?:frac|sum|int|sqrt|alpha|beta|gamma|sigma|times|leq|geq|neq)\b|=", inner):
+            text_parts = [m.strip() for m in re.findall(r"\\text\s*\{([^{}]+)\}", inner) if m.strip()]
+            if text_parts:
+                cleaned = "\n".join(text_parts)
+                cleaned = re.sub(r"\s*-\s*", "-", cleaned)
+                cleaned = re.sub(r"\s+,", ",", cleaned)
+    cleaned = re.sub(r"\\([_&~%-])", r"\1", cleaned)
+    return cleaned.strip()
+
+
+_SKIP_MINERU_BLOCK_TYPES = frozenset(
+    {"header", "footer", "page_number", "page_footnote", "aside_text", "discarded"}
+)
+
+
 def _html_table_to_text(table_html: str) -> str:
     """Convert HTML table markup from MinerU content_list into readable pipe-delimited rows."""
     rows: list[str] = []
@@ -121,7 +141,9 @@ class MinerUClient:
                     continue
                 page_idx = int(item.get("page_idx", 0)) + 1
                 item_type = item.get("type", "text")
-                text = (item.get("text") or "").strip()
+                if item_type in _SKIP_MINERU_BLOCK_TYPES:
+                    continue
+                text = _clean_mineru_text(item.get("text") or "")
                 bbox_value = item.get("bbox")
                 bbox = tuple(float(value) for value in bbox_value) if isinstance(bbox_value, list) and len(bbox_value) == 4 else None
                 block_id = f"{doc_id}_p{page_idx}_b{len(by_page[page_idx]) + 1}"

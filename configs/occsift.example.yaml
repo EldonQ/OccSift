@@ -16,7 +16,7 @@ llm:
   max_retries: 1
 
 mineru:
-  enabled: false                   # true = parse PDFs via MinerU cloud OCR/layout API
+  enabled: true                    # true = parse PDFs via MinerU cloud layout/table/OCR API (recommended/required)
   api_base: "https://mineru.net/api/v4"
   api_token: null                  # null = read MINERU_API_KEY from .env
   model_version: "vlm"             # vlm | pipeline

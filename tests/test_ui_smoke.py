@@ -38,6 +38,7 @@ def test_workbench_defaults_to_online_step_point_agent() -> None:
     checkboxes = {cb.label: cb for cb in app.checkbox}
     assert "Fallback to Standard Pipeline if 0 coords found" not in checkboxes
     assert "Enable Geocoding Fallback" not in checkboxes
+    assert checkboxes["Use MinerU PDF Parser (Recommended / Required for PDFs)"].value is True
     assert checkboxes["MinerU Direct Connection (Bypass System Proxy)"].value is False
     model_input = next(ti for ti in app.text_input if ti.label == "Model")
     assert model_input.value != ""
@@ -186,7 +187,6 @@ def test_run_extraction_pdf_and_csv_no_tables_attr_error(tmp_path: Path) -> None
             _run_extraction_ui(
                 cfg=cfg,
                 max_calls=4,
-                auto_mineru_ocr=False,
                 uploaded_files=uploads,
                 pasted_text="",
             )
