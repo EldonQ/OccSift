@@ -41,3 +41,17 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# User-downloaded raw literature, text materials, and batch extraction outputs
+data/raw/*
+!data/raw/papers/
+!data/raw/texts/
+!data/raw/tables/
+data/raw/papers/*
+!data/raw/papers/.gitkeep
+data/raw/texts/*
+!data/raw/texts/.gitkeep
+data/raw/tables/*
+!data/raw/tables/.gitkeep
+data/outputs/*
+!data/outputs/.gitkeep
