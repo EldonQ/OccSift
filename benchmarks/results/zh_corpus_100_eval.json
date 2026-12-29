@@ -1,0 +1,110 @@
+{
+  "corpus_size": 105,
+  "completed": 104,
+  "errors": 1,
+  "total_pages": 1922,
+  "total_chars": 4480111,
+  "total_cjk_chars": 1129809,
+  "total_tables": 610,
+  "mentions": 174,
+  "linked": 61,
+  "excluded": 80,
+  "review": 33,
+  "auto_resolved_pct": 81.03,
+  "excluded_reasons": {
+    "range": 1,
+    "background": 79
+  },
+  "records_total": 58,
+  "invalid_wgs84": 0,
+  "grounding_rate": 1.0,
+  "papers_with_records": 13,
+  "taxon_breakdown": {
+    "latin_or_bilingual_records": 55,
+    "chinese_only_records": 3,
+    "unique_latin_taxa": 19,
+    "unique_chinese_only_taxa": 1,
+    "sample_chinese_only_taxa": [
+      "土壤跳虫"
+    ],
+    "sample_latin_taxa": [
+      "Calomera littoralis",
+      "Chaetodera laetescripta",
+      "Cliopsis krohnii",
+      "Cunninghamia lanceolata",
+      "Cylindera elisae",
+      "Cylindera mongolica",
+      "Cylindera obliquefasciata",
+      "Cypripedium palangshanense",
+      "Desmopterus gardineri",
+      "Diacavolinia elegans",
+      "Kandelia obovate",
+      "Lindera obtusiloba",
+      "Notobranchaea tetrabranchiata",
+      "Ophiocordyceps zunyiensis",
+      "Paeonia delavayi",
+      "Parrotia subaequalis",
+      "Picea wilsonii",
+      "Rhododendron latoucheae",
+      "Saussurea velutina"
+    ]
+  },
+  "coordinate_formats": {
+    "DDM": 11,
+    "DD": 47
+  },
+  "chinese_labeled_coordinates": 0,
+  "qc_flags": {
+    "agent_attribution_unverified": 58,
+    "chinese_vernacular_only": 3
+  },
+  "calls": 50,
+  "total_tokens": 78054,
+  "tool_counts": {
+    "previous": 20
+  },
+  "parse_s_cumulative": 9.36,
+  "agent_s_cumulative": 137.93,
+  "negative_candidates": {
+    "papers": 14,
+    "zero_record_papers": 12,
+    "zero_token_papers": 11,
+    "records": 23,
+    "tokens": 7103
+  },
+  "by_journal": {
+    "生物多样性": {
+      "papers": 64,
+      "ok": 63,
+      "pages": 1310,
+      "mentions": 114,
+      "linked": 33,
+      "excluded": 50,
+      "review": 31,
+      "records": 33,
+      "tokens": 53402
+    },
+    "植物生态学报": {
+      "papers": 34,
+      "ok": 34,
+      "pages": 508,
+      "mentions": 58,
+      "linked": 26,
+      "excluded": 30,
+      "review": 2,
+      "records": 24,
+      "tokens": 23475
+    },
+    "菌物学报": {
+      "papers": 7,
+      "ok": 7,
+      "pages": 104,
+      "mentions": 2,
+      "linked": 2,
+      "excluded": 0,
+      "review": 0,
+      "records": 1,
+      "tokens": 1177
+    }
+  }
+}
