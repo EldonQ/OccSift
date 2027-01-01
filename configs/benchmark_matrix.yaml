@@ -1,5 +1,5 @@
 # Multi-model reproducible benchmark matrix for OccSift PointAgent.
-# Run with: python scripts/run_matrix.py
+# Run with: python scripts/eval/matrix.py
 # Unconfigured providers (missing API key or offline local server) are skipped cleanly.
 
 runs:

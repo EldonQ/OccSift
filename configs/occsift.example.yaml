@@ -16,7 +16,7 @@ llm:
   max_retries: 1
 
 mineru:
-  enabled: true                    # true = parse PDFs via MinerU cloud layout/table/OCR API (recommended/required)
+  enabled: false                   # --mineru enables cloud OCR and uploads uncached PDFs
   api_base: "https://mineru.net/api/v4"
   api_token: null                  # null = read MINERU_API_KEY from .env
   model_version: "vlm"             # vlm | pipeline
@@ -27,7 +27,7 @@ mineru:
   poll_interval_s: 3.0
   timeout_s: 300.0
   bypass_proxy: false              # true = skip system proxy (useful for MinerU CDN TLS errors)
-  cache_dir: ".cache/mineru"
+  cache_dir: ".occsift_mineru_cache"
 
 geocoding:
   enabled: false                   # true = offline local CSV gazetteer lookup (no external map APIs)

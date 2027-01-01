@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Redesigned the bilingual Streamlit workbench for local scans, extraction, evidence review, spatial checks and filtered exports. Added multi-document JSON import and preserved the original ledger when a reviewer edits records or approves candidates.
+- Made cloud OCR and GBIF opt-in in the workbench. Aligned table handling with the local CLI path. Packaged the styles, header artwork and interactive map with the wheel.
+- Fixed coordinate parsing when seconds use a single prime. Guarded CLI batches against duplicate output names and retries against stale partial results.
+- Added optional `occsift spatial` checks for saved exports, with separate review candidates, reference geography, within-paper distances and a portable map. See [spatial checks](docs/spatial.md) for assumptions and replay instructions.
+- Separated extraction and benchmark assets from manuscript figures and downstream analyses. Moved evaluators to `scripts/eval/` and annotation tools to `scripts/review/`. See [script commands](scripts/README.md).
+- Unified arete CSV parsing and paired PDF scoring. New review workbooks and generated reports are kept apart from the archived labels and scores. The example YAML uses local PDF parsing by default.
+
 - Standardized the entire codebase, CLI, benchmarks, and Streamlit UI on **`PointAgent`** + deterministic tabular ingestion:
   - Fixed Streamlit runtime bugs (`ParsedDocument.tables` -> table block count, stale `Provider Preset` switching, `build_approved_review_records` with `page=None`, multi-file metadata, auto-populated Tab 2 review queue, Tab 3 `points_ledger.json` export, `2×2` full-width export buttons).
   - Added MinerU progress `on_event` callbacks and explicit opt-in `mineru.bypass_proxy` (`--mineru-bypass-proxy` / UI checkbox) to skip system HTTP(S) proxies when needed.

@@ -1,5 +1,5 @@
-# Model-matched ARETE 0.2 runner using AIR_OUTER_API_KEY / AIR_OUTER_MODEL from .env
-# Runs ARETE 0.2 via air-outer without modifying .tools/arete.
+# Run one PDF or text with CRAN arete from the repository root.
+# The 20-PDF benchmark invokes this same script for each input.
 
 env_lines <- readLines(".env", warn = FALSE)
 get_env_val <- function(name) {
@@ -15,25 +15,25 @@ if (!nzchar(model)) stop("AIR_OUTER_MODEL not found in .env")
 
 base_url <- Sys.getenv("ARETE_BASE_URL", unset = "https://co.air-outer.com/v1")
 Sys.setenv(ARETE_REASONING_EFFORT = Sys.getenv("ARETE_REASONING_EFFORT", unset = ""))
-Sys.setenv(ARETE_MAX_TOKENS = Sys.getenv("ARETE_MAX_TOKENS", unset = "8192"))
+Sys.setenv(ARETE_MAX_TOKENS = Sys.getenv("ARETE_MAX_TOKENS", unset = "16000"))
 Sys.setenv(OPENAI_API_KEY = key)
 Sys.setenv(OPENAI_BASE_URL = base_url)
 
-input <- Sys.getenv("ARETE_INPUT", unset = "benchmarks/datasets/human_external/holzapfelae.txt")
-out_dir <- Sys.getenv("ARETE_OUT_DIR", unset = "benchmarks/runs/ablation_arete_step_v1/holzapfelae")
+input <- Sys.getenv("ARETE_INPUT", unset = "")
+out_dir <- Sys.getenv("ARETE_OUT_DIR", unset = "")
+if (!nzchar(input) || !nzchar(out_dir)) stop("ARETE_INPUT and ARETE_OUT_DIR are required")
+
 usage_path <- Sys.getenv("ARETE_USAGE_PATH", unset = file.path(out_dir, "usage.jsonl"))
 Sys.setenv(ARETE_USAGE_PATH = usage_path)
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-prompt_asset_dir <- file.path(out_dir, "transmitted_prompts")
-dir.create(prompt_asset_dir, recursive = TRUE, showWarnings = FALSE)
-Sys.setenv(ARETE_PROMPT_DIR = prompt_asset_dir)
 
-venv <- normalizePath(".tools/arete/venv", mustWork = TRUE)
+venv_path <- Sys.getenv("ARETE_VENV", unset = ".cache/arete_venv")
+venv <- normalizePath(venv_path, mustWork = TRUE)
 reticulate::use_virtualenv(venv, required = TRUE)
-reticulate::py_run_string("import openai, pandas, numpy, spacy, geopy, folium, mechanize, cookiejar, bs4, lxml, tiktoken")
-.libPaths(c(normalizePath(".tools/arete/library", mustWork = TRUE), .libPaths()))
+reticulate::py_run_string("import openai, pandas, numpy, tiktoken")
 library(arete)
 
+t0 <- proc.time()[["elapsed"]]
 result <- tryCatch(
   arete::get_geodata(
     path = input,
@@ -42,25 +42,31 @@ result <- tryCatch(
     model = model,
     outpath = out_dir,
     outliers = FALSE,
-    verbose = TRUE
+    verbose = FALSE
   ),
   error = function(e) {
+    elapsed <- proc.time()[["elapsed"]] - t0
     meta <- list(
       run_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
       system = "arete",
       package_version = as.character(packageVersion("arete")),
       model = model,
       endpoint = base_url,
+      max_tokens = as.integer(Sys.getenv("ARETE_MAX_TOKENS")),
+      reasoning_effort = Sys.getenv("ARETE_REASONING_EFFORT"),
       input = input,
       status = "error",
       error = conditionMessage(e),
-      output_records = 0L
+      output_records = 0L,
+      elapsed_s = round(elapsed, 2)
     )
     jsonlite::write_json(meta, file.path(out_dir, "run_metadata.json"), auto_unbox = TRUE, pretty = TRUE, null = "null")
     message("ARETE ERROR: ", conditionMessage(e))
-    quit(status = 2)
+    quit(status = 0)
   }
 )
+
+elapsed <- proc.time()[["elapsed"]] - t0
 
 if (is.null(result)) {
   meta <- list(
@@ -69,13 +75,16 @@ if (is.null(result)) {
     package_version = as.character(packageVersion("arete")),
     model = model,
     endpoint = base_url,
+    max_tokens = as.integer(Sys.getenv("ARETE_MAX_TOKENS")),
+    reasoning_effort = Sys.getenv("ARETE_REASONING_EFFORT"),
     input = input,
     status = "null_result",
     error = "arete returned NULL",
-    output_records = 0L
+    output_records = 0L,
+    elapsed_s = round(elapsed, 2)
   )
   jsonlite::write_json(meta, file.path(out_dir, "run_metadata.json"), auto_unbox = TRUE, pretty = TRUE, null = "null")
-  quit(status = 2)
+  quit(status = 0)
 }
 
 output_csv <- file.path(out_dir, "arete_output.csv")
@@ -87,14 +96,15 @@ metadata <- list(
   model = model,
   endpoint = base_url,
   temperature = 0.2,
-  reasoning_effort = Sys.getenv("ARETE_REASONING_EFFORT"),
   max_tokens = as.integer(Sys.getenv("ARETE_MAX_TOKENS")),
+  reasoning_effort = Sys.getenv("ARETE_REASONING_EFFORT"),
   input = input,
   output_csv = output_csv,
   output_records = nrow(result),
   status = "ok",
   error = NULL,
-  usage_log = usage_path
+  usage_log = usage_path,
+  elapsed_s = round(elapsed, 2)
 )
 jsonlite::write_json(metadata, file.path(out_dir, "run_metadata.json"), auto_unbox = TRUE, pretty = TRUE, null = "null")
-cat("Wrote", output_csv, "rows=", nrow(result), "\n")
+cat("Wrote", output_csv, "rows=", nrow(result), "elapsed=", round(elapsed, 1), "s\n")

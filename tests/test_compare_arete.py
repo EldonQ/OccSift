@@ -36,6 +36,22 @@ def test_decode_arete_unicode_escapes() -> None:
     assert COMPARE._decode_unicode_escapes("48<U+00B0>50'N, 16<U+00B0>30'W") == "48°50'N, 16°30'W"
 
 
+def test_arete_point_reader_preserves_raw_count_and_converts_dms(tmp_path: Path) -> None:
+    csv_path = tmp_path / "arete.csv"
+    csv_path.write_text(
+        "Species,Location,Coordinates\n"
+        "Apis cerana,Hill,-\n"
+        "*Apis mellifera*,Meadow,\"37<U+00B0>2'3N, 100<U+00B0>59'52E\"\n",
+        encoding="utf-8-sig",
+    )
+    records, count = COMPARE.read_arete_csv(csv_path, points_only=True)
+    assert count == 2
+    assert len(records) == 1
+    assert records[0].scientific_name == "Apis mellifera"
+    assert records[0].decimal_latitude == pytest.approx(37 + 2 / 60 + 3 / 3600)
+    assert records[0].decimal_longitude == pytest.approx(100 + 59 / 60 + 52 / 3600)
+
+
 def test_strip_sp_nov_from_arete_species() -> None:
     assert COMPARE._expand_species("Melinnopsis nathanieli sp. nov.") == "Melinnopsis nathanieli"
 

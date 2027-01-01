@@ -48,6 +48,50 @@ def _occ_record(name: str, locality: str, lat: float | None, lon: float | None, 
     )
 
 
+def read_arete_csv(arete_csv: Path, *, points_only: bool = False) -> tuple[list[OccurrenceRecord], int]:
+    """Keep the raw row count even when scoring only georeferenced records."""
+    raw_rows = 0
+    arete_records = []
+    with arete_csv.open("r", encoding="utf-8-sig", newline="") as fh:
+        for index, row in enumerate(csv.DictReader(fh), start=1):
+            raw_rows += 1
+            coordinates = _normalize_arete_coordinates(row.get("Coordinates", ""))
+            parsed = parse_coordinate_pair(coordinates)
+            name = _expand_species(_decode_unicode_escapes(row.get("Species", "")))
+            if points_only and (parsed is None or not name):
+                continue
+            arete_records.append(
+                _occ_record(
+                    name,
+                    _decode_unicode_escapes(row.get("Location", "")),
+                    parsed.latitude if parsed else None,
+                    parsed.longitude if parsed else None,
+                    index,
+                )
+            )
+    return arete_records, raw_rows
+
+
+def sum_arete_usage(usage_path: Path) -> tuple[int, int, int, int]:
+    if not usage_path.is_file():
+        return 0, 0, 0, 0
+    calls = prompt_tok = comp_tok = total_tok = 0
+    for line in usage_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        calls += 1
+        obj = json.loads(line)
+        u = obj.get("usage") or {}
+        pt = int(u.get("prompt_tokens", 0) or 0)
+        ct = int(u.get("completion_tokens", 0) or 0)
+        tt = int(u.get("total_tokens", pt + ct) or (pt + ct))
+        prompt_tok += pt
+        comp_tok += ct
+        total_tok += tt
+    return calls, prompt_tok, comp_tok, total_tok
+
+
 def compare_outputs(
     arete_csv: Path,
     occsift_json: Path,
@@ -62,27 +106,12 @@ def compare_outputs(
         for item in load_ground_truth_csv(ground_truth_csv)
     ):
         raise ValueError("Point comparison requires a coordinate pair on every reference row.")
-    arete_records = []
-    with arete_csv.open("r", encoding="utf-8-sig", newline="") as fh:
-        for index, row in enumerate(csv.DictReader(fh), start=1):
-            coordinates = _normalize_arete_coordinates(row.get("Coordinates", ""))
-            parsed = parse_coordinate_pair(coordinates)
-            name = _expand_species(_decode_unicode_escapes(row.get("Species", "")))
-            arete_records.append(
-                _occ_record(
-                    name,
-                    _decode_unicode_escapes(row.get("Location", "")),
-                    parsed.latitude if parsed else None,
-                    parsed.longitude if parsed else None,
-                    index,
-                )
-            )
-
+    arete_records, _ = read_arete_csv(arete_csv, points_only=points_only)
     occsift_records = [OccurrenceRecord.model_validate(item) for item in json.loads(occsift_json.read_text(encoding="utf-8"))]
     out_dir.mkdir(parents=True, exist_ok=True)
     reports = {}
     for name, records in (("arete", arete_records), ("occsift", occsift_records)):
-        if points_only:
+        if points_only and name == "occsift":
             records = [r for r in records if r.decimal_latitude is not None and r.decimal_longitude is not None]
         report = evaluate_extractions(
             records,

@@ -1,6 +1,19 @@
 # Configuration
 
-OccSift reads settings from environment variables (or a local `.env` file), an optional YAML config file (`--config configs/occsift.yaml`), and CLI flags. CLI flags take highest precedence.
+OccSift reads environment variables, a local `.env` file, an optional YAML file (`--config occsift.yaml`) and CLI flags. Explicit CLI options override file settings.
+
+## Workbench
+
+Run `occsift ui` after installing `python -m pip install -e ".[ui,spatial]"`. Use `occsift ui --port 8502` if port 8501 is busy. The server listens on the loopback address. The sidebar controls the session independently of the CLI YAML file. The language follows the browser on first load and can be changed in the sidebar. The interactive map uses Chinese labels.
+
+| Tab | How to use it |
+| --- | --- |
+| Extract · 数据提取 | Upload documents, paste text or combine both. **Scan locally** skips the model, MinerU and GBIF. Recognized survey tables produce records directly. **Run Extraction** sends literature excerpts to the selected model. Cloud OCR can upload PDFs and GBIF can receive names when enabled. |
+| Review · 点位复核 | Import matching `occurrences.json` and `points.json`, or a saved `scan.json` or `points_ledger.json`. Select the files together. Each import replaces the current batch. Check the quote before approving a row. Supply a name and merge checked candidates before changing the status filter. |
+| Spatial checks · 空间核查 | Check the current records and unresolved review candidates. Download missing Natural Earth layers on the first run. Rebuild the map after editing. The map includes source excerpts and exact coordinates. |
+| Export & evaluate · 导出与评估 | Download full JSON for future review. Use the approval filter to restrict record exports and scoring. GeoJSON skips missing or out-of-range coordinates. The original ledger remains available separately, even for a scan with zero records. |
+
+Edits are held in the browser session. Save both the records and the original ledger before refreshing or starting a new batch. Changing a name clears any previous taxonomy match. Changing a coordinate clears the old uncertainty estimate. Evidence quotes and initial QC columns are read-only. The decorative header uses a simplified [Natural Earth land layer](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/).
 
 ## Environment Variables
 
@@ -54,14 +67,10 @@ Key sections in `configs/occsift.example.yaml`:
 
 - `llm`: provider preset, model name, temperature, `reasoning_effort`, token limit, timeout, and retry count.
 - `mineru`: optional cloud OCR/layout parsing for scanned PDFs (`MINERU_API_KEY`). Local PyMuPDF parsing is the default. Set `bypass_proxy: true` to connect directly without system proxy variables (useful if your proxy drops TLS to `cdn-mineru.openxlab.org.cn`).
-- `geocoding`: optional **offline** local CSV gazetteer lookup (`provider: "gazetteer"`). No external map or geocoding APIs are used; the Streamlit UI renders extracted coordinates locally via `st.map`.
-- `taxonomy`: optional live GBIF Backbone matching (cached under `.cache/taxon_cache.json`).
+- `geocoding` configures optional offline CSV gazetteer lookup (`provider: "gazetteer"`). The [spatial map](spatial.md) uses local reference files, independently of geocoding.
+- `taxonomy`: optional live GBIF Backbone matching.
 - `qc`: minimum grounding score, coordinate mismatch tolerance, and spatial outlier MAD threshold.
 
 ## Runtime Caches
 
-Local caches are stored under `.cache/` (gitignored):
-
-- `.cache/taxon_cache.json` — GBIF Backbone lookup cache
-- `.cache/geocache.json` — offline gazetteer lookup cache
-- `.cache/mineru/` — MinerU parsed PDF cache
+The CLI and example YAML both reuse `.occsift_mineru_cache/` for parsed PDFs. Removing it can require a fresh upload and OCR run. The CLI uses `.occsift_taxon_cache.json` and `.occsift_geocache.json` by default. The YAML template places these two JSON files under `.cache/`. All these paths are ignored by Git.

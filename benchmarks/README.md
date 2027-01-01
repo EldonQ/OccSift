@@ -1,26 +1,18 @@
-# Benchmarks
+# Benchmark assets
 
-OccSift includes a curated **120-paper benchmark suite** under `benchmarks/datasets/`, archived milestone summaries under `benchmarks/results/`, and local raw run outputs under `benchmarks/runs/` (gitignored).
+Keep dataset identities and annotations separate from model runs. All paths below are relative to `benchmarks/`.
 
-For complete evaluation tables, ablation comparisons, provenance details, and reproduction commands, see [docs/benchmarks.md](../docs/benchmarks.md).
+| Location | Contents |
+| --- | --- |
+| [datasets/oa_corpus_100](datasets/oa_corpus_100/) | 100 JATS papers, split definitions and 481 reference rows across four annotated splits |
+| [datasets/oa_expanded](datasets/oa_expanded/) | 12 JATS papers and 38 reference rows |
+| [datasets/multilingual_pdf](datasets/multilingual_pdf/) | Four English or Spanish PDFs and 57 reference rows |
+| [datasets/negative_controls](datasets/negative_controls/) | Three PDFs with empty reference tables |
+| `datasets/human_external/` | Local arete example, original labels and separately reviewed copy |
+| [human_spotcheck](human_spotcheck/) | Archived 104-row workbook and sampling manifest |
+| [results](results/) | Historical, machine-readable evaluation summaries |
+| `runs/` | Ignored prediction directories and working reports |
 
-## Layout
+The repository tracks manifests, annotations and audit metadata. Source files under `datasets/*/documents/` are local. PDF batches in [data/raw](../data/README.md) can overlap with these datasets. Count unique papers by identifiers before pooling them.
 
-```text
-benchmarks/
-├── datasets/
-│   ├── oa_corpus_100/        # 100 CC-BY 4.0 JATS XMLs (8 journals, 6 strata) + 4 splits
-│   ├── oa_expanded/          # 12 CC-BY 4.0 JATS XMLs (38 GT rows)
-│   ├── multilingual_pdf/     # 4 EN/ES PDFs (57 GT rows)
-│   ├── negative_controls/    # 3 non-occurrence PDFs (0 GT rows)
-│   └── human_external/       # External ARETE holzapfelae sample (local-only, gitignored)
-├── results/                  # Tracked milestone JSON summaries (8 files)
-└── runs/                     # Local raw prediction outputs (gitignored)
-```
-
-## Quick Verification
-
-```bash
-python scripts/build_oa_corpus.py --verify
-python scripts/verify_benchmarks.py
-```
+Use [the script guide](../scripts/README.md) for verification and scoring, and [evaluation notes](../docs/benchmarks.md) for the matching criteria, limitations and data sources.

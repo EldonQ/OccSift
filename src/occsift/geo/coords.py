@@ -145,6 +145,12 @@ def parse_coordinate_pair(text: str) -> Optional[ParsedCoordinate]:
     cleaned = _UNICODE_MINUS_RE.sub("-", cleaned)
     cleaned = cleaned.replace("º", "°").replace("˚", "°").replace("∘", "°")
     cleaned = re.sub(r"(?<=\d)\s*(?:''|‘‘|’’|′′)\s*(?=[NSEW])", '"', cleaned, flags=re.I)
+    # Some papers print both minutes and seconds with a single prime.
+    # Require the full triplet to avoid turning ordinary DDM minutes into seconds.
+    cleaned = re.sub(
+        r"(\d{1,3}\s*°\s*[0-5]?\d\s*['′’]\s*[0-5]?\d(?:\.\d+)?)\s*['′’](?=\s*[NSEW](?![A-Za-z]))",
+        r'\1"', cleaned, flags=re.I,
+    )
     cleaned = _normalize_symbol_free_dms(cleaned)
     cleaned = re.sub(
         r"(?P<whole>\d{1,3})\.(?P<fraction>\d+)\s+(?P<tail>\d{1,3})(?=\s*°\s*[NSEW])",
@@ -214,7 +220,7 @@ _UNICODE_MINUS_TRANS = str.maketrans({ch: "-" for ch in _UNICODE_MINUS_CHARS})
 _ANGLE = (
     r"[+\-−]?\d{1,3}(?:\.\d+)?"
     r"(?:\s*[°º˚∘度](?:\s*\d{1,2}(?:\.\d+)?\s*['′’分]"
-    r"(?:\s*\d{1,2}(?:\.\d+)?\s*(?:[\"″”秒]|''|′′))?)?)?"
+    r"(?:\s*\d{1,2}(?:\.\d+)?\s*(?:[\"″”秒]|''|′′|['′’](?=\s*[NSEW])))?)?)?"
 )
 _SPACED_DMS = r"(?:(?<![A-Za-z])\d{1,3}[ \t]+[0-5]?\d[ \t]+[0-5]?\d(?:\.\d+)?|(?<![A-Za-z])\d{1,3}[ \t]+[0-5]?\d\.\d+)"
 _HEMI_ANGLE = rf"(?:{_SPACED_DMS}|{_ANGLE})"

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Taxon-agnostic species occurrence extraction, grounding, geocoding, QC, and benchmarking from scientific literature using cloud or local LLMs."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
     { name = "occsift contributors" }
 ]
@@ -16,7 +16,6 @@ keywords = ["biodiversity", "ecology", "species-occurrence", "llm", "text-mining
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
@@ -33,11 +32,18 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+spatial = [
+    "pyshp>=2.3,<3",
+    "shapely>=2.0,<3",
+    "pyproj>=3.5,<4",
+    "pillow>=10",
+]
 ui = [
-    "streamlit>=1.35",
+    "streamlit>=1.56",
 ]
 dev = [
     "pytest>=8.0",
+    "tomli>=2; python_version < '3.11'",
 ]
 
 [project.scripts]
@@ -45,6 +51,10 @@ occsift = "occsift.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"occsift.postprocess" = ["spatial_map.html"]
+"occsift.ui" = ["*.css", "*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

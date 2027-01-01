@@ -5,7 +5,7 @@ Thank you for contributing to OccSift!
 ## Development Setup
 
 ```bash
-python -m pip install -e ".[dev,ui]"
+python -m pip install -e ".[dev,ui,spatial]"
 cp .env.example .env   # add your own API key(s); never commit .env
 ```
 

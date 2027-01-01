@@ -87,7 +87,7 @@ class ParsedDocument(BaseModel):
     blocks: list[DocumentBlock] = Field(default_factory=list)
 
 
-CoordinateSource = Literal["explicit_parsed", "llm_extracted", "geocoded", "missing"]
+CoordinateSource = Literal["explicit_parsed", "llm_extracted", "geocoded", "human_curated", "missing"]
 QCStatus = Literal["pass", "warning", "fail"]
 
 

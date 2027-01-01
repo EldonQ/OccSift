@@ -38,8 +38,9 @@ def test_workbench_defaults_to_online_step_point_agent() -> None:
     checkboxes = {cb.label: cb for cb in app.checkbox}
     assert "Fallback to Standard Pipeline if 0 coords found" not in checkboxes
     assert "Enable Geocoding Fallback" not in checkboxes
-    assert checkboxes["Use MinerU PDF Parser (Recommended / Required for PDFs)"].value is True
-    assert checkboxes["MinerU Direct Connection (Bypass System Proxy)"].value is False
+    assert checkboxes["MinerU cloud OCR"].value is False
+    checkboxes["MinerU cloud OCR"].check().run(timeout=15)
+    assert next(c for c in app.checkbox if c.label == "Bypass proxy for MinerU").value is False
     model_input = next(ti for ti in app.text_input if ti.label == "Model")
     assert model_input.value != ""
     assert all(not btn.label.startswith("Load Sample") for btn in app.button)
@@ -74,6 +75,19 @@ def _fake_complete_json(reply: str, usage: dict[str, int]):
         return reply
 
     return _impl
+
+
+def test_local_scan_works_without_a_model_and_keeps_the_ledger() -> None:
+    with patch("occsift.llm.clients.create_llm_client") as model:
+        app = AppTest.from_file(ROOT / "src" / "occsift" / "ui" / "app.py").run(timeout=15)
+        app.text_area[0].set_value("Tragopan caboti at Jinfo Mountain (29°05′N, 107°10′E).")
+        next(b for b in app.button if b.label == "Scan locally").click().run(timeout=15)
+    assert not app.exception
+    model.assert_not_called()
+    assert app.session_state["records"] == []
+    assert [r["status"] for r in app.session_state["ledger_rows"]] == ["pending"]
+    assert app.session_state["file_summaries"][0]["tokens"] == 0
+    assert len(app.get("download_button")) == 1
 
 
 def test_run_extraction_pasted_text_point_agent(monkeypatch) -> None:

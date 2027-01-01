@@ -159,9 +159,14 @@ def points(
     files = discover_input_files(list(sources))
     if not files:
         raise typer.BadParameter("No supported input files found.")
+    destinations: dict[Path, Path] = {}
     for src in files:
         if not src.is_file():
             raise typer.BadParameter(f"File not found: {src}")
+        dest = out_dir / src.stem
+        if dest in destinations:
+            raise typer.BadParameter(f"Output collision for {src} and {destinations[dest]}. Use distinct stems or separate batches.")
+        destinations[dest] = src
 
     cfg = _build_config(
         config,
@@ -241,7 +246,7 @@ def points(
 
         if path.is_file() and not refresh and not scan_only and all(f.is_file() for f in outputs):
             saved = json.loads(path.read_text(encoding="utf-8"))
-            if saved.get("settings") == settings and "error" not in saved:
+            if saved.get("settings") == settings and "error" not in saved and not saved.get("batch_errors"):
                 typer.echo(f"Cached, no API calls. {path}")
                 continue
 
@@ -391,11 +396,41 @@ def benchmark_corpus_cmd(
         typer.echo(f"\n[OK] Saved overall, per-paper, and grouped benchmark reports to {out_dir}")
 
 
+@app.command("spatial")
+def spatial(
+    sources: list[Path] = typer.Argument(..., exists=True, help="Run folders or occurrences.json files."),
+    out: Path = typer.Option(Path("output/spatial"), "--out-dir", "-o"),
+    cache: Path = typer.Option(Path(".cache/spatial"), "--reference-dir"),
+    download: bool = typer.Option(False, "--download", help="Cache missing Natural Earth archives."),
+    relief: bool = typer.Option(False, "--relief", help="Embed relief and place labels (extra 105 MB once)."),
+) -> None:
+    """Screen saved records and review candidates without changing extraction outputs."""
+    try:
+        from occsift.postprocess.spatial_report import run_spatial
+    except ImportError as exc:
+        raise typer.BadParameter(f"Install occsift[spatial] to run spatial checks ({exc}).") from exc
+    import httpx
+
+    try:
+        summary = run_spatial(sources, out, cache, download, relief)
+    except (OSError, ValueError, KeyError, httpx.HTTPError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(f"Documents: {summary['documents']}")
+    for kind in ("occurrence", "review"):
+        counts = summary[kind]
+        typer.echo(f"{kind}: {counts['rows']} rows, {counts['status'].get('review', 0)} spatial flags")
+    typer.echo(f"Map: {(out / 'map.html').resolve()}")
+
+
 @app.command("ui")
 def launch_ui(
-    port: int = typer.Option(8501, "--port", help="Port for Streamlit server."),
+    port: int = typer.Option(8501, "--port", min=1, max=65535, help="Port for Streamlit server."),
 ) -> None:
     """Launch the optional Streamlit Human-in-the-Loop review workbench."""
+    from importlib.util import find_spec
+
+    if find_spec("streamlit") is None:
+        raise typer.BadParameter("Install occsift[ui] to launch the workbench.")
     app_path = Path(__file__).resolve().parent / "ui" / "app.py"
     cmd = [
         sys.executable,
@@ -403,6 +438,14 @@ def launch_ui(
         "streamlit",
         "run",
         str(app_path),
+        "--server.address=127.0.0.1",
+        "--browser.gatherUsageStats=false",
+        "--client.toolbarMode=minimal",
+        "--theme.base=light",
+        "--theme.primaryColor=#076B59",
+        "--theme.textColor=#153D38",
+        "--theme.backgroundColor=#f6f8f6",
+        "--theme.secondaryBackgroundColor=#eaf1ed",
         "--server.port",
         str(port),
     ]

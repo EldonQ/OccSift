@@ -339,7 +339,7 @@ def _write_outputs(rows: list[dict[str, Any]], excl_dois: set[str], excl_pmcids:
         "## Verification",
         "",
         "```powershell",
-        '& ".\\.tools\\arete\\venv\\Scripts\\python.exe" tools\\corpus\\build_oa_corpus_100.py --verify',
+        "python scripts/build_oa_corpus.py --verify",
         "```",
         "",
         "## Full Paper Index",

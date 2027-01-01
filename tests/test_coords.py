@@ -14,6 +14,19 @@ def test_parse_english_dms() -> None:
     assert res.longitude == pytest.approx(119.427778, abs=1e-4)
 
 
+@pytest.mark.parametrize(("text", "lat", "lon"), [
+    ("28°48'31'N, 110°15'43'E", 28.808611, 110.261944),
+    ("28°39'43'N, 110°4'26''E", 28.661944, 110.073889),
+    ("28°48′N, 110°15′E", 28.8, 110.25),
+])
+def test_single_prime_seconds_in_source_ledger(text, lat, lon):
+    parsed = parse_coordinate_pair(text)
+    assert (parsed.latitude, parsed.longitude) == pytest.approx((lat, lon), abs=1e-6)
+    [(start, end, point)] = iter_coordinate_pairs("Site " + text + ".")
+    assert (start, end, point.raw_text) == (5, 5 + len(text), text)
+    assert point == parsed
+
+
 def test_parse_unicode_primes_and_lon_first() -> None:
     res = parse_coordinate_pair("119°25′40″E; 30°20′12″N")
     assert res is not None

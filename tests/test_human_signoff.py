@@ -1,4 +1,4 @@
-"""Offline tests for scripts/apply_human_signoff.py and configs/benchmark_matrix.yaml."""
+"""Offline tests for scripts/review/apply_signoff.py and configs/benchmark_matrix.yaml."""
 
 from __future__ import annotations
 
@@ -8,18 +8,34 @@ import json
 from pathlib import Path
 
 import openpyxl
+import pytest
 
 from occsift.evaluation.benchmark import load_benchmark_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _load_signoff_module():
-    spec = importlib.util.spec_from_file_location("apply_human_signoff", ROOT / "scripts" / "apply_human_signoff.py")
+def _load_signoff_module(name: str = "apply_signoff"):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "review" / f"{name}.py")
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def test_new_spotcheck_is_unsigned_and_refuses_overwrites(tmp_path: Path) -> None:
+    builder = _load_signoff_module("build_spotcheck")
+    scorer = _load_signoff_module("score_spotcheck")
+    builder.build_workbook(tmp_path)
+    workbook = tmp_path / "expert_spotcheck_104.xlsx"
+    report = scorer.score_workbook(workbook, "test")
+    assert report["pending_rows"] == report["total_rows"] == 104
+    assert not report["human_signoff_completed"]
+    assert builder.DEFAULT_OUT == scorer.DEFAULT_XLSX.parent == ROOT / "output" / "spotcheck"
+    original = workbook.read_bytes()
+    with pytest.raises(FileExistsError):
+        builder.build_workbook(tmp_path)
+    assert workbook.read_bytes() == original
 
 
 def test_apply_human_signoff_computes_iaa_and_upgrades_status(tmp_path: Path) -> None:

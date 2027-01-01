@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import tempfile
 import time
@@ -11,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from occsift import __version__
 from occsift.agents.point_agent import run_point_agent
 from occsift.config import LLMConfig, MinerUConfig, OccSiftConfig, PROVIDER_PRESETS
 from occsift.evaluation.metrics import evaluate_extractions, format_evaluation_markdown
@@ -25,22 +28,23 @@ from occsift.postprocess.export import (
 )
 from occsift.postprocess.taxonomy import GBIFTaxonomyResolver
 from occsift.schemas import OccurrenceRecord
+from occsift.ui.workspace import edited_records, load_batch, review_frame, review_ledgers, spatial_outputs
 
 SCANNED_CHARS_PER_PAGE_THRESHOLD = 80
 
-st.set_page_config(
-    page_title="OccSift — Species Occurrence Workbench",
-    layout="wide",
-)
+ASSETS = Path(__file__).parent
+
+
+def tr(en: str, zh: str) -> str:
+    return zh if st.session_state.get("language") == "中文" else en
 
 
 def _init_state() -> None:
     defaults: dict[str, object] = {
         "records": [],
-        "text_input": "",
+        "batch": 0,
         "agent_reports": [],
         "ledger_rows": [],
-        "ledger_meta": {},
         "run_logs": [],
         "file_summaries": [],
     }
@@ -92,16 +96,20 @@ def build_approved_review_records(
     """Convert human-approved review queue rows into verified OccurrenceRecords."""
     records: list[OccurrenceRecord] = []
     for row in edited_rows:
-        if not row.get("approve"):
+        if not row.get("approve") or row.get("status") == "linked":
             continue
-        sci = str(row.get("curated_scientific_name") or "").strip()
+        sci = row.get("curated_scientific_name")
+        sci = str(sci).strip() if pd.notna(sci) else ""
         if not sci:
             continue
         lat = row.get("lat")
         lon = row.get("lon")
         lat_val = float(lat) if lat is not None and pd.notna(lat) else None
         lon_val = float(lon) if lon is not None and pd.notna(lon) else None
-        loc = str(row.get("curated_locality") or "").strip() or None
+        if lat_val is None or lon_val is None or not (-90 <= lat_val <= 90 and -180 <= lon_val <= 180):
+            continue
+        loc = row.get("curated_locality")
+        loc = (str(loc).strip() or None) if pd.notna(loc) else None
         pid = row.get("point_id")
         page = row.get("page")
         page_int = max(1, int(page)) if page is not None and pd.notna(page) else 1
@@ -133,101 +141,84 @@ def build_approved_review_records(
     return records
 
 
-def _build_sidebar_config() -> tuple[OccSiftConfig, int, bool]:
-    st.sidebar.header("Agent & LLM Settings")
-    st.sidebar.caption("Engine: PointAgent (Coordinate-Anchored LLM Agent)")
-    max_calls = int(st.sidebar.number_input("Agent Max Calls / Document", min_value=1, max_value=50, value=8))
 
-    providers = [k for k, v in PROVIDER_PRESETS.items() if v.protocol != "mock"]
-    default_idx = providers.index("air-outer") if "air-outer" in providers else 0
-    provider = st.sidebar.selectbox("Provider Preset", providers, index=default_idx, key="cfg_provider")
-    preset = PROVIDER_PRESETS[provider]
-    env_key_present = bool(LLMConfig(provider=provider).resolve_api_key())
-    effort_options = ["", "low", "medium", "high", "xhigh", "max"]
+def _build_sidebar_config() -> tuple[OccSiftConfig, int]:
+    with st.sidebar:
+        st.markdown(
+            '<div class="wordmark"><span class="logo">✣</span> OccSift'
+            f'<small>v{__version__}</small></div>', unsafe_allow_html=True,
+        )
+        locale = getattr(st.context, "locale", "") or ""
+        st.segmented_control("Language", ["中文", "English"], key="language", selection_mode="single",
+                             default="中文" if locale.lower().startswith("zh") else "English",
+                             required=True, label_visibility="collapsed", width="stretch")
+        st.markdown("#### " + tr("Extraction model", "提取模型"))
+        providers = [k for k, v in PROVIDER_PRESETS.items() if v.protocol != "mock"]
+        provider = st.selectbox(tr("Provider Preset", "模型服务"), providers, key="cfg_provider")
+        preset = PROVIDER_PRESETS[provider]
+        if st.session_state.get("_prev_provider") != provider:
+            st.session_state.update(
+                cfg_model=LLMConfig(provider=provider).resolve_model(),
+                cfg_base_url=preset.base_url or "",
+                cfg_reasoning_effort="low" if provider == "air-outer" else "",
+                _prev_provider=provider,
+            )
+        model = st.text_input(tr("Model", "模型名称"), key="cfg_model")
+        cfg = OccSiftConfig()
+        cfg.llm.provider = provider
+        cfg.llm.model = model.strip() or None
+        env_key = cfg.llm.resolve_api_key()
+        needs_key = preset.requires_api_key and not env_key
+        with st.expander(tr("Connection", "连接设置"), expanded=needs_key):
+            url = st.text_input(tr("Base URL", "服务地址"), key="cfg_base_url",
+                                disabled=provider not in {"custom", "ollama", "vllm", "lmstudio"})
+            cfg.llm.base_url = url.strip() or None
+            token = st.text_input("API Key", type="password", key=f"api_{provider}")
+            cfg.llm.api_key = token.strip() or None
+            if preset.env_key and not token:
+                st.caption(tr("Key loaded from environment", "已从环境读取密钥") if env_key else preset.env_key)
+            if st.button(tr("Test connection", "测试连接"), width="stretch"):
+                try:
+                    ok, msg = create_llm_client(cfg.llm).test_connection()
+                    (st.success if ok else st.error)(msg)
+                except Exception as exc:
+                    st.error(str(exc))
+        with st.expander(tr("Agent parameters", "Agent 参数")):
+            max_calls = st.number_input(tr("Calls per document", "每篇调用上限"), 1, 50, 8)
+            cfg.llm.temperature = st.slider(tr("Temperature", "温度"), 0.0, 1.0, 0.0, 0.05)
+            cfg.llm.reasoning_effort = st.selectbox(
+                tr("Reasoning Effort", "推理强度"), ["", "low", "medium", "high", "xhigh", "max"],
+                key="cfg_reasoning_effort", format_func=lambda x: x or tr("Default", "默认"),
+            ) or None
 
-    if st.session_state.get("_prev_provider") != provider:
-        st.session_state["cfg_model"] = LLMConfig(provider=provider).resolve_model()
-        st.session_state["cfg_base_url"] = preset.base_url or ""
-        st.session_state["cfg_reasoning_effort"] = "low" if provider == "air-outer" else ""
-        st.session_state["_prev_provider"] = provider
+        st.divider()
+        st.markdown("#### " + tr("Processing", "解析与校验"))
+        cfg.mineru.enabled = st.checkbox(tr("MinerU cloud OCR", "MinerU 云端 OCR"), key="mineru",
+                                        help=tr("Uploads PDFs to MinerU on cache misses.", "缓存未命中时，会将 PDF 上传至 MinerU。"))
+        if cfg.mineru.enabled:
+            cfg.mineru.bypass_proxy = st.checkbox(tr("Bypass proxy for MinerU", "MinerU 直连"))
+            cfg.mineru.model_version = st.selectbox(tr("OCR model", "OCR 模型"), ["vlm", "pipeline"])
+            cfg.mineru.api_token = st.text_input("MinerU Token", type="password").strip() or None
+            if not cfg.mineru.api_token and MinerUConfig().resolve_api_token():
+                st.caption(tr("Key loaded from environment", "已从环境读取密钥"))
+            if st.button(tr("Test MinerU", "测试 MinerU"), width="stretch"):
+                ok, msg = MinerUClient(cfg.mineru).test_connection()
+                (st.success if ok else st.error)(msg)
+        cfg.taxonomy.enabled = st.checkbox(tr("Match names via GBIF", "GBIF 学名匹配"),
+                                          help=tr("Send names to GBIF for matching.", "向 GBIF 发送学名以查询分类信息。"))
+        st.caption(tr("PDFs use local text extraction by default. Enable OCR for scans.",
+                      "默认在本机解析 PDF。扫描件可选用云端 OCR。"))
+    return cfg, int(max_calls)
 
-    model = st.sidebar.text_input("Model", key="cfg_model")
-    base_url = st.sidebar.text_input("Base URL", key="cfg_base_url")
-    api_key = st.sidebar.text_input(
-        f"API Key ({preset.env_key or 'optional'})",
-        value="",
-        type="password",
+
+def _set_batch(records, reports, summaries=None, logs=None):
+    rows = [p for report in review_ledgers(records, reports) for p in load_point_ledger(report)]
+    st.session_state.update(
+        records=records, agent_reports=reports, ledger_rows=rows,
+        file_summaries=summaries or [], run_logs=logs or [],
+        batch=st.session_state.get("batch", 0) + 1,
     )
-    if api_key.strip():
-        st.sidebar.caption("Using API key entered above.")
-    elif env_key_present and preset.requires_api_key:
-        st.sidebar.caption(f"Loaded `{preset.env_key}` from `.env` (leave blank to use it).")
-    elif preset.requires_api_key:
-        st.sidebar.warning(f"No `{preset.env_key}` found in `.env`. Enter a key above to run extraction.")
-    temperature = st.sidebar.slider("Temperature", 0.0, 1.0, 0.0, 0.05)
-    reasoning_effort = st.sidebar.selectbox(
-        "Reasoning Effort",
-        effort_options,
-        key="cfg_reasoning_effort",
-    )
-
-    st.sidebar.divider()
-    mineru_env_present = bool(MinerUConfig().resolve_api_token())
-    mineru_enabled = st.sidebar.checkbox(
-        "Use MinerU PDF Parser (Recommended / Required for PDFs)",
-        value=True,
-        help="Parse PDFs via MinerU cloud layout, table, formula, and OCR API (requires MINERU_API_KEY).",
-    )
-    mineru_bypass_proxy = st.sidebar.checkbox(
-        "MinerU Direct Connection (Bypass System Proxy)",
-        value=False,
-        key="cfg_mineru_bypass_proxy",
-        help="Skip system HTTP(S) proxy when contacting MinerU API and CDN (useful for SSL EOF errors).",
-    )
-    mineru_model = st.sidebar.selectbox("MinerU Model Version", ["vlm", "pipeline"], index=0)
-    mineru_token = st.sidebar.text_input(
-        "MinerU Token (MINERU_API_KEY)",
-        value="",
-        type="password",
-    )
-    if mineru_env_present and not mineru_token.strip():
-        st.sidebar.caption("Loaded `MINERU_API_KEY` from `.env`.")
-
-    st.sidebar.divider()
-    resolve_taxonomy = st.sidebar.checkbox("Resolve Taxonomy (GBIF Backbone)", value=False)
-
-    cfg = OccSiftConfig()
-    cfg.llm.provider = provider
-    cfg.llm.model = model.strip() or None
-    cfg.llm.base_url = base_url.strip() or None
-    cfg.llm.api_key = api_key.strip() or None
-    cfg.llm.temperature = float(temperature)
-    cfg.llm.reasoning_effort = reasoning_effort or None
-    cfg.mineru.enabled = mineru_enabled
-    cfg.mineru.bypass_proxy = mineru_bypass_proxy
-    cfg.mineru.model_version = mineru_model  # type: ignore[assignment]
-    cfg.mineru.api_token = mineru_token.strip() or None
-    cfg.taxonomy.enabled = resolve_taxonomy
-
-    if st.sidebar.button("Test LLM Connection"):
-        try:
-            client = create_llm_client(cfg.llm)
-            ok, msg = client.test_connection()
-            if ok:
-                st.sidebar.success(msg)
-            else:
-                st.sidebar.error(msg)
-        except Exception as exc:
-            st.sidebar.error(f"Error: {exc}")
-
-    if mineru_enabled and st.sidebar.button("Test MinerU Connection"):
-        m_ok, m_msg = MinerUClient(cfg.mineru).test_connection()
-        if m_ok:
-            st.sidebar.success(m_msg)
-        else:
-            st.sidebar.error(m_msg)
-
-    return cfg, max_calls
+    st.session_state.pop("atlas", None)
 
 
 def _format_event(event: dict[str, object]) -> str:
@@ -254,17 +245,6 @@ def _format_event(event: dict[str, object]) -> str:
         return f"ERROR parse failure on call {event.get('call')} ({event.get('error')}, points={event.get('points')})"
     if stage == "tool_read":
         return f"Read tool executed: point {event.get('point_id')} -> {event.get('action')}"
-    if stage == "chunk_plan":
-        return f"Chunk plan: {event.get('total_chunks')} chunk(s) (strategy={event.get('strategy')})"
-    if stage == "chunk_start":
-        sec = str(event.get("section") or "").strip()
-        sec_label = f" [{sec[:40]}]" if sec else ""
-        return f"Chunk {event.get('chunk_index')}/{event.get('total_chunks')} started ({event.get('chars')} chars){sec_label}"
-    if stage == "chunk_done":
-        return (
-            f"Chunk {event.get('chunk_index')}/{event.get('total_chunks')} finished in "
-            f"{event.get('elapsed_s')}s (raw_records={event.get('raw_records')})"
-        )
     if stage == "mineru_cache_hit":
         return f"MinerU cache hit for {event.get('file')}"
     if stage == "mineru_upload":
@@ -295,8 +275,9 @@ def _run_extraction_ui(
     max_calls: int,
     uploaded_files: list,
     pasted_text: str,
+    local_only: bool = False,
 ) -> None:
-    engine_label = "PointAgent (Coordinate-Anchored)"
+    engine_label = "Local scan" if local_only else "PointAgent"
     logs: list[str] = []
     summaries: list[dict[str, object]] = []
     extracted: list[OccurrenceRecord] = []
@@ -306,12 +287,13 @@ def _run_extraction_ui(
     has_errors = False
 
     total_items = len(uploaded_files or []) + (1 if pasted_text.strip() else 0)
-    status_ui = st.status("Running online extraction pipeline...", expanded=True)
+    status_ui = st.status(tr("Processing inputs…", "正在处理输入资料…"), expanded=True)
     with status_ui:
         progress_bar = st.progress(0.0, text="Initializing...")
-        st.markdown("**Live Execution Log**")
+        st.markdown(tr("**Run log**", "**运行日志**"))
         log_box = st.empty()
-        st.markdown("**Live LLM Stream**")
+        if not local_only and (pasted_text.strip() or any(Path(f.name).suffix.lower() not in TABULAR_SUFFIXES for f in uploaded_files)):
+            st.markdown(tr("**Model output**", "**模型输出**"))
         stream_box = st.empty()
 
         def log(msg: str) -> None:
@@ -339,10 +321,10 @@ def _run_extraction_ui(
                 stream_box.code("".join(stream_buf)[-2500:], language="json")
 
         def handle_event(event: dict[str, object]) -> None:
-            if event.get("stage") in ("llm_start", "llm_repair", "chunk_start"):
+            if event.get("stage") in ("llm_start", "llm_repair"):
                 reset_stream()
                 stream_box.caption(f"Waiting for response from {cfg.llm.resolve_model()}...")
-            elif event.get("stage") in ("llm_done", "chunk_done"):
+            elif event.get("stage") == "llm_done":
                 flush_stream()
             log(_format_event(event))
 
@@ -350,7 +332,7 @@ def _run_extraction_ui(
             msg = f"{type(exc).__name__}: {exc}".lower()
             return "connecterror" in msg or "ssl" in msg or "eof occurred" in msg
 
-        resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled else None
+        resolver = GBIFTaxonomyResolver(cfg.taxonomy) if cfg.taxonomy.enabled and not local_only else None
         item_idx = 0
 
         def _process_literature_doc(
@@ -401,7 +383,7 @@ def _run_extraction_ui(
             pa_cfg = cfg.model_copy(deep=True)
             pa_cfg.llm.max_tokens = min(pa_cfg.llm.max_tokens, 2048)
             pa_cfg.llm.max_retries = max(pa_cfg.llm.max_retries, 1)
-            pa_client = create_llm_client(pa_cfg.llm, on_token=handle_token)
+            pa_client = None if local_only else create_llm_client(pa_cfg.llm, on_token=handle_token)
             recs, rep = run_point_agent(
                 doc,
                 pa_client,
@@ -412,6 +394,8 @@ def _run_extraction_ui(
                 on_event=handle_event,
             )
             rep.setdefault("settings", {})["source"] = display_name
+            for rec in recs:
+                rec.source_file = display_name
             agent_reports.append(rep)
             n_pts = len(rep.get("points", []))
             n_rev = sum(1 for p in rep.get("points", []) if p.get("status") == "review")
@@ -443,33 +427,22 @@ def _run_extraction_ui(
                     text=f"[{item_idx}/{total_items}] Processing {uf.name}...",
                 )
                 log(f"=== [{item_idx}/{total_items}] {uf.name} ({size_kb:.1f} KB) ===")
-                tmp_path = Path(tmpdir) / uf.name
-                if tmp_path.exists():
-                    tmp_path = Path(tmpdir) / f"{item_idx}_{uf.name}"
-                tmp_path.write_bytes(uf.getvalue())
+                folder = Path(tmpdir) / str(item_idx)
+                folder.mkdir()
+                tmp_path = folder / ("input" + Path(uf.name).suffix.lower())
                 try:
+                    tmp_path.write_bytes(uf.getvalue())
                     if tmp_path.suffix.lower() in TABULAR_SUFFIXES:
-                        tab_client = None
-                        try:
-                            tab_client = create_llm_client(cfg.llm, on_token=handle_token)
-                        except ValueError as tab_exc:
-                            log(f"NOTE: LLM unavailable for tabular column inference ({tab_exc}); using deterministic headers.")
-                        recs = extract_tabular_file(
-                            tmp_path,
-                            config=cfg,
-                            llm_client=tab_client,
-                            geocoder=None,
-                        )
+                        recs = extract_tabular_file(tmp_path, config=cfg)
+                        for rec in recs:
+                            rec.source_file = uf.name
                         n_geo = sum(
                             1 for r in recs if r.decimal_latitude is not None and r.decimal_longitude is not None
                         )
                         if resolver is not None and recs:
                             resolver.enrich_records(recs)
                         extracted.extend(recs)
-                        tab_tokens = int(
-                            (getattr(tab_client, "last_usage", None) or {}).get("total_tokens", 0) or 0
-                        )
-                        log(f"Tabular extract complete: {len(recs)} record(s), {n_geo} georeferenced ({tab_tokens} LLM tokens)")
+                        log(f"Table: {len(recs)} record(s), {n_geo} georeferenced")
                         summaries.append(
                             {
                                 "file": uf.name,
@@ -478,16 +451,16 @@ def _run_extraction_ui(
                                 "chars_per_page": 0.0,
                                 "ocr_used": False,
                                 "coords_found": n_geo,
-                                "engine_used": "Tabular (hybrid)" if tab_client is not None else "Tabular (deterministic)",
+                                "engine_used": "Tabular",
                                 "records": len(recs),
                                 "review": 0,
-                                "tokens": tab_tokens,
+                                "tokens": 0,
                                 "status": "ok",
                                 "error": "",
                             }
                         )
                     else:
-                        use_mineru_direct = cfg.mineru.enabled and tmp_path.suffix.lower() == ".pdf"
+                        use_mineru_direct = not local_only and cfg.mineru.enabled and tmp_path.suffix.lower() == ".pdf"
                         if use_mineru_direct:
                             log(
                                 f"Parsing PDF via MinerU cloud OCR (model={cfg.mineru.model_version}, lang={cfg.mineru.language})..."
@@ -564,337 +537,308 @@ def _run_extraction_ui(
                 progress_bar.progress(1.0, text="Completed.")
 
         final_state = "error" if (has_errors and not extracted) else "complete"
-        final_label = (
-            f"Finished with errors — {len(extracted)} record(s) extracted"
-            if has_errors
-            else f"Completed — {len(extracted)} record(s) extracted"
-        )
-        status_ui.update(label=final_label, state=final_state, expanded=(len(extracted) == 0 or has_errors))
+        final_label = tr("Inspect errors", "有错误，请查看日志") if has_errors else tr("Run finished", "处理完成")
+        status_ui.update(label=final_label, state=final_state, expanded=has_errors)
 
-    st.session_state["records"] = extracted
-    st.session_state["agent_reports"] = agent_reports
-    st.session_state["run_logs"] = logs
-    st.session_state["file_summaries"] = summaries
-    ledger_rows: list[dict] = []
-    for rep in agent_reports:
-        ledger_rows.extend(load_point_ledger(rep))
-    st.session_state["ledger_rows"] = ledger_rows
-    if agent_reports:
-        first_rep = agent_reports[0]
-        st.session_state["ledger_meta"] = {
-            "doc_id": str(first_rep.get("doc_id") or "point_agent_doc"),
-            "source_file": str((first_rep.get("settings") or {}).get("source") or "point_agent_doc"),
-        }
-    else:
-        st.session_state["ledger_meta"] = {}
+    if summaries and all(s["status"] == "error" for s in summaries) and not extracted and not agent_reports:
+        st.error(tr("No input succeeded. Existing results were preserved.", "本批次处理失败，已保留原有结果。"))
+        return
+    _set_batch(extracted, agent_reports, summaries, logs)
+
+
+def _banner():
+    st.html(ASSETS / "workbench.css")
+    land = base64.b64encode((ASSETS / "land.svg").read_bytes()).decode("ascii")
+    title = tr("Species occurrence workbench", "物种分布数据工作台")
+    subtitle = tr("Extract coordinates, review the source and map species records.",
+                  "从文献与调查表提取分布点位，回查原文，在地图上核对记录。")
+    st.markdown(f"""
+<div class="masthead">
+<div class="hero-text"><div class="kicker">OCCSIFT &nbsp; / &nbsp; FIELD ATLAS</div>
+<h1>{title}</h1><p>{subtitle}</p></div>
+<div class="atlas-art" aria-hidden="true">
+<img alt="" src="data:image/svg+xml;base64,{land}">
+<span class="pin pin1"></span><span class="pin pin2"></span><span class="pin pin3"></span>
+</div></div>""", unsafe_allow_html=True)
+
+
+def _extract(cfg, max_calls):
+    with st.container(border=True, key="sources"):
+        left, right = st.columns([1.05, 1], gap="medium")
+        with left:
+            st.markdown("#### " + tr("Upload sources", "上传资料"))
+            uploads = st.file_uploader(
+                tr("Papers and tables", "文献与调查表"), label_visibility="collapsed",
+                type=["pdf", "docx", "txt", "md", "xml", "jats", "xlsx", "xls", "csv"],
+                accept_multiple_files=True, key="source_files",
+            )
+        with right:
+            st.markdown("#### " + tr("Paste text", "粘贴原文"))
+            pasted = st.text_area(
+                tr("Literature text", "文献文本"), key="pasted", label_visibility="collapsed", height=172,
+                placeholder=tr("Paste a passage with species names, localities and coordinates…",
+                               "粘贴包含物种名称、采样地和经纬度的文献片段…"),
+            )
+        st.caption(tr("You can combine files and text. Tables with recognized columns are read locally.",
+                      "可同时提交文件和文本。调查表按已识别的列名在本地解析。"))
+        with st.container(horizontal=True, vertical_alignment="center"):
+            run = st.button(tr("Run Extraction", "开始提取"), type="primary", icon=":material/play_arrow:")
+            scan = st.button(tr("Scan locally", "本地扫描"), icon=":material/document_search:",
+                             help=tr("Find printed coordinates without LLM, OCR or GBIF calls. Tables still produce records.",
+                                     "离线定位文献中的坐标，不调用模型、云端 OCR 或 GBIF。调查表仍可直接生成记录。"))
+        if not run and not scan:
+            st.caption(tr("Extraction sends excerpts to the selected model. A new run replaces this session’s results.",
+                          "提取时会将文献片段发给所选模型。新批次会替换当前结果，请先导出需要保留的数据。"))
+    if run or scan:
+        if not uploads and not pasted.strip():
+            st.warning(tr("Choose files or paste some text.", "请上传文件或粘贴文献文本。"))
+        else:
+            _run_extraction_ui(cfg, max_calls, uploads, pasted, local_only=scan)
+
+    summaries = st.session_state.file_summaries
+    if summaries:
+        reports = st.session_state.agent_reports
+        points = st.session_state.ledger_rows
+        pending = sum(r["status"] == "pending" for r in points)
+        cols = st.columns(4)
+        for col, title, number in zip(cols, [
+            tr("Inputs", "输入文档"), tr("Records", "已提取记录"), tr("Candidates", "坐标候选"), "Tokens",
+        ], [len(summaries), len(st.session_state.records), len(points), sum(r.get("total_tokens", 0) for r in reports)]):
+            col.metric(title, number)
+        if pending:
+            st.info(tr(f"{pending} coordinate mentions found. Open Review to inspect them or run extraction to link taxa.",
+                       f"扫描到 {pending} 个坐标候选。可在点位复核中查看，或运行提取以关联物种。"))
+        elif st.session_state.records:
+            st.success(tr("Ready for review and mapping.", "提取完成，可进入点位复核与空间核查。"))
+        elif any(r["status"] == "review" for r in points):
+            st.info(tr("Review the unresolved candidates before exporting.", "有待复核的坐标，请进入点位复核。"))
+        for item in summaries:
+            if item.get("error"):
+                st.warning(f"{item['file']} · {item['error']}")
+            elif not item["records"] and item.get("engine_used") == "Tabular":
+                st.warning(tr("No rows extracted. Check the species column in ", "未提取到记录，请检查物种列名 · ") + item["file"])
+        with st.expander(tr("Diagnostics by file", "逐文件诊断")):
+            st.dataframe(pd.DataFrame(summaries), width="stretch", hide_index=True)
+            st.code("\n".join(st.session_state.run_logs), language="text")
+
+
+def _import():
+    with st.expander(tr("Open saved results", "导入历史结果"), expanded=not st.session_state.file_summaries and not st.session_state.batch):
+        files = st.file_uploader(
+            tr("Choose records and their ledgers together. Import replaces this batch.",
+               "可同时选择记录和对应的复核文件。导入会替换本批次。"),
+            type=["json"], accept_multiple_files=True, key="history",
+        )
+        st.caption("occurrences.json  ·  points.json  ·  points_ledger.json  ·  scan.json")
+        if st.button(tr("Import batch", "导入批次"), disabled=not files):
+            try:
+                _set_batch(*load_batch(files))
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                st.error(tr("Could not import this batch. ", "批次导入失败。") + str(exc)[:350])
+            else:
+                st.rerun()
+
+
+def _record_editor(records, batch):
+    st.markdown("#### " + tr("Occurrence records", "分布记录"))
+    st.caption(tr("Tick only records you have verified. QC describes the initial screening. Source quotes are read-only.",
+                  "人工核实后再勾选确认。质检列保留初筛信息，原文摘录只读。"))
+    columns = {
+        "approved": tr("Approved", "已确认"),
+        "scientific_name": st.column_config.TextColumn(tr("Scientific name", "学名"), required=True),
+        "vernacular_name": tr("Common name", "俗名"),
+        "decimal_latitude": st.column_config.NumberColumn(tr("Latitude", "纬度"), min_value=-90., max_value=90., format="%.6f"),
+        "decimal_longitude": st.column_config.NumberColumn(tr("Longitude", "经度"), min_value=-180., max_value=180., format="%.6f"),
+        "verbatim_locality": tr("Locality", "地点"),
+        "verbatim_quote": tr("Source text", "原文证据"),
+        "qc_status": tr("Initial QC", "初筛"),
+        "qc_flags": tr("Flags", "标记"),
+    }
+    frame = st.data_editor(
+        review_frame(records), key=f"editor_{batch}", column_config=columns, width="stretch",
+        hide_index=True, disabled=["record_id", "verbatim_quote", "qc_status", "qc_flags"],
+    )
+    try:
+        result = edited_records(records, frame)
+    except ValueError as exc:
+        st.error(tr("Check the edited value before continuing. ", "请先检查编辑内容。") + str(exc))
+        st.stop()
+    with st.expander(tr("Inspect source evidence", "查看记录证据")):
+        index = st.selectbox(tr("Record", "选择记录"), range(len(result)),
+                             format_func=lambda i: f"{i+1} · {result[i].scientific_name} · {result[i].verbatim_locality or '—'}",
+                             key=f"evidence_{batch}")
+        r = result[index]
+        st.text(f"{r.source_file}  ·  p. {r.page_start}  ·  {r.verbatim_coordinates or '—'}")
+        st.text(r.verbatim_quote or "—")
+        if r.evidence_spans:
+            st.dataframe([s.model_dump() for s in r.evidence_spans], hide_index=True, width="stretch")
+        st.json(r.model_dump(mode="json"), expanded=False)
+    return result
+
+
+def _queue(records, batch):
+    ledger = st.session_state.ledger_rows
+    if not ledger:
+        return
+    st.markdown("#### " + tr("Coordinate ledger", "坐标复核队列"))
+    options = list(dict.fromkeys(r["status"] for r in ledger))
+    active = [k for k in ("review", "pending") if k in options] or options
+    selected = st.multiselect(tr("Status", "候选状态"), options, default=active, key=f"statuses_{batch}")
+    rows = [r for r in ledger if not selected or r["status"] in selected]
+    if not rows:
+        return
+    names = ["approve", "curated_scientific_name", "curated_locality", "status", "reason", "raw",
+             "source_file", "page", "point_id", "quote", "rejected_detail", "block"]
+    linked = [r for r in rows if r["status"] == "linked"]
+    if linked:
+        with st.expander(tr(f"Linked coordinates ({len(linked)})", f"已关联坐标（{len(linked)}）"), expanded=len(linked) == len(rows)):
+            st.dataframe(pd.DataFrame(linked)[names[3:]], width="stretch", hide_index=True)
+    rows = [r for r in rows if r["status"] != "linked"]
+    if not rows:
+        return
+    st.caption(tr("Supply a name, tick a candidate and add it before changing the filter.",
+                  "填写学名并勾选候选，请在切换筛选条件前合并已确认的候选。"))
+    frame = st.data_editor(
+        pd.DataFrame(rows)[names], width="stretch", hide_index=True,
+        key=f"ledger_{batch}_{'_'.join(selected)}", disabled=names[3:],
+        column_config={"approve": tr("Approve", "确认"), "curated_scientific_name": tr("Scientific name", "学名"),
+                       "curated_locality": tr("Locality", "地点"), "quote": tr("Source text", "原文")},
+    )
+    if st.button(tr("Add approved candidates", "合并已确认候选"), icon=":material/done_all:"):
+        combined = [row | edits for row, edits in zip(rows, frame.to_dict("records"), strict=True)]
+        additions = build_approved_review_records("doc", "ledger", combined)
+        ids = {r.record_id for r in records}
+        new = [r for r in additions if r.record_id not in ids]
+        if new:
+            _set_batch(records + new, st.session_state.agent_reports, st.session_state.file_summaries, st.session_state.run_logs)
+            st.session_state["added_count"] = len(new)
+            st.rerun()
+        else:
+            st.warning(tr("Select a new candidate with a name and valid coordinates.", "请勾选坐标有效的候选并填写学名。"))
+
+
+def _review():
+    _import()
+    records = st.session_state.records
+    ledger = st.session_state.ledger_rows
+    if not records and not ledger:
+        st.info(tr("Start an extraction or import saved JSON results.", "请先提取或导入已有的 JSON 结果。"))
+        return []
+    if count := st.session_state.pop("added_count", 0):
+        st.success(tr(f"Added {count} records.", f"已加入 {count} 条确认记录。"))
+    totals = [len(records), sum(r["status"] == "review" for r in ledger),
+              sum(r["status"] == "excluded" for r in ledger), sum(r.get("calls", 0) for r in st.session_state.agent_reports)]
+    for col, label, n in zip(st.columns(4), [tr("Records", "分布记录"), tr("To review", "待复核"),
+                                             tr("Excluded", "已排除"), tr("Model calls", "模型调用")], totals):
+        col.metric(label, n)
+    batch = st.session_state.batch
+    result = _record_editor(records, batch) if records else []
+    _queue(result, batch)
+    return result
+
+
+def _spatial(records):
+    st.markdown("#### " + tr("Spatial checks", "空间可信度核查"))
+    reports = st.session_state.agent_reports
+    if not records and not any(r["status"] == "review" for r in st.session_state.ledger_rows):
+        st.info(tr("Extract or import records first. Unlinked scan results are available in Review.",
+                   "请先提取或导入记录。仅扫描的坐标可在点位复核中查看。"))
+        return
+    st.caption(tr("Compare localities, land and sea clues, and distances between records in each paper. The map interface is in Chinese.",
+                  "检查区划、海陆环境和同篇记录的间距。这里只提示复核，保留原始坐标和提取决定。"))
+    try:
+        from occsift.geo.reference import _LAYERS
+    except ImportError:
+        st.info(tr("Install spatial support and restart OccSift.", "安装空间模块后重新启动工作台。"))
+        st.code('python -m pip install "occsift[spatial]"' if not Path("pyproject.toml").exists() else 'python -m pip install -e ".[spatial]"')
+        return
+    relief = st.checkbox(tr("Relief and city labels", "地形晕渲与城市标注"), key="relief")
+    missing = any(not (Path(".cache/spatial") / (path.split("/")[-1] + ".zip")).is_file()
+                  for k, (path, _) in _LAYERS.items() if relief or k in {"land", "admin"})
+    if missing:
+        st.caption(tr("Downloads missing public map layers only (18 MB, plus 105 MB with relief).",
+                      "仅下载缺失的公共底图。基础数据约 18 MB，地形与标注另需 105 MB。"))
+    key = (st.session_state.batch, relief, hashlib.sha256(json.dumps([r.model_dump(mode="json") for r in records]).encode()).digest())
+    if st.session_state.get("atlas", {}).get("key") != key:
+        st.session_state.pop("atlas", None)
+    label = tr("Download layers and check", "下载图层并核查") if missing else tr("Check on map", "运行空间核查")
+    if st.button(label, type="primary", icon=":material/map:"):
+        try:
+            with st.spinner(tr("Building local map…", "正在生成本地地图…")):
+                summary, files = spatial_outputs(records, reports, relief, download=missing)
+                st.session_state.atlas = {"key": key, "files": files, "summary": summary}
+        except Exception as exc:
+            st.error(tr("Spatial checks failed. ", "空间核查未完成。") + str(exc)[:300])
+    if "atlas" in st.session_state:
+        files = st.session_state.atlas["files"]
+        with st.container(horizontal=True):
+            for name, mime in [("map.html", "text/html"), ("spatial.csv", "text/csv"),
+                               ("spatial.geojson", "application/geo+json"), ("summary.json", "application/json")]:
+                st.download_button(name, files[name], file_name=name, mime=mime, on_click="ignore")
+        # Only render our own template with JSON-escaped data. Never render imported HTML.
+        content = files["map.html"].decode("utf-8")
+        st.iframe(content, height=940)
+
+
+def _export(records):
+    reports = st.session_state.agent_reports
+    if reports:
+        payload = reports[0] if len(reports) == 1 else {"reports": reports}
+        st.download_button(tr("Original coordinate ledger", "下载原始坐标决策记录"),
+                           json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"),
+                           file_name="points_ledger.json", mime="application/json", icon=":material/download:", on_click="ignore")
+    if not records:
+        st.info(tr("No species records to export yet.", "本批次还没有可导出的物种记录。"))
+        return
+    st.markdown("#### " + tr("Export records", "导出分布记录"))
+    confirmed = st.checkbox(tr("Only include manually approved records", "仅导出人工确认记录"), key=f"approved_{st.session_state.batch}")
+    selected = [r for r in records if not confirmed or r.approved is True]
+    geo = records_to_geojson_dict(selected)
+    mapped = len(geo["features"])
+    st.caption(tr(f"{len(selected)} records · {mapped} with valid coordinates for GeoJSON",
+                  f"共 {len(selected)} 条记录，其中 {mapped} 条坐标有效，可导出至 GeoJSON。"))
+    if not selected:
+        return
+    csv = pd.DataFrame([record_to_dwc_row(r) for r in selected], columns=DWC_COLUMNS)
+    downloads = [
+        ("Darwin Core CSV", csv.to_csv(index=False).encode("utf-8-sig"), "occurrences_dwc.csv", "text/csv"),
+        ("GeoJSON", json.dumps(geo, ensure_ascii=False).encode(), "occurrences.geojson", "application/geo+json"),
+        ("OccSift JSON", json.dumps([r.model_dump(mode="json") for r in selected], ensure_ascii=False).encode(),
+         "occurrences.json", "application/json"),
+    ]
+    for col, (label, data, filename, mime) in zip(st.columns(3), downloads):
+        col.download_button(label, data=data, file_name=filename, mime=mime, width="stretch",
+                            disabled=not mapped and filename.endswith(".geojson"), on_click="ignore", icon=":material/download:")
+    st.divider()
+    st.markdown("#### " + tr("Compare with reference data", "对照参考数据"))
+    threshold = st.number_input(tr("Match tolerance (km)", "匹配容差（公里）"), min_value=0.0, value=1.0)
+    gt = st.file_uploader(tr("Reference CSV", "参考数据 CSV"), type=["csv"], key=f"truth_{st.session_state.batch}")
+    if gt is not None:
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "reference.csv"
+                path.write_bytes(gt.getvalue())
+                report = evaluate_extractions(selected, path, distance_threshold_km=threshold, deduplicate_predictions=True)
+                st.markdown(format_evaluation_markdown(report))
+        except (ValueError, KeyError, OSError, TypeError) as exc:
+            st.error(tr("Check the reference CSV. ", "请检查参考表。") + str(exc)[:300])
 
 
 def main() -> None:
+    st.set_page_config(page_title="OccSift · Field Atlas", page_icon=":material/public:", layout="wide")
     _init_state()
-    st.title("OccSift — Literature Occurrence Extraction & HITL Review")
-    st.caption(
-        "Taxon-agnostic species occurrence extraction, verbatim grounding verification, "
-        "non-destructive QC, and Darwin Core / GeoJSON export."
-    )
-
     cfg, max_calls = _build_sidebar_config()
-    tab_extract, tab_review, tab_export = st.tabs(
-        ["1. Extract", "2. Review & Map (HITL)", "3. Export & Benchmark"]
-    )
-
-    with tab_extract:
-        uploaded_files = st.file_uploader(
-            "Upload Literature or Survey Tables (PDF / DOCX / TXT / MD / XML / JATS / XLSX / XLS / CSV)",
-            type=["pdf", "docx", "txt", "md", "xml", "jats", "xlsx", "xls", "csv"],
-            accept_multiple_files=True,
-        )
-        pasted_text = st.text_area(
-            "Or Paste Literature Text",
-            value=st.session_state["text_input"],
-            height=220,
-        )
-        st.session_state["text_input"] = pasted_text
-
-        just_ran = False
-        if st.button("Run Extraction", type="primary"):
-            if not uploaded_files and not st.session_state["text_input"].strip():
-                st.warning("Upload at least one document/spreadsheet or paste literature text first.")
-            else:
-                just_ran = True
-                _run_extraction_ui(
-                    cfg=cfg,
-                    max_calls=max_calls,
-                    uploaded_files=list(uploaded_files or []),
-                    pasted_text=st.session_state["text_input"],
-                )
-
-        summaries: list[dict[str, object]] = st.session_state.get("file_summaries", [])
-        logs: list[str] = st.session_state.get("run_logs", [])
-        records_now: list[OccurrenceRecord] = st.session_state.get("records", [])
-
-        if summaries:
-            n_err = sum(1 for s in summaries if s.get("status") == "error")
-            n_no_text = sum(1 for s in summaries if s.get("status") == "no_text")
-            n_no_coords = sum(1 for s in summaries if s.get("status") == "no_coords")
-            n_rev = sum(int(s.get("review", 0) or 0) for s in summaries)
-            if records_now:
-                st.success(f"Extracted {len(records_now)} occurrence record(s) across {len(summaries)} input(s).")
-            else:
-                reasons = []
-                if n_no_text:
-                    reasons.append(f"{n_no_text} scanned/empty PDF(s)")
-                if n_no_coords:
-                    reasons.append(f"{n_no_coords} file(s) with 0 printed coordinates")
-                if n_rev:
-                    reasons.append(f"{n_rev} mention(s) routed to Review Queue")
-                if n_err:
-                    reasons.append(f"{n_err} error(s)")
-                detail = "; ".join(reasons) or "inspect the per-file diagnostics and execution log below"
-                st.warning(f"Extracted 0 occurrence records ({detail}).")
-
-            st.subheader("Per-File Pipeline Diagnostics")
-            st.dataframe(pd.DataFrame(summaries), use_container_width=True)
-            for s in summaries:
-                if s.get("error"):
-                    st.error(f"{s['file']}: {s['error']}")
-
-        if logs and not just_ran:
-            with st.expander("Pipeline Execution Log", expanded=(len(records_now) == 0)):
-                st.code("\n".join(logs), language="text")
-
-    with tab_review:
-        uploaded_predictions = st.file_uploader(
-            "Load existing OccSift predictions JSON",
-            type=["json"],
-            key="predictions_json",
-        )
-        if uploaded_predictions is not None and st.session_state.get("loaded_predictions_name") != uploaded_predictions.name:
-            try:
-                payload = json.loads(uploaded_predictions.getvalue().decode("utf-8"))
-                items = payload.get("records", []) if isinstance(payload, dict) else payload
-                if not isinstance(items, list):
-                    raise ValueError("Expected a JSON list or an object with a records list")
-                st.session_state["records"] = [OccurrenceRecord.model_validate(item) for item in items]
-                st.session_state["loaded_predictions_name"] = uploaded_predictions.name
-                st.rerun()
-            except Exception as exc:
-                st.error(f"Could not load predictions: {exc}")
-
-        records: list[OccurrenceRecord] = st.session_state["records"]
-        agent_reports: list[dict] = st.session_state.get("agent_reports", [])
-        if agent_reports:
-            tot_calls = sum(r.get("calls", 0) for r in agent_reports)
-            tot_tokens = sum(r.get("total_tokens", 0) for r in agent_reports)
-            all_pts = [p for r in agent_reports for p in r.get("points", [])]
-            a1, a2, a3, a4, a5 = st.columns(5)
-            a1.metric("Calls", tot_calls)
-            a2.metric("Tokens", tot_tokens)
-            a3.metric("Linked", sum(p["status"] == "linked" for p in all_pts))
-            a4.metric("Excluded", sum(p["status"] == "excluded" for p in all_pts))
-            a5.metric("Review", sum(p["status"] == "review" for p in all_pts))
-        if not records:
-            st.info("No extracted records yet. Run extraction in Tab 1 or load a predictions JSON file.")
-        else:
-            n_pass = sum(1 for r in records if r.qc_status == "pass")
-            n_warn = sum(1 for r in records if r.qc_status == "warning")
-            n_fail = sum(1 for r in records if r.qc_status == "fail")
-            n_dup = sum(1 for r in records if r.duplicate_of)
-            m1, m2, m3, m4, m5 = st.columns(5)
-            m1.metric("Total Records", len(records))
-            m2.metric("QC Pass", n_pass)
-            m3.metric("QC Warn", n_warn)
-            m4.metric("QC Fail", n_fail)
-            m5.metric("Duplicates", n_dup)
-
-            geo_points = [
-                {"lat": r.decimal_latitude, "lon": r.decimal_longitude}
-                for r in records
-                if r.decimal_latitude is not None and r.decimal_longitude is not None
-            ]
-            if geo_points:
-                st.subheader("Spatial Preview")
-                st.caption(
-                    f"Plotting {len(geo_points)} georeferenced record(s) (local visualization, no external map API)."
-                )
-                st.map(pd.DataFrame(geo_points))
-
-            st.subheader("Human-in-the-Loop Verification Table")
-            rows = []
-            for r in records:
-                rows.append(
-                    {
-                        "approved": r.approved if r.approved is not None else (r.qc_status == "pass"),
-                        "record_id": r.record_id,
-                        "block_id": r.block_id or "",
-                        "table_id": r.table_id or "",
-                        "row_id": r.row_id or "",
-                        "cell_count": len(r.cell_ids),
-                        "merged_sources": len(r.source_record_ids),
-                        "locality_variants": ";".join(r.locality_variants),
-                        "evidence_blocks": len(r.source_block_ids),
-                        "relation_path_status": r.relation_path_status,
-                        "evidence_roles": ";".join(span.role for span in r.evidence_spans),
-                        "scientific_name": r.scientific_name,
-                        "vernacular_name": r.vernacular_name or "",
-                        "decimal_latitude": r.decimal_latitude,
-                        "decimal_longitude": r.decimal_longitude,
-                        "verbatim_locality": r.verbatim_locality or "",
-                        "qc_status": r.qc_status,
-                        "grounding_score": r.grounding_score,
-                        "relation_grounding_score": r.relation_grounding_score,
-                        "duplicate_of": r.duplicate_of or "",
-                        "qc_flags": ";".join(r.qc_flags),
-                        "verbatim_quote": r.verbatim_quote or "",
-                    }
-                )
-            edited_df = st.data_editor(pd.DataFrame(rows), use_container_width=True, num_rows="fixed")
-            for idx, row in edited_df.iterrows():
-                records[idx].approved = bool(row["approved"])
-                records[idx].scientific_name = str(row["scientific_name"])
-                vern = str(row["vernacular_name"]).strip()
-                records[idx].vernacular_name = vern or None
-                lat_val = row["decimal_latitude"]
-                lon_val = row["decimal_longitude"]
-                records[idx].decimal_latitude = float(lat_val) if pd.notna(lat_val) else None
-                records[idx].decimal_longitude = float(lon_val) if pd.notna(lon_val) else None
-
-        st.divider()
-        st.subheader("PointAgent Review Queue (`points.json`)")
-        uploaded_ledger = st.file_uploader(
-            "Load PointAgent Ledger (points.json)",
-            type=["json"],
-            key="points_ledger_json",
-        )
-        if uploaded_ledger is not None and st.session_state.get("loaded_ledger_name") != uploaded_ledger.name:
-            try:
-                ledger_payload = json.loads(uploaded_ledger.getvalue().decode("utf-8"))
-                if not isinstance(ledger_payload, dict) or "points" not in ledger_payload:
-                    raise ValueError("Expected a PointAgent points.json object with a 'points' list")
-                st.session_state["ledger_rows"] = load_point_ledger(ledger_payload)
-                st.session_state["ledger_meta"] = {
-                    "doc_id": str(ledger_payload.get("doc_id") or "point_agent_doc"),
-                    "source_file": str((ledger_payload.get("settings") or {}).get("source") or uploaded_ledger.name),
-                }
-                st.session_state["loaded_ledger_name"] = uploaded_ledger.name
-                st.rerun()
-            except Exception as exc:
-                st.error(f"Could not load PointAgent ledger: {exc}")
-
-        ledger_rows: list[dict] = st.session_state.get("ledger_rows", [])
-        if ledger_rows:
-            status_filter = st.multiselect(
-                "Filter ledger statuses",
-                options=["review", "excluded", "linked", "pending"],
-                default=["review"],
-                key="ledger_status_filter",
-            )
-            filtered_rows = [r for r in ledger_rows if r.get("status") in status_filter] if status_filter else ledger_rows
-            if not filtered_rows:
-                st.info("No points match the selected status filter.")
-            else:
-                display_cols = [
-                    "approve",
-                    "point_id",
-                    "source_file",
-                    "status",
-                    "reason",
-                    "curated_scientific_name",
-                    "curated_locality",
-                    "raw",
-                    "lat",
-                    "lon",
-                    "rejected_detail",
-                    "quote",
-                    "block",
-                    "page",
-                ]
-                edited_ledger = st.data_editor(
-                    pd.DataFrame(filtered_rows)[display_cols],
-                    use_container_width=True,
-                    num_rows="fixed",
-                    key="ledger_editor",
-                )
-                if st.button("Merge Approved Review Points into Export Records"):
-                    meta = st.session_state.get("ledger_meta", {})
-                    merged_input_rows: list[dict] = []
-                    for base_row, edited_row in zip(filtered_rows, edited_ledger.to_dict(orient="records")):
-                        combined = dict(base_row)
-                        combined.update(edited_row)
-                        merged_input_rows.append(combined)
-                    merged = build_approved_review_records(
-                        meta.get("doc_id", "point_agent_doc"),
-                        meta.get("source_file", "point_agent_doc"),
-                        merged_input_rows,
-                    )
-                    if merged:
-                        existing_ids = {r.record_id for r in st.session_state["records"]}
-                        added = [r for r in merged if r.record_id not in existing_ids]
-                        st.session_state["records"].extend(added)
-                        st.success(f"Merged {len(added)} human-approved record(s) into export queue.")
-                    else:
-                        st.warning("Check 'approve' and provide a scientific name before merging.")
-
-    with tab_export:
-        records = st.session_state["records"]
-        if not records:
-            st.info("No records available to export.")
-        else:
-            dwc_df = pd.DataFrame([record_to_dwc_row(r) for r in records], columns=DWC_COLUMNS)
-            csv_bytes = dwc_df.to_csv(index=False).encode("utf-8-sig")
-            geojson_bytes = json.dumps(
-                records_to_geojson_dict(records), ensure_ascii=False, indent=2
-            ).encode("utf-8")
-            json_bytes = json.dumps(
-                [r.model_dump(mode="json") for r in records], ensure_ascii=False, indent=2
-            ).encode("utf-8")
-
-            export_reports = st.session_state.get("agent_reports", [])
-            r1c1, r1c2 = st.columns(2)
-            r1c1.download_button(
-                "Download DwC CSV",
-                data=csv_bytes,
-                file_name="occurrences_dwc.csv",
-                mime="text/csv",
-                use_container_width=True,
-            )
-            r1c2.download_button(
-                "Download GeoJSON",
-                data=geojson_bytes,
-                file_name="occurrences.geojson",
-                mime="application/geo+json",
-                use_container_width=True,
-            )
-            r2c1, r2c2 = st.columns(2)
-            r2c1.download_button(
-                "Download JSON",
-                data=json_bytes,
-                file_name="occurrences.json",
-                mime="application/json",
-                use_container_width=True,
-            )
-            if export_reports:
-                ledger_payload = export_reports[0] if len(export_reports) == 1 else {"reports": export_reports}
-                ledger_bytes = json.dumps(ledger_payload, ensure_ascii=False, indent=2).encode("utf-8")
-                r2c2.download_button(
-                    "Download Ledger JSON",
-                    data=ledger_bytes,
-                    file_name="points_ledger.json",
-                    mime="application/json",
-                    use_container_width=True,
-                )
-
-            st.divider()
-            st.subheader("Benchmark Against Ground Truth CSV")
-            gt_file = st.file_uploader("Upload Ground Truth CSV", type=["csv"], key="gt_csv")
-            if gt_file is not None:
-                with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as tmp:
-                    tmp.write(gt_file.getvalue())
-                    tmp_path = Path(tmp.name)
-                try:
-                    report = evaluate_extractions(records, tmp_path)
-                    st.markdown(format_evaluation_markdown(report))
-                finally:
-                    tmp_path.unlink(missing_ok=True)
+    _banner()
+    tabs = st.tabs([tr("Extract", "数据提取"), tr("Review", "点位复核"),
+                    tr("Spatial checks", "空间核查"), tr("Export & evaluate", "导出与评估")])
+    with tabs[0]:
+        _extract(cfg, max_calls)
+    with tabs[1]:
+        records = _review()
+    with tabs[2]:
+        _spatial(records)
+    with tabs[3]:
+        _export(records)
 
 
 if __name__ == "__main__":

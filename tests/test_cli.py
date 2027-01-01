@@ -12,6 +12,15 @@ runner = CliRunner()
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
 
+def test_same_stem_cannot_overwrite_another_export(tmp_path: Path) -> None:
+    (tmp_path / "paper.txt").write_text("First input")
+    (tmp_path / "paper.md").write_text("Second input")
+    out = tmp_path / "dest"
+    res = runner.invoke(app, ["points", str(tmp_path), "--scan-only", "-o", str(out)])
+    assert res.exit_code == 2
+    assert not out.exists()
+
+
 def test_cli_providers_init_and_no_legacy_commands(tmp_path: Path) -> None:
     res_help = runner.invoke(app, ["--help"])
     assert res_help.exit_code == 0

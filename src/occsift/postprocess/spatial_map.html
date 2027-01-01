@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OccSift · 物种分布点位核查</title>
+<style>
+:root{--ink:#153634;--faint:#586e6c;--hair:#d6dfd9;--paper:#f6f7f2;--teal:#006f61;--review:#bc471e;--limited:#4e677f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,a,select{touch-action:manipulation;cursor:pointer}
+button{border:0;background:transparent;padding:0}
+button:hover,a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #d78434;outline-offset:2px}
+a{color:var(--teal);overflow-wrap:anywhere}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(24px,2.1vw,32px);letter-spacing:.03em;line-height:1.3}
+h2{font-size:18px;font-weight:650}
+small,.note{color:var(--faint);font-size:12px}
+i{font-family:Georgia,"Times New Roman",serif}
+.num{font-variant-numeric:tabular-nums}
+header,.line,.head,.filters,.maptext,.pager,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.line,.head,.filters,.pager{justify-content:space-between}
+header{padding:13px 0;border-bottom:1px solid var(--hair)}
+.wrap{width:min(1490px,94%);margin:auto}
+.brand{display:flex;align-items:center;gap:9px;font:700 22px Georgia,serif;letter-spacing:-.03em}
+.brand small,.tiny{font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.17em}
+.brand small{margin-left:10px;border-left:1px solid #c3d0c7;padding-left:18px}
+.btn{border:1px solid #bdccc5;border-radius:7px;padding:7px 13px;font-size:13px;background:transparent}
+.btn.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.head{padding:23px 0 19px}
+.head p{margin-top:5px;font-size:13px;color:var(--faint)}
+.switch{display:flex;background:#e4eae3;padding:4px;border-radius:9px;gap:4px}
+.switch button{padding:8px 15px;border-radius:6px;font-weight:600;font-size:14px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #22413721;color:var(--teal)}
+.switch strong{margin-left:9px;font-size:16px}
+main{background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+.filters{padding:11px 18px;gap:8px}
+#legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#legend button{padding:5px 10px;border:1px solid transparent;border-radius:6px;font-size:13px;display:flex;align-items:center;gap:8px}
+#legend button[aria-pressed=true]{background:#eff4ee;border-color:#b7cbbc}
+.symbol{height:11px;width:11px;display:inline-block;background:var(--teal);border-radius:50%;flex-shrink:0}
+.symbol.review{background:#de5528;border-radius:2px;transform:rotate(45deg)}
+.symbol.limited{background:#647d94;border-radius:2px}
+#legend b{font-size:15px;font-variant-numeric:tabular-nums}
+.explore{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,27%,390px);border-top:1px solid var(--hair)}
+#stage{position:relative;min-height:450px;isolation:isolate;background:#153f4d;overflow:hidden}
+#map{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}
+#map:active{cursor:grabbing}
+.maptext{pointer-events:none;position:absolute;bottom:0;width:100%;justify-content:space-between;color:#fff;background:linear-gradient(transparent,#122f40bb);font-size:11px;padding:28px 14px 9px}
+.zoom{display:grid;gap:1px;position:absolute;right:13px;top:14px;background:#d5dbd6;border-radius:7px;overflow:hidden;box-shadow:0 2px 8px #09283424}
+.zoom button{background:#fffffff2;font-size:20px;width:34px;line-height:34px;height:34px}
+.zoom button:hover{background:#e6efef;text-decoration:none}
+#home{font-size:12px;font-weight:600}
+#tip{position:absolute;background:#fffef8;color:var(--ink);padding:9px 12px;border-radius:7px;pointer-events:none;max-width:min(245px,70%);box-shadow:0 3px 13px #10262d42;font-size:13px;overflow-wrap:anywhere}
+aside{padding:20px;min-width:0;overflow-wrap:anywhere}
+.eyebrow{font-size:11px;color:var(--teal);letter-spacing:.1em;font-weight:650}
+.case{padding:15px 0;text-align:left;display:grid;grid-template-columns:25px 1fr 14px;align-items:center;gap:8px;border-top:1px solid #dde4df;width:100%}
+.case:hover{background:#f8faf6;text-decoration:none}
+.case strong{font-size:15px}
+.case i,.case small{display:block}
+.case i{font-size:15px;line-height:1.6}
+.case em{font:18px Georgia;color:#718b80;align-self:start}
+.case .arr{font-size:18px}
+#panel h2{margin:4px 0 13px}
+#panel p{line-height:1.7}
+#panel .call{padding:10px 12px;background:#f1f5ef;font-size:13px;border-left:3px solid var(--teal);margin:10px 0}
+#panel .call.review{border-color:#dc6332;background:#fcf2e8}
+#panel .taxon{font-size:21px;line-height:1.18;margin:9px 0 6px}
+dt{color:var(--faint)}
+dd{margin:0}
+dl{display:grid;grid-template-columns:68px minmax(0,1fr);gap:5px;margin:13px 0;font-size:13px}
+blockquote{font-family:Georgia,"Microsoft YaHei",serif;font-size:13px;line-height:1.5;margin:8px 0;max-height:116px;overflow:auto;color:#3c5555}
+mark{background:#ffedb3}
+.base{padding:10px 18px;font-size:12px;color:var(--faint);border-top:1px solid var(--hair)}
+#list{padding:25px 0 30px}
+input,select{background:#fff;border-radius:7px;border:1px solid #bdccc5;padding:8px 11px;font-size:13px}
+input{width:245px}
+#tablewrap{overflow:auto;margin-top:12px}
+table{width:100%;font-size:13px;border-collapse:collapse;text-align:left;line-height:1.4;min-width:810px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:middle}
+th{font-size:12px;color:var(--faint);background:#e8ede5;font-weight:500}
+td:first-child{width:23%}
+td button{text-align:left}
+td i{font-size:15px}
+td:nth-child(2){width:24%;max-width:310px;overflow-wrap:anywhere}
+td:last-child{width:18%}
+tbody tr{cursor:pointer}
+tbody tr:hover,tr.active{background:#ebf3ee}
+td .symbol{margin-right:8px;width:9px;height:9px}
+.pager{padding:12px 0}
+dialog{width:min(570px,94%);padding:24px 26px;border-radius:12px;border:0;color:var(--ink)}
+dialog::backdrop{background:#0e2b3280}
+dialog p{margin:14px 0}
+@media(min-width:1300px){#stage{min-height:clamp(478px,36vw,570px)}}
+@media(max-width:965px){
+.explore{grid-template-columns:1fr}
+#stage{min-height:0;height:clamp(290px,54vw,445px)}
+aside{padding:16px 20px}
+#cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.case{grid-template-columns:22px 1fr 12px}
+#tip{display:none}
+}
+@media(max-width:610px){
+.wrap{width:94%}
+header,.row,.head{gap:8px}
+.brand small,.filters .note{display:none}
+.head{padding:15px 0}
+.switch{width:100%}
+.switch button{flex:1;padding:6px}
+.filters{padding:7px}
+#legend{gap:2px}
+#legend button{padding:4px 6px;font-size:12px;gap:5px}
+#legend b{font-size:13px}
+#cases{gap:0}
+input{width:100%}
+#list .row{width:100%}
+#stage{height:300px}
+.maptext{font-size:10px}
+.zoom button{width:38px;height:38px}
+}
+@media print{.zoom,header .row,#list,#tip{display:none}body{background:#fff}.wrap{width:100%}main{break-inside:avoid}}
+.embedded .wrap{width:100%}
+.embedded header{float:right;border:0;padding:3px 0}
+.embedded .brand,.embedded .head>div:first-child{display:none}
+.embedded .head{padding:0 0 10px}
+.embedded main{clear:both}
+@media(max-width:690px){.embedded header{float:none;justify-content:flex-end;padding:4px 0 10px}}
+</style>
+<div class="wrap">
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#006658" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/><path d="M3 20H37M7 10Q20 16 33 10M7 30Q20 24 33 30"/><circle cx="29" cy="12.5" r="5.3" fill="#db5e2c" stroke="#fff" stroke-width="2.4"/></svg>
+ OccSift <small>FIELD ATLAS</small></div>
+ <div class="row"><button id="method">核查方法</button><button class="btn ink" id="export">导出筛选结果 ↓</button></div>
+</header>
+<div class="head">
+ <div><h1>物种分布点位核查</h1><p id="subtitle"></p></div>
+ <div class="switch" id="kind" aria-label="数据来源"></div>
+</div>
+<main>
+ <div class="filters"><div id="legend" aria-label="按空间核查结果筛选"></div><span class="note" id="totals"></span></div>
+ <div class="explore">
+  <div id="stage">
+   <canvas id="map" aria-label="可缩放的记录地图，可在下方明细中选择任一条记录"></canvas>
+   <div class="zoom"><button aria-label="放大" id="plus">+</button><button aria-label="缩小" id="minus">−</button><button id="home">全球</button></div>
+   <div class="maptext"><span id="caption"></span><span>Natural Earth · WGS 84</span></div>
+   <div id="tip" hidden></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+ </div>
+ <div class="base" id="notice"></div>
+</main>
+<section id="list">
+ <div class="line">
+  <h2>逐条核查 <small id="count"></small></h2>
+  <div class="row">
+    <select id="flag" aria-label="按疑点筛选"></select>
+    <input type="search" aria-label="搜索学名、地名、原文或编号" id="query" placeholder="搜索学名、地名、原文或编号">
+    <button class="btn" id="clear">重置筛选</button>
+  </div>
+ </div>
+ <div id="tablewrap">
+ <table>
+ <thead><tr><th id="who">学名</th><th id="where">原文地名</th><th>纬度 / 经度</th><th>底图位置</th><th>空间核查</th></tr></thead>
+ <tbody id="body"></tbody>
+ </table>
+ </div>
+ <div class="pager"><span class="note" id="page"></span><div class="row"><button class="btn" id="prev">上一页</button><button class="btn" id="next">下一页</button></div></div>
+</section>
+</div>
+<dialog id="methods">
+ <div class="line"><h2>如何解读这张地图</h2><button class="btn" id="close">关闭</button></div>
+ <p>逐篇读取已导出的发生记录和复核队列。一个坐标可对应多个物种。提取阶段排除的候选不参与空间核查，候选中的学名和地名只作线索。</p>
+ <p><b>有佐证</b> 代表至少一项明确的地名或环境证据与底图相符，且没有触发疑点。<b>证据不足</b> 包含缺少可识别地名、海岸附近和无法判定的记录。两者均不代表物种已经核实。</p>
+ <p id="rule"></p>
+ <p id="isolation"></p>
+ <p>点间距离沿 WGS 84 椭球计算，未标明基准时暂按 WGS 84。图上虚线只连接比较对象，不代表移动路径或坐标修正。未显示的无效位置仍保留在明细。导出按钮保存当前筛选的 GeoJSON。</p>
+ <p>采用 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Natural Earth 省级区划</a> 和 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/" target="_blank" rel="noopener">陆地</a> 1:1000 万 v5.1.1。边境、历史区划、岛屿、内陆水体和潮间带务必回查。地形仅辅助定位，未核验海拔或水深。</p>
+</dialog>
+<script id="data" type="application/json">__SPATIAL_DATA__</script>
+<script>
+"use strict";
+if(window.self!==window.top)document.documentElement.classList.add("embedded");
+const $=id=>document.getElementById(id);
+const {summary,rows,coast,relief,places}=JSON.parse($("data").textContent);
+const rules=summary.parameters;
+const kinds={occurrence:"已提取记录",review:"待复核候选"};
+const states={all:"全部",review:"有疑点",consistent:"有佐证",limited:"证据不足"};
+const checks={unknown:"无法核对",match:"吻合",buffer:"缓冲区内",offshore:"海上不判区划",conflict:"不符"};
+const surfaces={land:"陆地",coastal:"海岸缓冲区",offshore:"海上",uncertain:"边界未判定","":"未定位"};
+const reasons={region:"区划不符",habitat:"海陆不符",isolated:"同种孤立点",ibid_gap:"同上位置跳变",missing:"缺少坐标",zero:"零点坐标",bounds:"坐标越界",equal_axes:"经纬度相同",datum:"坐标基准待转换",raw_mismatch:"原始与导出坐标不符",swap:"可能轴序颠倒",flip_lon:"经度符号待查",flip_lat:"纬度符号待查"};
+const compare={same_city:"文中同一地名的另一坐标",nearest:"同文最近同种点",previous:"同段前一坐标"};
+const colors={review:"#e95322",consistent:"#007c6b",limited:"#57728c"};
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const pretty=n=>Number(n).toLocaleString("zh-CN",{maximumFractionDigits:1});
+const xy=s=>s.lat==null||s.lon==null?"—":s.lat+"° / "+s.lon+"°";
+const why=s=>s.flags.map(f=>reasons[f]).join(" · ")||states[s.status];
+const label=s=>s.name||"未定物种";
+const code=s=>s.doc.match(/pmc\d+/i)?.[0].toUpperCase()||s.doc.replace(/_[a-f0-9]{8}$/i,"");
+const sym=s=>'<span class="symbol '+s+'"></span>';
+let kind=rows.some(s=>s.kind==="occurrence")?"occurrence":"review",status="all",page=0,active=null,filtered=[];
+const pageSize=10;
+rows.forEach((s,i)=>s.index=i);
+const cases=[rows.filter(s=>s.comparison.label==="same_city").sort((a,b)=>b.other_records_here-a.other_records_here||b.comparison.km-a.comparison.km)[0]||rows.find(s=>s.flags.includes("region")),
+  rows.find(s=>s.flags.includes("ibid_gap")),rows.find(s=>s.flags.includes("isolated")&&/[\u4e00-\u9fff]/.test(s.locality))||rows.find(s=>s.flags.includes("isolated"))];
+for(const s of rows.filter(s=>s.flags.length))if(cases.filter(Boolean).length<3&&!cases.includes(s)&&!cases.some(c=>c?.doc===s.doc))cases.push(s);
+const examples=cases.filter(Boolean);
+$("subtitle").textContent=summary.documents+" 份输入文档  ·  "+summary.occurrence.unique_coordinates+" 个不同的已提取坐标  ·  "+(summary.ledger.excluded||0)+" 个已排除候选未计入";
+$("rule").textContent="将明确国家或省级地名与参考区划比对，并核查明确的海洋或陆地环境用语。缓冲半径取 "+rules.base_buffer_km+" km、已报告的不确定半径和原始坐标最粗角步长的保守换算值三者中最大值。";
+$("isolation").textContent="同篇同名物种至少 4 个不同坐标时，最近邻距离达到 "+rules.gap_km+" km 且大于组内最近邻距离中位数的 "+rules.gap_factor+" 倍，标为孤立点。原文“同上”与同段前一点相距至少 "+rules.gap_km+" km 时也提示复核。阈值只帮助安排复核顺序。";
+$("method").onclick=()=>$("methods").showModal();
+$("close").onclick=()=>$("methods").close();
+// Vector coastline and display-only relief share longitude / latitude coordinates.
+const canvas=$("map"),ctx=canvas.getContext("2d"),terrain=new Image(),land=new Path2D();
+for(const poly of coast.type==="Polygon"?[coast.coordinates]:coast.coordinates){
+  for(const ring of poly){
+    ring.forEach(([x,y],i)=>i?land.lineTo(x,y):land.moveTo(x,y));
+    land.closePath();
+  }
+}
+let center=[0,8],span=360,plot=[],drag=null,raf=0;
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+const wrap=x=>((x+540)%360+360)%360-180;
+const W=()=>canvas.clientWidth,H=()=>canvas.clientHeight;
+const scale=()=>W()/span;
+const scaleY=()=>scale()/Math.max(.22,Math.cos(center[1]*Math.PI/180));
+const X=lon=>W()/2+wrap(lon-center[0])*scale();
+const Y=lat=>H()/2-(lat-center[1])*scaleY();
+function fit(){
+  if(!active?.surface){center=[0,7];span=360;return}
+  const s=active,t=s.comparison;
+  center=[s.lon,s.lat];span=6;
+  if(t.id){
+    const d=wrap(t.lon-s.lon);
+    center=[wrap(s.lon+d/2),(s.lat+t.lat)/2];
+    span=clamp(Math.max(Math.abs(d),Math.abs(t.lat-s.lat)*W()/H()/Math.max(.22,Math.cos(center[1]*Math.PI/180)))*1.7,1.5,360);
+  }
+}
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(renderMap)}
+function base(w,h){
+  const u=scale(),v=scaleY(),left=w/2-center[0]*u,top=h/2+center[1]*v;
+  const ocean=ctx.createLinearGradient(0,0,0,h);
+  ocean.addColorStop(0,"#184252");ocean.addColorStop(.65,"#236072");ocean.addColorStop(1,"#173e50");
+  ctx.fillStyle=ocean;ctx.fillRect(0,0,w,h);
+  for(const shift of [-360,0,360]){
+    const x=left+shift*u;
+    if(x+180*u<0||x-180*u>w)continue;
+    ctx.save();ctx.translate(x,top);ctx.scale(u,-v);
+    ctx.strokeStyle="#87c6c35c";ctx.lineWidth=3/u;ctx.stroke(land);
+    ctx.fillStyle="#d0dcc6";ctx.fill(land,"evenodd");
+    if(terrain.naturalWidth){
+      ctx.save();ctx.clip(land,"evenodd");ctx.scale(1,-1);
+      ctx.imageSmoothingQuality="high";ctx.globalAlpha=clamp(.84*span/16,.25,.84);
+      ctx.drawImage(terrain,-180,-90,360,180);ctx.restore();
+    }
+    ctx.strokeStyle="#ebefda";ctx.lineWidth=.5/u;ctx.stroke(land);ctx.restore();
+  }
+  const step=[.05,.1,.2,.5,1,2,5,10,15,30,60,90].find(n=>n*u>64)||90;
+  ctx.font="11px Segoe UI";ctx.textAlign="center";ctx.lineWidth=.7;ctx.setLineDash([2,4]);
+  function grid(x,y,a,b,tx,ty,txt){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle="#73959380";ctx.stroke();
+    ctx.fillStyle="#153d48a0";ctx.fillRect(tx-18,ty-10,36,14);ctx.fillStyle="#fff";ctx.fillText(txt,tx,ty);
+  }
+  for(let k=Math.floor(-180/step);k*step<180;k++){
+    const val=+(k*step).toFixed(2),x=X(val);
+    if(x>=19&&x<=w-19)grid(x,0,x,h,x,15,Math.abs(val)+"°"+(val===0?"":val>0?"E":"W"));
+  }
+  for(let k=Math.floor(-90/step);k*step<90;k++){
+    const val=+(k*step).toFixed(2),y=Y(val);
+    if(y>25&&y<h-30)grid(0,y,w,y,20,y+3,Math.abs(val)+"°"+(val===0?"":val>0?"N":"S"));
+  }
+  ctx.setLineDash([]);
+  if(span>200&&w>630){
+    ctx.fillStyle="#e3f1ea9c";ctx.font="italic 14px Georgia";
+    for(const [lon,lat,name] of [[-143,7,"Pacific"],[-27,9,"Atlantic"],[78,-20,"Indian Ocean"]]){
+      ctx.fillText(name,X(lon),Y(lat));
+    }
+  }
+  if(span<100)cityLabels(w,h);
+  if(span<100){
+    const px=u/(111.32*Math.max(.22,Math.cos(center[1]*Math.PI/180)));
+    const length=[1000,500,200,100,50,20,10,5,2,1].find(k=>k*px<Math.min(110,w/4))||1;
+    const size=length*px;
+    ctx.fillStyle="#143643de";ctx.fillRect(13,h-61,Math.max(size+16,63),25);
+    ctx.fillStyle="#fff";ctx.fillRect(21,h-42,size,2);ctx.textAlign="left";
+    ctx.font="11px Segoe UI";ctx.fillText(length+" km",21,h-47);
+  }
+}
+function cityLabels(w,h){
+  const blocked=[[w-30,65,38,70],[74,h-44,76,30]];
+  if(active?.surface){
+    const ax=X(active.lon),ay=Y(active.lat),t=active.comparison;
+    blocked.push([ax,ay,55,45]);
+    if(t.id){
+      const bx=X(t.lon),by=Y(t.lat);
+      blocked.push([bx,by,76,45],[(ax+bx)/2,(ay+by)/2,55,23]);
+    }
+  }
+  ctx.save();ctx.font="12px Microsoft YaHei, sans-serif";ctx.lineJoin="round";ctx.lineWidth=3;
+  for(const [rank,lon,lat,name] of places){
+    const x=X(lon),y=Y(lat);
+    if(x<55||x>w-48||y<34||y>h-40||rank>Math.min(10,3+150/span))continue;
+    const r=ctx.measureText(name).width/2;
+    if(blocked.some(([a,b,u,v])=>Math.abs(x-a)<u+r+10&&Math.abs(y-b)<v+14))continue;
+    blocked.push([x,y,r+20,25]);
+    ctx.strokeStyle="#fbfbf1db";ctx.fillStyle="#354d48";
+    ctx.strokeText(name,x,y-6);ctx.fillText(name,x,y-6);
+    ctx.fillRect(x-1.5,y-1.5,3,3);
+  }
+  ctx.restore();
+}
+function annotate(x,y,text,bg="#123b3c"){
+  ctx.font="600 12px Segoe UI, Microsoft YaHei";
+  const width=ctx.measureText(text).width+18;
+  x=clamp(x,width/2+4,W()-width/2-4);y=clamp(y,34,H()-32);
+  ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x-width/2,y-12,width,24,5);ctx.fill();
+  ctx.textAlign="center";ctx.fillStyle="#fff";ctx.fillText(text,x,y+4);
+}
+function pin(x,y,type,r,fill,stroke="#fff"){
+  ctx.save();ctx.translate(x,y);ctx.beginPath();
+  if(type==="consistent")ctx.arc(0,0,r,0,Math.PI*2);
+  else{if(type==="review")ctx.rotate(Math.PI/4);ctx.rect(-r,-r,r*2,r*2)}
+  ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=r>5?2:1;ctx.stroke();ctx.restore();
+}
+function renderMap(){
+  const w=W(),h=H(),d=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return;
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.scale(d,d);
+  base(w,h);plot=[];
+  for(const s of filtered.slice().reverse()){
+    if(!s.surface||s===active)continue;
+    const x=X(s.lon),y=Y(s.lat);
+    if(x<0||x>w||y<0||y>h)continue;
+    const r=(s.status==="review"?4.7:s.status==="consistent"?3.6:2.8)+(span<60?1:0);
+    ctx.globalAlpha=active ? (s.doc===active.doc ? .95 : .23) : .94;
+    pin(x,y,s.status,r,colors[s.status]);
+    plot.push({x,y,s});
+  }
+  ctx.globalAlpha=1;
+  if(active?.surface){
+    const a=active,b=a.comparison,x=X(a.lon),y=Y(a.lat);
+    const on=(x,y)=>x>0&&x<w&&y>0&&y<h;
+    if(b.id){
+      const bx=X(b.lon),by=Y(b.lat);
+      if(Math.abs(bx-x)<180*scale()){
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(bx,by);
+        ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();
+        ctx.setLineDash([6,4]);ctx.lineWidth=2;ctx.strokeStyle="#173c45";ctx.stroke();ctx.setLineDash([]);
+        if(on(x,y)&&on(bx,by))annotate((x+bx)/2,(y+by)/2,pretty(b.km)+" km");
+      }
+      pin(bx,by,"consistent",7,"#164b62");
+      const city=b.locality.match(/\b([\w-]+) city\b/i)?.[1];
+      const other=b.label==="nearest"?"同种近邻":b.label==="previous"?"上一条":"同文对照";
+      const loc=city||b.map_label;
+      if(on(bx,by))annotate(bx,by+(by<y?-29:30),loc&&loc.length<12?other+" · "+loc:compare[b.label],"#164b62");
+    }
+    pin(x,y,a.status,13,colors[a.status]+"40","#ffffff70");
+    pin(x,y,a.status,7,colors[a.status]);
+    const marker=a.kind==="review"?"待核坐标":"原文坐标";
+    const tag=a.map_label&&a.map_label.length<10?marker+" · "+a.map_label:marker;
+    if(on(x,y))annotate(x,y+(b.id&&Y(b.lat)<y?31:-31),tag,a.flags.length?"#a23a17":"#1b4947");
+    plot.push({x,y,s:a});
+  }
+  if(!filtered.some(s=>s.surface))annotate(w/2,h/2,"当前没有可定位的记录");
+}
+function nearest(e){
+  const p=canvas.getBoundingClientRect(),x=e.clientX-p.left,y=e.clientY-p.top;
+  let best=12,match;
+  for(const dot of plot){const dist=Math.hypot(dot.x-x,dot.y-y);if(dist<=best){best=dist;match=dot}}
+  return match;
+}
+function zoom(factor){span=clamp(span*factor,.25,360);if(span===360)center=[0,7];draw()}
+$("plus").onclick=()=>zoom(.55);$("minus").onclick=()=>zoom(1.8);
+canvas.onwheel=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();zoom(e.deltaY>0?1.3:.77)};
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,start:center,dy:scaleY(),moved:false};$("tip").hidden=true;
+};
+canvas.onpointermove=e=>{
+  if(drag){
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.hypot(dx,dy)>4)drag.moved=true;
+    if(drag.moved){center=[wrap(drag.start[0]-dx/scale()),clamp(drag.start[1]+dy/drag.dy,-85,85)];draw()}
+    return;
+  }
+  const dot=nearest(e),tip=$("tip");tip.hidden=!dot;
+  if(dot){
+    const a=dot.s;
+    tip.innerHTML="<b>"+esc(label(a))+"</b><br>"+esc(why(a))+" · "+esc(xy(a));
+    tip.style.left=clamp(dot.x+10,4,W()-tip.offsetWidth-5)+"px";
+    tip.style.top=clamp(dot.y+10,4,H()-tip.offsetHeight-5)+"px";
+  }
+};
+canvas.onpointerup=e=>{if(drag&&!drag.moved){const dot=nearest(e);if(dot)select(dot.s)}drag=null};
+canvas.onpointercancel=()=>{drag=null};
+canvas.onpointerleave=()=>{$("tip").hidden=true};
+if(relief){terrain.onload=draw;terrain.src="data:image/jpeg;base64,"+relief}
+new ResizeObserver(draw).observe($("stage"));
+function overview(){
+  $("panel").innerHTML='<span class="eyebrow">全部图层 · 案例导览</span><h2>哪些点值得回看？</h2><div id="cases">'+
+    examples.map((s,i)=>'<button class="case" data-case="'+s.index+'"><em>0'+(i+1)+'</em><span><strong>'+esc(why(s))+
+    '</strong><i>'+esc(label(s))+'</i><small>'+(s.comparison.id?'距'+compare[s.comparison.label]+' '+pretty(s.comparison.km)+' km':esc(s.expected||s.observed))+
+    '</small></span><span class="arr">↗</span></button>').join("")+'</div>'+
+    '<p class="note">'+(examples.length?"点击案例切换图层并定位。":"当前没有触发规则的记录。")+'区划差异和孤立点均需回查原文，保留原始坐标。</p>';
+  for(const btn of $("panel").querySelectorAll("button"))btn.onclick=()=>{
+    const s=rows[Number(btn.dataset.case)];reset(s.kind);select(s);
+  };
+}
+function detail(s){
+  const b=s.comparison;
+  let note=s.flags.includes("region")?"地名与底图不符。请核对区划年代、边界和原始标本信息。":
+    s.flags.includes("ibid_gap")?"“同上”前后坐标相距较远，请核对原文的指代范围。":
+    s.flags.includes("isolated")?"组内最近邻距离中位数为 "+pretty(s.median_km)+" km。真实的远端分布也会触发这项提示。":
+    s.flags.length?"请核对原文、坐标格式和采样环境。":
+    s.status==="consistent"?"至少一项空间线索吻合。仍需确认物种和实际采样位置。":"当前线索不足以判定地名或采样环境是否吻合。";
+  if(b.id)note="距"+compare[b.label]+" "+pretty(b.km)+" km。"+note;
+  if(s.other_records_here)note+="同文另有 "+s.other_records_here+" 条已提取记录共用该坐标。";
+  const pmc=s.doc.match(/pmc\d+/i)?.[0].toUpperCase();
+  const doi=code(s).match(/(?:^|_)(10\.\d{4,9})_([a-z0-9.-]+)$/i);
+  const source=pmc?'<a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/'+pmc+'/">'+pmc+' ↗</a>':
+    doi?'<a target="_blank" rel="noopener" href="https://doi.org/'+doi[1]+'/'+doi[2]+'">'+doi[1]+'/'+doi[2]+' ↗</a>':esc(code(s));
+  const field=(key,text)=>"<dt>"+key+"</dt><dd>"+esc(text||"—")+"</dd>";
+  const quote=s.raw?esc(s.quote).replace(esc(s.raw),()=>"<mark>"+esc(s.raw)+"</mark>"):esc(s.quote);
+  $("panel").innerHTML='<div class="line"><button id="back">← 返回概览</button><span class="eyebrow">'+esc(why(s))+'</span></div>'+
+    '<h2 class="taxon"><i>'+esc(label(s))+'</i></h2><p class="note">'+kinds[s.kind]+" · "+esc(xy(s))+'</p>'+
+    '<div class="call '+s.status+'">'+esc(note)+'</div><dl>'+
+    field(s.kind==="review"?"候选地名":"原文地名",s.locality)+
+    field("底图位置",(s.observed||"")+" "+surfaces[s.surface])+
+    field("区划核查",(s.expected?s.expected+" · ":"")+checks[s.area_check])+
+    field("环境核查",(s.habitat?s.habitat+" · ":"")+checks[s.habitat_check])+
+    (b.locality?field("对照地名",b.locality):"")+
+    (s.reason?field("入队原因",s.reason==="unsupported_evidence"?"原文证据不足":s.reason):"")+'</dl>'+
+    '<div class="note">'+source+'</div><blockquote>'+(quote||esc(s.raw)||"无原文摘录")+'</blockquote>'+
+    '<details class="note"><summary>记录编号与坐标依据</summary>'+esc(s.id)+"<br>"+esc(s.block)+"<br>"+esc(s.raw)+
+    " · "+esc(s.datum||"基准未注明")+(s.radius_km?" · 缓冲 "+pretty(s.radius_km)+" km":"")+(b.id?"<br>对照 "+esc(b.id)+" · "+esc(xy(b)):"")+"</details>";
+  $("back").onclick=home;
+}
+function table(){
+  $("body").innerHTML=filtered.slice(page*pageSize,(page+1)*pageSize).map(s=>
+    '<tr data-id="'+s.index+'" class="'+(s===active?"active":"")+'"><td><button><i>'+esc(label(s))+'</i></button><br><small>'+esc(code(s))+
+    '</small></td><td>'+esc(s.locality||"—")+'</td><td class="num">'+esc(xy(s))+'</td><td>'+esc(s.observed||surfaces[s.surface])+
+    '</td><td>'+sym(s.status)+esc(why(s))+'</td></tr>').join("");
+  $("count").textContent=filtered.length+" 条";
+  $("page").textContent=filtered.length?"第 "+(page+1)+" / "+Math.ceil(filtered.length/pageSize)+" 页":"无匹配记录";
+  $("prev").disabled=!page;$("next").disabled=(page+1)*pageSize>=filtered.length;
+}
+function home(){
+  active=null;fit();overview();table();draw();
+  $("caption").textContent="点位概览 · 同址点可能重叠";
+  $("tip").hidden=true;
+}
+function select(s){
+  active=s;page=Math.max(0,Math.floor(filtered.indexOf(s)/pageSize));
+  detail(s);table();fit();draw();$("tip").hidden=true;
+  $("caption").textContent=s.comparison.id?"虚线连接对照点 · 仅供核查":s.surface?"选中记录 · 原始坐标":"无可用位置 · 仅保留明细";
+}
+function apply(){
+  const q=$("query").value.toLowerCase().trim(),flag=$("flag").value,stats=summary[kind];
+  const order=["review","consistent","limited"];
+  filtered=rows.filter(s=>s.kind===kind&&(status==="all"||status===s.status)&&
+    (!flag||s.flags.includes(flag))&&(!q||[s.id,s.locality,s.name,s.expected,s.observed,s.quote,s.raw].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status));
+  page=0;
+  $("kind").innerHTML=Object.keys(kinds).map(k=>'<button aria-pressed="'+(k===kind)+'" data-kind="'+k+'">'+kinds[k]+'<strong>'+summary[k].rows+'</strong></button>').join("");
+  $("legend").innerHTML=Object.keys(states).map(k=>'<button aria-pressed="'+(status===k)+'" data-status="'+k+'">'+
+    (k==="all"?"":sym(k))+states[k]+' <b>'+(k==="all"?stats.rows:stats.status[k]||0)+'</b></button>').join("");
+  $("totals").textContent="当前显示 "+filtered.length+" 条 · 可定位 "+filtered.filter(s=>s.surface).length+" 条";
+  $("who").textContent=kind==="review"?"候选学名":"学名";
+  $("where").textContent=kind==="review"?"候选地名（未采纳）":"原文地名";
+  $("notice").textContent=kind==="review"?"候选仍处于提取复核队列。候选学名和地名未获采纳，空间线索不会改变其状态。":
+   "有佐证表示地名或环境至少一项吻合。证据不足包括线索缺失或落在缓冲区。底图采用 Natural Earth 示意区划，边境与海岸需人工核查。";
+  $("export").disabled=!filtered.length;
+  home();
+}
+function reset(k){
+  kind=k;status="all";$("query").value="";
+  $("flag").innerHTML='<option value="">所有疑点类型</option>'+Object.entries(summary[kind].flags)
+    .map(([key,n])=>'<option value="'+key+'">'+reasons[key]+" · "+n+"</option>").join("");
+  apply();
+}
+$("kind").onclick=e=>{const b=e.target.closest("button");if(b)reset(b.dataset.kind)};
+$("legend").onclick=e=>{const b=e.target.closest("button");if(b){status=b.dataset.status;$("flag").value="";apply()}};
+$("query").oninput=apply;
+$("flag").onchange=()=>{status=$("flag").value?"review":"all";apply()};
+$("clear").onclick=()=>reset(kind);
+$("prev").onclick=()=>{page--;table()};$("next").onclick=()=>{page++;table()};
+$("body").onclick=e=>{
+  const row=e.target.closest("tr");if(!row)return;
+  select(rows[Number(row.dataset.id)]);$("stage").scrollIntoView({block:"start"});
+};
+$("home").onclick=home;
+$("export").onclick=()=>{
+  const features=filtered.map(s=>{
+    const {index,...properties}=s;
+    return {type:"Feature",geometry:s.surface?{type:"Point",coordinates:[s.lon,s.lat]}:null,properties};
+  });
+  const url=URL.createObjectURL(new Blob([JSON.stringify({type:"FeatureCollection",features})],{type:"application/geo+json"}));
+  const link=document.createElement("a");link.href=url;link.download="occsift-"+kind+"-"+status+".geojson";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+reset(kind);
+</script>
+</html>

@@ -1,0 +1,64 @@
+/* OccSift. Keep Streamlit controls native for keyboard access and small screens. */
+:root { --occ-green: #096959; --occ-ink: #133e38; --occ-line: #dbe5de }
+[data-testid="stHeader"] {background:transparent;height:2.8rem}
+[data-testid="stMainBlockContainer"] {padding:2.9rem clamp(1.25rem,4vw,4.2rem) 3rem;max-width:1540px}
+[data-testid="stSidebar"] {background:#fff;border-right:1px solid var(--occ-line)}
+[data-testid="stSidebarUserContent"] {padding:0 .42rem 1.75rem}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.84rem}
+[data-testid="stSidebar"] hr {margin:.5rem 0}
+[data-testid="stSidebar"] h4 {font-size:1rem;letter-spacing:.015em;padding:.65rem 0 .1rem}
+[data-testid="stSidebar"] details {background:#fbfcfb;border-color:var(--occ-line)}
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="input"] {border-color:var(--occ-line);background:#f6f8f6}
+.wordmark {display:flex;align-items:center;gap:9px;font:700 1.68rem Georgia,serif;letter-spacing:-.045em;margin:-.95rem 0 .75rem}
+.wordmark small {font:500 .72rem sans-serif;letter-spacing:.03em;color:#607a74;background:#eef4f1;border-radius:6px;padding:3px 6px}
+.logo {background:#086451;color:#fff;line-height:36px;height:37px;width:37px;text-align:center;font-family:Georgia,serif;border-radius:50% 50% 50% 7px;font-size:26px}
+.masthead {position:relative;overflow:hidden;isolation:isolate;min-height:184px;padding:32px clamp(24px,3vw,48px);display:flex;align-items:center;color:white;background:linear-gradient(110deg,#073f3e,#0b6558);border-radius:18px}
+.hero-text {max-width:61%;z-index:1}
+.kicker {font:600 11px/1.5 'Segoe UI',sans-serif;letter-spacing:.22em;color:#aad9c2}
+.masthead h1 {color:#fbfff9;line-height:1.2;font-size:clamp(1.65rem,2.5vw,2.7rem);letter-spacing:-.025em;padding:.6rem 0;font-weight:650}
+.masthead p {font-size:.93rem;line-height:1.65;color:#d2e8de;margin:0}
+.atlas-art {position:absolute;width:46%;aspect-ratio:2/1;top:50%;right:1.5%;transform:translateY(-50%);background-image:linear-gradient(#b6fce31a 1px,transparent 1px),linear-gradient(90deg,#b6fce31a 1px,transparent 1px);background-size:8.333% 16.667%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 95%,transparent)}
+.atlas-art img {display:block;width:100%;opacity:.61}
+.pin {position:absolute;width:9px;height:9px;border-radius:50%;background:#ffc376;border:1px solid #fff5c9;box-shadow:0 0 0 5px #f4c57147,0 0 0 10px #f4c57129;transform:translate(-50%,-50%)}
+.pin1 {top:33%;left:80%}
+.pin2 {top:50%;left:33%}
+.pin3 {top:48%;left:59%}
+[data-testid="stTabs"] [role="tablist"] {gap:clamp(16px,2.4vw,36px);margin:0 0 .75rem}
+[data-testid="stTabs"] [role="tab"] {padding:0 .12rem;height:48px}
+[data-testid="stTabs"] [role="tab"] p {font-size:.98rem;font-weight:550}
+[data-testid="stTabs"] [role="tab"][aria-selected=true] p {font-weight:700}
+.st-key-sources {padding:clamp(1rem,2vw,1.8rem)!important;background:white;border:1px solid var(--occ-line)!important;border-radius:16px!important;box-shadow:0 4px 14px #002e2006}
+.st-key-sources h4 {padding:0;font-size:1.08rem}
+.st-key-sources [data-testid="stFileUploaderDropzone"] {background:#f1f7f4;min-height:172px;border:1.5px dashed #97bcac;border-radius:12px;display:flex;justify-content:center;flex-direction:column;gap:.65rem;padding:1rem}
+.st-key-sources [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderDropzoneInstructions"]) {align-items:center;justify-content:center;gap:14px}
+.st-key-sources [data-testid="stFileUploaderDropzone"] > span {align-self:center}
+.st-key-sources [data-testid="stFileUploaderDropzoneInstructions"] {margin:0;justify-content:center;text-align:center;max-width:100%;flex:none;height:auto;position:static}
+.st-key-sources [data-testid="stFileUploaderDropzoneInstructions"] > div {max-width:100%}
+.st-key-sources [data-testid="stFileUploaderDropzoneInstructions"] span {white-space:normal;display:block;line-height:1.6}
+.st-key-sources [data-testid="stFileUploaderDropzone"] button {padding:.45rem 1.5rem;box-shadow:0 2px 5px #18463e0a}
+[data-testid="stCaptionContainer"] {opacity:1}
+[data-testid="stCaptionContainer"] p {color:#536d66}
+[data-testid="stMain"] h4 {font-size:1.13rem;line-height:1.4}
+[data-testid="stSidebar"] h4 {margin-bottom:.28rem}
+.st-key-sources [data-testid="stFileUploaderDropzoneInstructions"] small {font-size:.72rem;line-height:1.45;white-space:normal}
+.st-key-sources [data-baseweb="textarea"] {background:#fafbf9;border:1px solid #d3dfd9;border-radius:12px}
+.st-key-sources textarea {font:inherit;line-height:1.7;padding:1rem}
+.st-key-sources [data-testid="stButton"] button {min-height:44px;border-radius:9px;padding:0 1.3rem;font-weight:600}
+[data-testid="stMetric"] {padding:12px 18px;border:1px solid var(--occ-line);border-radius:12px;background:white}
+[data-testid="stMetricValue"] {color:var(--occ-green);font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  .hero-text{max-width:75%}
+  .atlas-art{opacity:.45;right:-5%}
+}
+@media(max-width:640px){
+  [data-testid="stMainBlockContainer"]{padding:3.25rem 1rem 2rem}
+  .masthead{min-height:160px;padding:20px}
+  .hero-text{max-width:100%}
+  .atlas-art{opacity:.25;width:85%;right:-22%}
+  .masthead h1{font-size:1.52rem}
+  .masthead p{font-size:.84rem}
+  [data-testid="stTabs"] [role="tablist"]{gap:14px}
+  [data-testid="stTabs"] [role="tab"] p{font-size:.86rem;white-space:nowrap}
+  .st-key-sources [data-testid="stButton"] button{padding:0 .7rem}
+}

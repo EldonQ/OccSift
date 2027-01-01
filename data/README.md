@@ -1,38 +1,27 @@
-# 原始数据与批量提取工作区 (`data/`)
+# 本地数据工作区
 
-此目录用于存放接下来下载的论文、文本材料、生态调查表格以及批量提取结果。**所有原始文件与输出文件均已通过 `.gitignore` 忽略，不会被提交到 Git 仓库。**
+将原始资料和提取结果分开放置。`raw/` 和 `outputs/` 内的实际数据由 Git 忽略，迁移项目时请单独备份。
 
-## 目录说明
+| 位置 | 用途 |
+| --- | --- |
+| `raw/papers/` | PDF、XML、JATS、DOCX 等原始文献 |
+| `raw/texts/` | 纯文本或 Markdown |
+| `raw/tables/` | 含采样记录的 XLS、XLSX、CSV |
+| `outputs/` | 按批次保存的记录、证据、复核队列和中间结果 |
 
-```text
-data/
-├── raw/
-│   ├── papers/     # 下载的论文文件（.pdf / .xml / .jats / .docx）
-│   ├── texts/      # 纯文本或 Markdown 材料（.txt / .md）
-│   └── tables/     # 生态调查表格（.xlsx / .xls / .csv）
-└── outputs/        # 批量提取输出（DwC CSV、GeoJSON、JSON、points.json 台账）
+## 新建批次
+
+例如，把本次文献放进 `data/raw/papers/batch_01/`。只把待处理文件放进批次目录，每个文件使用不同的主文件名。CLI 会递归扫描子目录，清单 `manifest.csv` 也可能被当成调查表读取。
+
+```sh
+occsift points data/raw/papers/batch_01 --scan-only -o data/outputs/batch_01_scan
+occsift points data/raw/papers/batch_01 -o data/outputs/batch_01
 ```
 
-## 常用批量提取命令
+第一条命令用本地解析器生成 `scan.json`。第二条会使用已配置的模型做物种归属。扫描件可按需添加 `--mineru`，缓存未命中时会将 PDF 上传至云端。`--resolve-taxonomy` 会请求 GBIF 学名匹配服务。
 
-```bash
-# 1. 零成本本地坐标扫描（不调用 LLM、不花 Token）
-occsift points data/raw --scan-only -o data/outputs/scan_preview
+## 已有资料
 
-# 2. 使用默认 Step (air-outer / step-canvas-internal) 批量在线提取
-occsift points data/raw -o data/outputs/batch_run_01
-
-# 3. 启用 GBIF 学名规范化（仅对拉丁学名发起在线校验，纯中文自动跳过）
-occsift points data/raw --resolve-taxonomy -o data/outputs/batch_run_01
-
-# 4. 扫描件 PDF 使用 MinerU 云端 OCR（若代理触发 SSL EOF，可附加 --mineru-bypass-proxy）
-occsift points data/raw/papers --mineru --mineru-bypass-proxy -o data/outputs/ocr_run_01
-
-# 5. 启动 Streamlit 可视化提取与人工审核工作台
-occsift ui
-```
-
-## 注意事项
-
-- 请勿将含版权限制的论文原文、个人数据集或 `.env` 密钥移出忽略范围。
-- 如需按批次管理，可在 `data/raw/papers/` 下继续建子目录（`occsift points` 会递归发现全部支持格式）。
+- `raw/papers/oa_pdf_corpus/` 和 `raw/papers/zh_oa_corpus/` 是两套独立的 PDF 批次。复算时按各自的 `manifest.csv` 选取文献，保留清单外的原件。
+- `outputs/pdf_corpus_eval/`、`scanned_ocr_eval/`、`arete_20_eval/` 和 `zh_oa_batch/` 保存了已有预测和解析结果。新实验请另选输出目录。
+- [基准数据](../benchmarks/README.md)保留来源、划分、标注和审核记录。[脚本说明](../scripts/README.md)列出了校验与复算命令。
